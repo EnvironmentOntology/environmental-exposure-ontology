@@ -127,6 +127,7 @@ ECTO includes specialized AI agents in `.claude/agents/` for ontology curation:
 - **All definitions require citations**: format as `PMID:NNNNNNN` in `hasDbXref`
 - **AI-created terms** must include creator attribution: `dc:creator: https://ai4curation.github.io/aidocs/reference/clients/claude-code/`
 - **Pattern-generated terms** go in TSV files (`src/patterns/data/default/`), not `ecto-edit.owl`
+- **Bespoke terms** that fit no pattern are occasionally added directly to `ecto-edit.owl`; that is legitimate. They never belong in `src/patterns/definitions.owl`, which is generated from the pattern TSVs only. A class in `definitions.owl` with no matching TSV row is a defect (usually a stale or untracked local TSV picked up by `make patterns`) and should be flagged in review
 - **Never edit generated files**: imports/, components/, and the main Makefile are auto-generated
 
 ### Analyse Issue Skill
