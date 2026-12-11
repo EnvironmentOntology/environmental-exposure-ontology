@@ -1,14 +1,15 @@
-# Must FAIL linkml-validate: structural rules.
-expressions:
-  - id: ecto_expr:invalid-medium-only   # needs a stressor or a route
-    medium: ENVO:00002006
-  - id: ecto_expr:invalid-substance-and-role   # exactly one of substance / substance_role
-    stressor:
-      type: BehaviorWithInput
-      behavior: NBO:0001884
-      substance: CHEBI:67194
-      substance_role: CHEBI:50906
-  - id: ecto_expr:invalid-unknown-shape
-    stressor:
-      type: MadeUpStressor
-      entity: CHEBI:25016
+# Must FAIL linkml-validate (-C EctoExposure): structural rules.
+- medium:                    # needs a stressor or a route
+    id: ENVO:00002006
+- route:                     # a change needs a stressor
+    id: ExO:0000056
+  change:
+    id: PATO:0000470
+- stressor:                  # change and behavior together
+    id: CHEBI:18723
+  change:
+    id: PATO:0000470
+  behavior:
+    id: NBO:0001884
+- stressor:
+    label: lead              # term without an id

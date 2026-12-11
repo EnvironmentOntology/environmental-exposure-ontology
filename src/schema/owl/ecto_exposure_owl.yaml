@@ -1,0 +1,98 @@
+id: http://purl.obolibrary.org/obo/ecto/schema/ecto_exposure_owl
+name: ecto_exposure_owl
+title: OWL mapping for the ECTO exposure microschema
+description: >-
+  For ECTO maintainers and reasoning pipelines, not for users of the
+  microschema. Turns EctoExposure instances into OWL classes built the same
+  way as ECTO's DOSDP patterns, so a reasoner can place them in ECTO:
+
+    'exposure event' (ExO:0000002)
+      and [has exposure stimulus (RO:0002309) some STIMULUS]
+      and [has exposure route (RO:0002242) some ROUTE]
+      and [has exposure medium (RO:0016004) some MEDIUM]
+
+  where STIMULUS is the stressor, or
+  CHANGE and (characteristic of (RO:0000052) some STRESSOR) when a change is
+  given (exposure_to_change patterns), or
+  BEHAVIOR and (has input (RO:0002233) some STRESSOR) when a behaviour is
+  given (consumption_of_addictive_substance patterns).
+
+  Usage (needs py-horned-owl<1):
+  linkml-data2owl -s ecto_exposure_owl.yaml -C EctoExposureClassSet data.yaml -o out.ofn
+license: CC-BY-4.0
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ecto_exposure: http://purl.obolibrary.org/obo/ecto/schema/ecto_exposure/
+  ecto_expr: http://purl.obolibrary.org/obo/ecto/expression/
+  owl: http://www.w3.org/2002/07/owl#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  # Every prefix a term in an exposure may use must be declared here, or the
+  # OWL output has undeclared prefixes. These cover all ECTO pattern data.
+  BFO: http://purl.obolibrary.org/obo/BFO_
+  CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+  ECTO: http://purl.obolibrary.org/obo/ECTO_
+  ENVO: http://purl.obolibrary.org/obo/ENVO_
+  ExO: http://purl.obolibrary.org/obo/ExO_
+  FOODON: http://purl.obolibrary.org/obo/FOODON_
+  GO: http://purl.obolibrary.org/obo/GO_
+  MAXO: http://purl.obolibrary.org/obo/MAXO_
+  NBO: http://purl.obolibrary.org/obo/NBO_
+  NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  OBI: http://purl.obolibrary.org/obo/OBI_
+  ONS: http://purl.obolibrary.org/obo/ONS_
+  OPMI: http://purl.obolibrary.org/obo/OPMI_
+  PATO: http://purl.obolibrary.org/obo/PATO_
+  RO: http://purl.obolibrary.org/obo/RO_
+  UBERON: http://purl.obolibrary.org/obo/UBERON_
+
+default_prefix: ecto_exposure
+
+imports:
+  - linkml:types
+  - ../ecto_exposure
+
+classes:
+
+  EctoExposureClassSet:
+    tree_root: true
+    attributes:
+      classes:
+        range: EctoExposureClass
+        multivalued: true
+        inlined_as_list: true
+
+  EctoExposureClass:
+    is_a: EctoExposure
+    description: >-
+      An EctoExposure with an IRI, materialised as an OWL class. Recommended
+      IRI: ecto_expr: plus a hash of the normalised term IDs, so the same
+      exposure always gets the same IRI (see roundtrip.py).
+    class_uri: owl:Class
+    attributes:
+      iri:
+        identifier: true
+        range: uriorcurie
+        required: true
+      class_label:
+        slot_uri: rdfs:label
+    annotations:
+      owl.template: |-
+        {%- if stressor -%}
+        {%- if change -%}
+        {%- set stim = "ObjectIntersectionOf(" ~ change.id ~ " ObjectSomeValuesFrom(RO:0000052 " ~ stressor.id ~ "))" -%}
+        {%- elif behavior -%}
+        {%- set stim = "ObjectIntersectionOf(" ~ behavior.id ~ " ObjectSomeValuesFrom(RO:0002233 " ~ stressor.id ~ "))" -%}
+        {%- else -%}
+        {%- set stim = stressor.id -%}
+        {%- endif -%}
+        {%- endif -%}
+        Declaration(Class({{ iri }}))
+        EquivalentClasses({{ iri }} ObjectIntersectionOf(ExO:0000002
+        {%- if stressor %} ObjectSomeValuesFrom(RO:0002309 {{ stim }}){% endif %}
+        {%- if route %} ObjectSomeValuesFrom(RO:0002242 {{ route.id }}){% endif %}
+        {%- if medium %} ObjectSomeValuesFrom(RO:0016004 {{ medium.id }}){% endif %}))
+        {%- if class_label %}
+        AnnotationAssertion(rdfs:label {{ iri }} "{{ class_label }}")
+        {%- endif %}

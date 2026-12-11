@@ -1,17 +1,16 @@
-# Must FAIL linkml-term-validator: fillers outside the allowed value sets.
-expressions:
-  - id: ecto_expr:invalid-chemical-as-route
-    stressor:
-      type: NamedStressor
-      entity: CHEBI:25016    # lead atom (fine)
-    route: CHEBI:25016       # not an exposure route
-  - id: ecto_expr:invalid-organism-as-medium
-    stressor:
-      type: NamedStressor
-      entity: CHEBI:25016
-    medium: NCBITaxon:562    # not an environmental material
-  - id: ecto_expr:invalid-route-as-behavior
-    stressor:
-      type: BehaviorWithInput
-      behavior: ExO:0000060  # injection route, not a behaviour
-      substance: CHEBI:25016
+# Must FAIL linkml-term-validator (-t EctoExposure): terms outside the allowed value sets.
+- stressor:
+    id: CHEBI:33585          # lead molecular entity (fine)
+  route:
+    id: CHEBI:33585          # not an exposure route
+- stressor:
+    id: CHEBI:33585
+  medium:
+    id: NCBITaxon:562        # not an environmental material
+- stressor:
+    id: CHEBI:18723          # nicotine (fine)
+  behavior:
+    id: ExO:0000060          # injection route, not a behaviour
+- stressor:
+    id: CHEBI:33585
+    label: arsenic           # wrong label

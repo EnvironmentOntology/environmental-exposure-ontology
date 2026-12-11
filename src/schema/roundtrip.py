@@ -1,17 +1,22 @@
-#!/usr/bin/env python3
-"""Round-trip test for the ECTO expression schema.
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pyyaml"]
+# ///
+"""Round-trip test for the ECTO exposure microschema (maintainers only).
 
-Expresses every row of every used DOSDP TSV as an ExposureExpression,
-materialises the expressions with linkml-owl, reasons over ECTO plus the
-expressions with ELK (ROBOT in the ODK image), and reports for each row
-whether the expression is equivalent to the pre-coordinated ECTO class.
+Writes every row of every used DOSDP TSV as an EctoExposure, turns them into
+OWL classes with the OWL layer (owl/ecto_exposure_owl.yaml, linkml-owl),
+reasons over ECTO plus those classes with ELK (ROBOT in the ODK image), and
+reports for each row whether the exposure is equivalent to the ECTO class.
 
-Extra expression files (e.g. examples/lead_via_injection.yaml) can be passed
-with --extra; for those the inferred named superclasses are reported.
+Records that use the microschema (any YAML with an `exposure:` key, such as
+examples/patient_record/*.yaml) can be passed with --extra; for those the
+ECTO classes their exposure falls under are reported.
 
 Usage (from the repository root):
-    python3 src/schema/roundtrip.py --out /tmp/rt \
-        --extra src/schema/examples/lead_via_injection.yaml
+    uv run src/schema/roundtrip.py --out /tmp/rt \
+        --extra src/schema/examples/patient_record/*.yaml
 
 Needs uv (for linkml-owl) and docker (obolibrary/odkfull).
 """
@@ -23,70 +28,47 @@ import os
 import subprocess
 import sys
 
+import yaml
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-SCHEMA = os.path.join(HERE, "ecto_expression.yaml")
+OWL_SCHEMA = os.path.join(HERE, "owl", "ecto_exposure_owl.yaml")
 TSV_DIR = os.path.join(REPO, "src", "patterns", "data", "default")
 EXPR_NS = "http://purl.obolibrary.org/obo/ecto/expression/"
 INGESTION = "ExO:0000056"
+PARTS = ("stressor", "change", "behavior", "route", "medium")
 
-# Patterns whose medium uses RO:0002243 instead of RO:0016004 (see
-# EnvironmentOntology/environmental-exposure-ontology#286). Rows from these are
-# expected NOT to be equivalent until the patterns are fixed.
+# Patterns whose medium uses RO:0002243 instead of RO:0016004
+# (EnvironmentOntology/environmental-exposure-ontology#286). Rows from these
+# are expected NOT to be equivalent until the patterns are fixed.
 MEDIUM_RO_0002243 = {"exposure_to_chemical_medium", "exposure_to_change_medium"}
+# The only pattern that wraps a CHEBI role as (has_role some ROLE). Everywhere
+# else ECTO uses roles directly as the stressor, and so does the microschema.
+ROLE_WRAPPED = {"consumption_of_addictive_substance_by_role_route"}
 
 
-def expression_for(pattern, row):
-    """Map one TSV row to an expression dict (without id)."""
-    def v(col):
-        return (row.get(col) or "").strip() or None
+def exposure_for(pattern, row):
+    """Map one TSV row to an EctoExposure dict."""
+    def term(col):
+        v = (row.get(col) or "").strip()
+        return {"id": v} if v else None
 
-    expr = {}
+    e = {}
     if pattern.startswith("consumption_of_addictive_substance"):
-        stressor = {"type": "BehaviorWithInput", "behavior": v("behavior")}
-        if "by_role" in pattern:
-            stressor["substance_role"] = v("stressor")
-        else:
-            stressor["substance"] = v("stressor")
-        expr["stressor"] = stressor
-    elif v("degree"):
-        expr["stressor"] = {"type": "ChangeInLevel", "degree": v("degree"), "attribute": v("attribute")}
-    elif v("stressor"):
-        expr["stressor"] = {"type": "NamedStressor", "entity": v("stressor")}
-    if v("route"):
-        expr["route"] = v("route")
-    if pattern == "food_ingestion":
-        expr["route"] = INGESTION
-    if v("medium"):
-        expr["medium"] = v("medium")
-    return expr
+        e["stressor"], e["behavior"] = term("stressor"), term("behavior")
+    elif term("degree"):
+        e["stressor"], e["change"] = term("attribute"), term("degree")
+    else:
+        e["stressor"] = term("stressor")
+    e["route"] = {"id": INGESTION} if pattern == "food_ingestion" else term("route")
+    e["medium"] = term("medium")
+    return {k: v for k, v in e.items() if v}
 
 
-def canonical_id(expr):
-    """Deterministic IRI from the normalised fillers."""
-    s = expr.get("stressor") or {}
-    parts = [f"{k}={s[k]}" for k in sorted(s)] + [f"route={expr.get('route')}", f"medium={expr.get('medium')}"]
-    return "ecto_expr:" + hashlib.sha1("|".join(parts).encode()).hexdigest()[:16]
-
-
-def yaml_scalar(x):
-    return '"' + str(x).replace("\\", "\\\\").replace('"', '\\"') + '"'
-
-
-def write_expressions(path, exprs):
-    with open(path, "w") as f:
-        f.write("expressions:\n")
-        for e in exprs:
-            f.write(f"  - id: {e['id']}\n")
-            if e.get("label"):
-                f.write(f"    label: {yaml_scalar(e['label'])}\n")
-            if e.get("stressor"):
-                f.write("    stressor:\n")
-                for k, val in e["stressor"].items():
-                    f.write(f"      {k}: {val}\n")
-            for k in ("route", "medium"):
-                if e.get(k):
-                    f.write(f"    {k}: {e[k]}\n")
+def canonical_iri(e):
+    """Deterministic IRI from the term IDs."""
+    key = "|".join(f"{k}={e[k]['id'] if k in e else ''}" for k in PARTS)
+    return "ecto_expr:" + hashlib.sha1(key.encode()).hexdigest()[:16]
 
 
 def run(cmd):
@@ -94,10 +76,23 @@ def run(cmd):
     subprocess.run(cmd, check=True)
 
 
-def materialise(yaml_path, ofn_path):
-    run(["uv", "run", "--no-project", "--python", "3.11",
-         "--with", "linkml-owl", "--with", "linkml", "--with", "py-horned-owl<1",
-         "linkml-data2owl", "-s", SCHEMA, "-C", "ExpressionCollection", yaml_path, "-o", ofn_path])
+UV_OWL = ["uv", "run", "--no-project", "--python", "3.11",
+          "--with", "linkml-owl", "--with", "linkml", "--with", "py-horned-owl<1"]
+
+
+def merged_owl_schema(out_dir):
+    """linkml-owl does not follow imports, so hand it a merged schema."""
+    path = os.path.join(out_dir, "ecto_exposure_owl.merged.yaml")
+    print("+ gen-linkml --mergeimports", OWL_SCHEMA, file=sys.stderr)
+    with open(path, "w") as f:
+        subprocess.run(UV_OWL + ["gen-linkml", "--mergeimports", "--format", "yaml", OWL_SCHEMA], check=True, stdout=f)
+    return path
+
+
+def materialise(schema, classes, yaml_path, ofn_path):
+    with open(yaml_path, "w") as f:
+        yaml.safe_dump({"classes": classes}, f, sort_keys=False)
+    run(UV_OWL + ["linkml-data2owl", "-s", schema, "-C", "EctoExposureClassSet", yaml_path, "-o", ofn_path])
 
 
 SPARQL_EQ = """PREFIX owl: <http://www.w3.org/2002/07/owl#>
@@ -135,8 +130,7 @@ def reason(out_dir, ofn_files, image):
 
 def read_tsv(path):
     with open(path) as f:
-        rows = list(csv.reader(f, delimiter="\t"))
-    return rows[1:]
+        return list(csv.reader(f, delimiter="\t"))[1:]
 
 
 def iri_to_curie(iri):
@@ -152,49 +146,48 @@ def iri_to_curie(iri):
 
 
 def released_classes():
-    ids = set()
     with open(os.path.join(REPO, "ecto.obo")) as f:
-        for line in f:
-            if line.startswith("id: ECTO:"):
-                ids.add(line[4:].strip())
-    return ids
+        return {line[4:].strip() for line in f if line.startswith("id: ECTO:")}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True, help="output directory")
-    ap.add_argument("--extra", nargs="*", default=[], help="extra expression YAML files to classify")
+    ap.add_argument("--extra", nargs="*", default=[], help="records with an `exposure:` to classify")
     ap.add_argument("--image", default="obolibrary/odkfull:v1.7")
-    ap.add_argument("--skip-reason", action="store_true", help="only build the expression YAML")
     ap.add_argument("--report-only", action="store_true", help="reuse eq.tsv/sup.tsv from a previous run")
     args = ap.parse_args()
     out = os.path.abspath(args.out)
     os.makedirs(out, exist_ok=True)
 
-    exprs, owner = [], collections.defaultdict(list)
+    classes, owner = [], collections.defaultdict(list)
     for fn in sorted(os.listdir(TSV_DIR)):
         if not fn.endswith(".tsv"):
             continue
         pattern = fn[:-4]
         with open(os.path.join(TSV_DIR, fn)) as f:
             for row in csv.DictReader(f, delimiter="\t"):
-                e = expression_for(pattern, row)
-                e["id"] = canonical_id(e)
-                if e["id"] not in owner:
-                    exprs.append(e)
-                owner[e["id"]].append((pattern, row["defined_class"].strip(), row.get("defined_class_name", "").strip()))
-    yaml_path = os.path.join(out, "roundtrip_expressions.yaml")
-    write_expressions(yaml_path, exprs)
-    print(f"{len(exprs)} distinct expressions from {sum(len(v) for v in owner.values())} rows -> {yaml_path}")
-    if args.skip_reason:
-        return
+                e = exposure_for(pattern, row)
+                iri = canonical_iri(e)
+                if iri not in owner:
+                    classes.append({"iri": iri, **e})
+                owner[iri].append((pattern, row["defined_class"].strip(), row.get("defined_class_name", "").strip()))
+    print(f"{len(classes)} distinct exposures from {sum(len(v) for v in owner.values())} rows", file=sys.stderr)
+
+    extras = {}
+    for path in args.extra:
+        with open(path) as f:
+            e = yaml.safe_load(f)["exposure"]
+        iri = "ecto_expr:example-" + os.path.splitext(os.path.basename(path))[0].replace("_", "-")
+        extras[iri] = (path, {"iri": iri, "class_label": os.path.basename(path), **e})
 
     if not args.report_only:
-        ofns = [os.path.join(out, "roundtrip_expressions.ofn")]
-        materialise(yaml_path, ofns[0])
-        for i, extra in enumerate(args.extra):
-            ofns.append(os.path.join(out, f"extra_{i}.ofn"))
-            materialise(os.path.abspath(extra), ofns[-1])
+        schema = merged_owl_schema(out)
+        ofns = [os.path.join(out, "roundtrip.ofn")]
+        materialise(schema, classes, os.path.join(out, "roundtrip.yaml"), ofns[0])
+        if extras:
+            ofns.append(os.path.join(out, "extra.ofn"))
+            materialise(schema, [c for _, c in extras.values()], os.path.join(out, "extra.yaml"), ofns[-1])
         reason(out, ofns, args.image)
 
     # Equivalences come back as pairs (ROBOT may chain A=B, B=C); close them.
@@ -214,8 +207,7 @@ def main():
         cliques[find(a)].add(a)
     eq = {a: cliques[find(a)] - {a} for a in parent}
 
-    labels = {}
-    sup = collections.defaultdict(list)
+    labels, sup = {}, collections.defaultdict(list)
     for r in read_tsv(os.path.join(out, "sup.tsv")):
         s = iri_to_curie(r[1])
         if len(r) > 2 and r[2]:
@@ -223,55 +215,56 @@ def main():
         sup[iri_to_curie(r[0])].append(s)
 
     def named(c):
-        """Show an expression class by the ECTO class it is equivalent to."""
+        """Show a generated class by the ECTO class it is equivalent to."""
         if c.startswith("ecto_expr:"):
             ecto = sorted(x for x in eq.get(c, ()) if not x.startswith("ecto_expr:"))
             if ecto:
                 return " / ".join(f"{x} {labels.get(x, '')}".strip() for x in ecto)
             if c in owner:
-                return f"{c} (= {owner[c][0][1]} {owner[c][0][2]}, not in release)"
+                return f"{owner[c][0][1]} {owner[c][0][2]} (newer than the release)"
         return f"{c} {labels.get(c, '')}".strip()
 
     released = released_classes()
     stats = collections.Counter()
     per_pattern = collections.defaultdict(collections.Counter)
     problems = []
-    for eid, rows in owner.items():
+    for iri, rows in owner.items():
         for pattern, cls, name in rows:
             if cls not in released:
                 outcome = "not_in_release"
-            elif cls in eq.get(eid, ()):
+            elif cls in eq.get(iri, ()):
                 outcome = "equivalent"
             elif pattern in MEDIUM_RO_0002243:
-                outcome = "expected_mismatch_medium_relation"
+                outcome = "expected_medium_relation"
+            elif pattern in ROLE_WRAPPED:
+                outcome = "expected_role_wrapping"
             else:
-                outcome = "NOT_EQUIVALENT"
-                problems.append((pattern, cls, name, eid, sorted(eq.get(eid, ())), sup.get(eid, [])))
+                outcome = "UNEXPECTED"
+                problems.append((pattern, cls, name, iri, sorted(eq.get(iri, ())), sup.get(iri, [])))
             stats[outcome] += 1
             per_pattern[pattern][outcome] += 1
 
     report = os.path.join(out, "report.md")
     with open(report, "w") as f:
         f.write("# Round-trip report\n\n")
-        f.write("| pattern | " + " | ".join(sorted(stats)) + " |\n|---|" + "---|" * len(stats) + "\n")
+        cols = sorted(stats)
+        f.write("| pattern | " + " | ".join(cols) + " |\n|---|" + "---|" * len(cols) + "\n")
         for p in sorted(per_pattern):
-            f.write(f"| {p} | " + " | ".join(str(per_pattern[p][k]) for k in sorted(stats)) + " |\n")
-        f.write("| **total** | " + " | ".join(str(stats[k]) for k in sorted(stats)) + " |\n\n")
+            f.write(f"| {p} | " + " | ".join(str(per_pattern[p][k]) for k in cols) + " |\n")
+        f.write("| **total** | " + " | ".join(str(stats[k]) for k in cols) + " |\n\n")
         if problems:
             f.write("## Unexpected non-equivalences\n\n")
-            for pattern, cls, name, eid, eqs, sups in problems:
-                f.write(f"- {pattern}: {cls} {name} ({eid}); equivalents={eqs}; superclasses={[named(s) for s in sups]}\n")
+            for pattern, cls, name, iri, eqs, sups in problems:
+                f.write(f"- {pattern}: {cls} {name} ({iri}); equivalents={eqs}; superclasses={[named(s) for s in sups]}\n")
             f.write("\n")
-        if args.extra:
-            f.write("## Extra expressions: inferred placement\n\n")
-            extra_ids = (set(sup) | set(eq)) - set(owner)
-            extra_ids = {e for e in extra_ids if e.startswith("ecto_expr:")}
-            for eid in sorted(extra_ids):
-                f.write(f"- {eid}\n")
-                for s in sorted(x for x in eq.get(eid, ()) if not x.startswith("ecto_expr:")):
-                    f.write(f"  - equivalent to {named(s)}\n")
-                for s in sorted(set(named(x) for x in sup.get(eid, []))):
-                    f.write(f"  - subclass of {s}\n")
+        if extras:
+            f.write("## Extra records: where their exposure falls in ECTO\n\n")
+            for iri, (path, _) in sorted(extras.items()):
+                f.write(f"- {os.path.relpath(path, REPO)}\n")
+                for s in sorted(x for x in eq.get(iri, ()) if not x.startswith("ecto_expr:")):
+                    f.write(f"  - same as {named(s)}\n")
+                for s in sorted({named(x) for x in sup.get(iri, [])}):
+                    f.write(f"  - under {s}\n")
     print(open(report).read())
     sys.exit(1 if problems else 0)
 
