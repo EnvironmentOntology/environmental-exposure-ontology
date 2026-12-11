@@ -1,0 +1,30 @@
+# Example of a schema that uses the ECTO exposure microschema.
+# Import it and use EctoExposure as the range of your own slot.
+id: https://example.org/patient_record
+name: patient_record
+prefixes:
+  linkml: https://w3id.org/linkml/
+  patient_record: https://example.org/patient_record/
+  patient: https://example.org/patient/
+  occ: https://example.org/condition_occurrence/
+default_prefix: patient_record
+default_range: string
+
+imports:
+  - linkml:types
+  - ../../ecto_exposure
+
+classes:
+  PatientExposureRecord:
+    tree_root: true
+    description: An exposure recorded for a patient, linked to a condition occurrence.
+    attributes:
+      patient_id:
+        range: uriorcurie
+        required: true
+      condition_occurrence_id:
+        range: uriorcurie
+      exposure:
+        range: EctoExposure
+        inlined: true
+        required: true

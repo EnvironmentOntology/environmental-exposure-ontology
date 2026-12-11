@@ -1,0 +1,154 @@
+# ECTO exposure microschema - design
+
+Date: 2026-12-11 (revised the same day after review)
+Status: draft, implemented in `src/schema/` (PR #285, issue #287)
+
+## Intent
+
+Applications that record exposures (EFO, cohort studies, exposome data, dismech) often need an exposure ECTO has no named term for, for example "exposure to lead via injection". They should be able to describe it inline, by its parts, inside their own data:
+
+```yaml
+patient_id: patient:123
+condition_occurrence_id: occ:321
+exposure:
+  stressor: {id: CHEBI:33585, label: lead molecular entity}
+  route: {id: ExO:0000060, label: injection route}
+```
+
+The `exposure` value is an instance of a small importable LinkML schema (a microschema). Separately, ECTO tooling can turn any such exposure into an OWL class built the way ECTO's DOSDP patterns build theirs, so a reasoner places it in ECTO: "lead via injection" falls under "exposure to lead" and "exposure via injection", and is equivalent to the ECTO class if one exists.
+
+## Audience
+
+The microschema is for data engineers and schema developers. Nothing in `ecto_exposure.yaml` or the README mentions OWL, materialisation or reasoning. The OWL mapping is a separate schema file for ECTO maintainers.
+
+## Goals
+
+- A microschema that other LinkML schemas import and use as the range of their own slot.
+- Every used ECTO pattern is expressible, and the OWL built from it is equivalent to the ECTO class.
+- Any combination of stressor, route, medium, change and behaviour is allowed, including ones no pattern covers.
+- Terms are checked against the ECTO release: the term must exist in ECTO's import closure and be of the right kind.
+
+## Non-goals
+
+- Generating labels or definitions.
+- Minting ECTO IDs.
+- Fixing the pattern defects found along the way (see Findings). Those are separate ECTO issues.
+
+## Anti-goals
+
+- OWL concepts in the user-facing schema.
+- An exposure that validates but does not classify with ECTO, because the OWL layer uses a relation or nesting ECTO does not use.
+- One class per DOSDP pattern. That forces users to pick a pattern and rules out combinations no pattern covers.
+
+## Pattern analysis
+
+28 patterns have TSV data under `src/patterns/data/default/`. `example`, `exposure_to_astronomical_body_part` and `exposure_to_behavior_route` have none and are ignored.
+
+All 28 reduce to one shape:
+
+```
+'exposure event' (ExO:0000002)
+  and [RO:0002309 has exposure stimulus some STIMULUS]
+  and [RO:0002242 has exposure route some ROUTE]
+  and [MEDIUM_RELATION some MEDIUM]
+```
+
+STIMULUS takes one of three forms:
+
+| Form | OWL | Patterns |
+|---|---|---|
+| named | `S` | the single-filler patterns, their `_route`, `_medium` and `_medium_route` variants, `food_ingestion` |
+| change in level | `DEGREE and (RO:0000052 some ATTRIBUTE)` | `exposure_to_change`, `exposure_to_change_medium` |
+| behaviour with input | `BEHAVIOR and (RO:0002233 some SUBSTANCE)`, or `... (RO:0002233 some (RO:0000087 some ROLE))` | `consumption_of_addictive_substance`, `_route`, `_by_role_route` |
+
+`exposure_by_route` has no stressor: `'exposure event' and (RO:0002242 some ROUTE)`.
+
+The named-stressor patterns differ only in which fillers they allow; their logic is identical. The change and behaviour forms are a named stressor plus one qualifier. So the user-facing shape is flat: a stressor plus optional `change`, `behavior`, `route` and `medium`.
+
+## Findings
+
+1. **Medium relation.** `exposure_to_chemical_medium` and `exposure_to_change_medium` use RO:0002243 ("has exposure transport path"); `exposure_to_chemical_medium_route` uses RO:0016004 ("has exposure medium"). In the release, ECTO:0080003 "exposure to lead in water via ingestion" is not under ECTO:0090017 "exposure to lead in water". The OWL layer uses RO:0016004. Tracked in #286.
+2. **Declared variable ranges do not match the fillers in use** (checked against the release `ecto.obo`, reasoned is_a closure):
+   - `exposure_to_organism` declares OBI:0100026; all 291 fillers are NCBITaxon.
+   - `exposure_to_chemical` declares CHEBI:24431; 505 of its 2802 fillers are CHEBI roles (CHEBI:50906), e.g. "antihypertensive agent". Same in `exposure_to_chemical_route` (63 of 487).
+   - `exposure_to_change` declares PATO:0001018 for the attribute; fillers are CHEBI (14), ENVO material (2) and PATO (6).
+   - `exposure_to_medical_action` has 17 NCIT fillers next to the MAXO ones.
+   - `exposure_to_diet` declares ONS:0000094; the fillers sit under FOODON:00002403.
+3. **Fillers under no coherent root:** NCIT:C17009 Poverty, NCIT:C17468 Socioeconomic Factors, NCIT:C17604 Food Preparation, NCIT:C20188 Social Circumstances, NCIT:C75563 Unemployed (`exposure_to_behavior`); CHEBI:30212 photon (`exposure_to_chemical`); ENVO:01001862 Solar radiation, ENVO:02500026, ENVO:01000785 material extraction process (`exposure_to_environmentalprocess`); NCIT:C17054 Radioactivity, NCIT:C27851 HPV infection (`exposure_to_medical_action`); FOODON:03510048 high fiber food (`food_ingestion`).
+4. **Fillers not in the release:** ExO:0000058 (`exposure_by_route`), FOODON:03401302 (`food_ingestion`).
+5. **`consumption_of_addictive_substance_by_role_route.yaml`** has `pattern_name: consumption_of_addictive_substance_route`, a copy-paste duplicate.
+6. **Role wrapping.** `consumption_of_addictive_substance_by_role_route` (one row, ECTO:0300011) is the only pattern that wraps a CHEBI role as `RO:0000087 some ROLE`. Everywhere else (568 rows) ECTO puts the role directly where a chemical would go. The microschema follows the majority: a role is just a stressor. ECTO:0300011 is therefore not equivalent to its microschema form.
+
+Findings 2 to 6 are in #288.
+
+## Approaches
+
+- **A. LinkML with linkml-owl templates (chosen).** `linkml-data2owl` turns exposures into OWL with no custom code. linkml-owl needs `py-horned-owl<1` (1.x renamed `PyIndexedOntology`) and does not follow schema imports, so the OWL layer is merged with `gen-linkml --mergeimports` before use.
+- **B. Plain schema plus a Python materialiser.** The mapping would live in code instead of a schema.
+- **C. One LinkML class per DOSDP pattern.** Rejected: rules out combinations no pattern covers.
+
+Decisions by Nico: any combination is allowed; the user-facing schema contains no OWL; it is a microschema meant to be imported (e.g. into dismech) and used as the range of a slot such as `exposure`.
+
+The first version (`ecto_expression.yaml`) had OWL in the user schema, a required IRI on every expression, a polymorphic `stressor` with a `type` designator (NamedStressor / ChangeInLevel / BehaviorWithInput) and bindings placed on a wrapper collection. It was replaced by the flat design below.
+
+## Design
+
+Files:
+
+- `src/schema/ecto_exposure.yaml` - the microschema. No OWL.
+- `src/schema/README.md` - user documentation.
+- `src/schema/examples/patient_record/` - a schema that imports the microschema (`PatientExposureRecord` with `patient_id`, `condition_occurrence_id`, `exposure`) and two records.
+- `src/schema/examples/invalid/` - exposures that must fail each validator.
+- `src/schema/owl/ecto_exposure_owl.yaml` - the OWL layer (maintainers only).
+- `src/schema/roundtrip.py` - the round-trip test.
+
+Microschema:
+
+- `EctoExposure`: `stressor`, `change`, `behavior`, `route`, `medium`, each an `EctoTerm` (inlined). Rules: stressor or route required; change and behavior each need a stressor; change and behavior not together.
+- `EctoTerm`: `id` (required CURIE), `label` (optional; checked against the ontology when given).
+- Every element name starts with `Ecto`, because LinkML imports share one namespace and importing schemas define their own `Term` and `ExposureRouteEnum` (dismech defines both).
+- No identifier and no tree root: an exposure is always a value inside someone else's record.
+
+Value sets are dynamic enums (`reachable_from`, `rdfs:subClassOf`, roots included), attached as `bindings` (`binds_value_of: id`) on each `EctoExposure` slot. Because each term is an object, the bindings live inside the microschema and travel with it into any importing schema. linkml-term-validator checks bindings at every nesting level; direct enum ranges it checks only on the top-level object.
+
+| Slot | Enum | Roots |
+|---|---|---|
+| `stressor` | `EctoStressorEnum` | CHEBI:24431, CHEBI:50906, NCBITaxon:1, BFO:0000040, BFO:0000015, BFO:0000020, NCIT:C43431, NCIT:C25193, GO:0007610 |
+| `change` | `EctoChangeEnum` | PATO:0000001 |
+| `behavior` | `EctoBehaviorEnum` | GO:0007610 |
+| `route` | `EctoRouteEnum` | ExO:0000055 |
+| `medium` | `EctoMediumEnum` | ENVO:00010483 |
+
+The stressor roots are wide (BFO level) because ECTO's fillers are spread across ENVO material, system, construction, product, layer and geographic feature, ENVO process and MAXO, PATO and ENVO qualities. Narrower roots would reject fillers ECTO already uses. The change attribute and behaviour input fillers all fall inside the same stressor value set, so one stressor slot covers all three stimulus forms.
+
+Validate against the ECTO release (`-a simpleobo:ecto.obo`), not the source ontologies: a reasoner can only place an exposure whose terms are in ECTO's import closure.
+
+OWL layer: `EctoExposureClass` (is_a `EctoExposure`, adds `iri` and `class_label`) with an `owl.template`; `EctoExposureClassSet` as tree root. STIMULUS is the stressor; with `change` it is `CHANGE and (RO:0000052 some STRESSOR)`; with `behavior` it is `BEHAVIOR and (RO:0002233 some STRESSOR)`. Route uses RO:0002242, medium RO:0016004. IRIs are `http://purl.obolibrary.org/obo/ecto/expression/` plus a hash of the term IDs.
+
+## Use in dismech
+
+Tested on a copy of dismech's schema directory (dismech itself not changed):
+
+1. Copy `ecto_exposure.yaml` next to `dismech.yaml` and add `- ecto_exposure` to its imports. (Once the microschema is published at a stable URL, import it by URL instead.)
+2. Add a slot `exposure_expression` (range `EctoExposure`, inlined) to `ExposureDescriptor`, next to `term`: `term` for exposures ECTO has a term for, `exposure_expression` for the rest.
+
+Results: SchemaView loads both without clashes; `gen-pydantic` generates `EctoExposure` and `EctoTerm`; `linkml-validate -C Environmental` passes an entry using `exposure_term.exposure_expression`; `linkml-term-validator` with the ECTO adapter passes it and rejects a wrong route at `exposure_term.exposure_expression.route`.
+
+## Results
+
+Against the v2026-07-28 release. `roundtrip.py` wrote all 4497 TSV rows as `EctoExposure` (4497 distinct; no two ECTO classes share their parts):
+
+- 4445 rows: equivalent to the ECTO class.
+- 40 rows: not equivalent, all from `exposure_to_chemical_medium` and `exposure_to_change_medium` (Finding 1). Expected.
+- 1 row: ECTO:0300011, the role-wrapped pattern (Finding 6). Expected.
+- 11 rows: the ECTO class is newer than the release.
+- 0 unexpected cases.
+
+`linkml-validate` passes all 4497. `linkml-term-validator` passes 4483; the 14 failures are exactly the fillers in Findings 3 and 4.
+
+The two patient records: "lead via injection" falls under ECTO:9000945 "exposure to lead" and ECTO:0110003 "exposure via injection" (from `exposure_by_route`, newer than the release). "Increased salt in water" falls under ECTO:4000002 "exposure to increased salt", but not under ECTO:0400001 "exposure to increased salt in water" until #286 is fixed.
+
+## Open
+
+- Whether ECTO wants the stressor value set this wide or prefers to clean up the outlier fillers (#288) and narrow it.
+- Where to publish the microschema (PURL or w3id) so applications can import it by URL.

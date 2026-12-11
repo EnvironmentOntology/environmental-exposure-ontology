@@ -1,0 +1,16 @@
+# Must FAIL linkml-term-validator (-t EctoExposure): terms outside the allowed value sets.
+- stressor:
+    id: CHEBI:33585          # lead molecular entity (fine)
+  route:
+    id: CHEBI:33585          # not an exposure route
+- stressor:
+    id: CHEBI:33585
+  medium:
+    id: NCBITaxon:562        # not an environmental material
+- stressor:
+    id: CHEBI:18723          # nicotine (fine)
+  behavior:
+    id: ExO:0000060          # injection route, not a behaviour
+- stressor:
+    id: CHEBI:33585
+    label: arsenic           # wrong label

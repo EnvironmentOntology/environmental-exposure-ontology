@@ -1,0 +1,221 @@
+id: http://purl.obolibrary.org/obo/ecto/schema/ecto_exposure
+name: ecto_exposure
+title: ECTO exposure microschema
+description: >-
+  A small schema for describing an exposure (what someone or something was
+  exposed to, how, and in what) with terms from ECTO and the ontologies it
+  builds on. Use it inline in your own schema wherever you need an exposure,
+  for example as the value of an `exposure` slot on a patient record.
+
+  Describe the exposure by its parts instead of picking a single ECTO term:
+  a stressor (lead, Escherichia coli, cigarette smoke, heat), optionally the
+  route it got in by (injection, inhalation), the medium it came in (water,
+  food), whether it was a change in level (increased, decreased), or the
+  behaviour it came with (smoking, drinking). Any combination is allowed,
+  including ones ECTO has no named term for. Exposures described this way
+  can be matched against ECTO terms by the ECTO tooling; users of this
+  schema do not need to know how.
+
+  Every term must be one ECTO knows about. Check with linkml-term-validator
+  against an ECTO release (see the README).
+license: CC-BY-4.0
+see_also:
+  - https://github.com/EnvironmentOntology/environmental-exposure-ontology/tree/master/src/schema
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  ecto_exposure: http://purl.obolibrary.org/obo/ecto/schema/ecto_exposure/
+  ExO: http://purl.obolibrary.org/obo/ExO_
+  BFO: http://purl.obolibrary.org/obo/BFO_
+  CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+  ENVO: http://purl.obolibrary.org/obo/ENVO_
+  GO: http://purl.obolibrary.org/obo/GO_
+  NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  PATO: http://purl.obolibrary.org/obo/PATO_
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  obo: http://purl.obolibrary.org/obo/
+
+default_prefix: ecto_exposure
+default_range: string
+
+imports:
+  - linkml:types
+
+# All element names start with Ecto: LinkML imports share one namespace, and
+# importing schemas often have their own Term or ExposureRouteEnum.
+
+classes:
+
+  EctoExposure:
+    description: >-
+      An exposure, described by its parts. Give at least a stressor or a
+      route. "Lead via injection" is a stressor (lead) and a route
+      (injection); "increased salt in water" is a stressor (salt), a change
+      (increased) and a medium (water); "exposure via inhalation" is a route
+      alone.
+    attributes:
+      stressor:
+        range: EctoTerm
+        inlined: true
+        description: >-
+          What the exposure is to: a chemical (lead), a chemical role (opioid
+          agent), an organism (Escherichia coli), an environmental material
+          (dust), a process (flooding), a condition or quality (air
+          temperature), a medical action (radiotherapy), an activity or an
+          occupation.
+        bindings:
+          - binds_value_of: id
+            range: EctoStressorEnum
+            obligation_level: REQUIRED
+      change:
+        range: EctoTerm
+        inlined: true
+        description: >-
+          Use when the exposure is to a change in the level of the stressor,
+          e.g. increased (PATO:0000470) or decreased (PATO:0001997) salt.
+          Needs a stressor. Do not combine with behavior.
+        bindings:
+          - binds_value_of: id
+            range: EctoChangeEnum
+            obligation_level: REQUIRED
+      behavior:
+        range: EctoTerm
+        inlined: true
+        description: >-
+          Use when the stressor comes with a behaviour, e.g. nicotine through
+          consumption of an addictive substance (NBO:0001884). Needs a
+          stressor. Do not combine with change.
+        bindings:
+          - binds_value_of: id
+            range: EctoBehaviorEnum
+            obligation_level: REQUIRED
+      route:
+        range: EctoTerm
+        inlined: true
+        description: >-
+          How the stressor reached the exposed individual, e.g. ingestion
+          (ExO:0000056), inhalation (ExO:0000057), injection (ExO:0000060),
+          maternal (ExO:0000159).
+        bindings:
+          - binds_value_of: id
+            range: EctoRouteEnum
+            obligation_level: REQUIRED
+      medium:
+        range: EctoTerm
+        inlined: true
+        description: >-
+          What the stressor came in, e.g. liquid water (ENVO:00002006), air
+          (ENVO:00002005), a food.
+        bindings:
+          - binds_value_of: id
+            range: EctoMediumEnum
+            obligation_level: REQUIRED
+    any_of:
+      - slot_conditions:
+          stressor:
+            required: true
+      - slot_conditions:
+          route:
+            required: true
+    rules:
+      - description: A change needs a stressor.
+        preconditions:
+          slot_conditions:
+            change:
+              required: true
+        postconditions:
+          slot_conditions:
+            stressor:
+              required: true
+      - description: A behaviour needs a stressor.
+        preconditions:
+          slot_conditions:
+            behavior:
+              required: true
+        postconditions:
+          slot_conditions:
+            stressor:
+              required: true
+    none_of:
+      - all_of:
+          - slot_conditions:
+              change:
+                required: true
+          - slot_conditions:
+              behavior:
+                required: true
+
+  EctoTerm:
+    description: A term from ECTO or one of the ontologies it imports.
+    attributes:
+      id:
+        range: uriorcurie
+        required: true
+        description: The term's CURIE, e.g. CHEBI:33585.
+      label:
+        range: string
+        description: The term's label, e.g. lead molecular entity. Optional; checked against the ontology when given.
+
+enums:
+
+  EctoStressorEnum:
+    description: >-
+      Anything ECTO knows under one of these: chemical entity, role
+      (CHEBI), organism (NCBITaxon), material entity, process, quality or
+      disposition (BFO), activity or occupation (NCIT), behavior (GO).
+    reachable_from:
+      source_ontology: obo:ecto
+      source_nodes:
+        - CHEBI:24431  # chemical entity
+        - CHEBI:50906  # role
+        - NCBITaxon:1  # root
+        - BFO:0000040  # material entity
+        - BFO:0000015  # process
+        - BFO:0000020  # specifically dependent continuant (qualities, dispositions)
+        - NCIT:C43431  # Activity
+        - NCIT:C25193  # Occupation
+        - GO:0007610   # behavior
+      include_self: true
+      relationship_types:
+        - rdfs:subClassOf
+
+  EctoChangeEnum:
+    description: A quality such as increased or decreased (PATO).
+    reachable_from:
+      source_ontology: obo:ecto
+      source_nodes:
+        - PATO:0000001  # quality
+      include_self: true
+      relationship_types:
+        - rdfs:subClassOf
+
+  EctoBehaviorEnum:
+    description: A behaviour (GO, NBO).
+    reachable_from:
+      source_ontology: obo:ecto
+      source_nodes:
+        - GO:0007610  # behavior
+      include_self: true
+      relationship_types:
+        - rdfs:subClassOf
+
+  EctoRouteEnum:
+    description: An exposure route (ExO).
+    reachable_from:
+      source_ontology: obo:ecto
+      source_nodes:
+        - ExO:0000055  # exposure route
+      include_self: true
+      relationship_types:
+        - rdfs:subClassOf
+
+  EctoMediumEnum:
+    description: An environmental material (ENVO, FOODON).
+    reachable_from:
+      source_ontology: obo:ecto
+      source_nodes:
+        - ENVO:00010483  # environmental material
+      include_self: true
+      relationship_types:
+        - rdfs:subClassOf
