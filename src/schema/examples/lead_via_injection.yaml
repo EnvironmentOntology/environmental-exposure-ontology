@@ -1,0 +1,32 @@
+# Exposures that ECTO has no named class for, written as inline expressions.
+expressions:
+  - id: ecto_expr:example-lead-via-injection
+    label: exposure to lead via injection
+    stressor:
+      type: NamedStressor
+      entity: CHEBI:33585  # lead molecular entity (as used by ECTO:9000945 "exposure to lead")
+    route: ExO:0000060     # injection route
+
+  - id: ecto_expr:example-escherichia-coli-via-ingestion-in-water
+    label: exposure to Escherichia coli in water via ingestion
+    stressor:
+      type: NamedStressor
+      entity: NCBITaxon:562  # Escherichia coli
+    route: ExO:0000056       # ingestion route
+    medium: ENVO:00002006    # liquid water
+
+  - id: ecto_expr:example-increased-lead-in-water
+    label: exposure to increased lead in water
+    stressor:
+      type: ChangeInLevel
+      degree: PATO:0000470     # increased amount
+      attribute: CHEBI:33585   # lead molecular entity
+    medium: ENVO:00002006      # liquid water
+
+  - id: ecto_expr:example-cannabinoid-consumption-via-maternal
+    label: exposure to cannabinoid via consumption of an addictive substance via maternal
+    stressor:
+      type: BehaviorWithInput
+      behavior: NBO:0001884    # consumption of an addictive substance
+      substance: CHEBI:67194   # cannabinoid
+    route: ExO:0000159         # maternal
