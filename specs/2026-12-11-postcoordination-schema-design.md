@@ -54,7 +54,7 @@ The named-stressor patterns differ only in which fillers they allow. Their logic
 
 ## Findings
 
-1. **Medium relation.** `exposure_to_chemical_medium` and `exposure_to_change_medium` use RO:0002243 ("has exposure transport path"). `exposure_to_chemical_medium_route` uses RO:0016004 ("has exposure medium"). In the release, ECTO:0080003 "exposure to lead in water via ingestion" is not under ECTO:0090017 "exposure to lead in water". The schema uses RO:0016004. Until the two patterns are fixed, expressions with a medium will not be equivalent to classes from those two patterns. Tracked in `issues/issue_medium-relation-inconsistency.md`.
+1. **Medium relation.** `exposure_to_chemical_medium` and `exposure_to_change_medium` use RO:0002243 ("has exposure transport path"). `exposure_to_chemical_medium_route` uses RO:0016004 ("has exposure medium"). In the release, ECTO:0080003 "exposure to lead in water via ingestion" is not under ECTO:0090017 "exposure to lead in water". The schema uses RO:0016004. Until the two patterns are fixed, expressions with a medium will not be equivalent to classes from those two patterns. Tracked in #286. Pattern filler outliers (Findings 2 to 5) are in #288.
 2. **Declared variable ranges do not match the fillers in use.** The ranges were derived from the release (`ecto.obo`, reasoned is_a closure) over all filler values:
    - `exposure_to_organism` declares OBI:0100026; all 291 fillers are NCBITaxon.
    - `exposure_to_chemical` declares CHEBI:24431; 505 of its 2802 fillers are CHEBI roles (CHEBI:50906), e.g. "antihypertensive agent". Same in `exposure_to_chemical_route` (63 of 487).

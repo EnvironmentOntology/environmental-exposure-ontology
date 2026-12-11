@@ -31,7 +31,7 @@ EXPR_NS = "http://purl.obolibrary.org/obo/ecto/expression/"
 INGESTION = "ExO:0000056"
 
 # Patterns whose medium uses RO:0002243 instead of RO:0016004 (see
-# issues/issue_medium-relation-inconsistency.md). Rows from these are
+# EnvironmentOntology/environmental-exposure-ontology#286). Rows from these are
 # expected NOT to be equivalent until the patterns are fixed.
 MEDIUM_RO_0002243 = {"exposure_to_chemical_medium", "exposure_to_change_medium"}
 
