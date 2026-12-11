@@ -20,13 +20,11 @@ relations:
 annotationProperties:
   exact_synonym: oio:hasExactSynonym
   xref: oio:hasDbXref
-  contributor: dct:contributor
 
 vars:
   material: "'material'"
 
 data_list_vars:
-  orcid: xsd:anyURI  # ORCID of contributor
   exact_synonyms: xsd:string  # add a list of exact synonyms
   xrefs: xsd:anyURI  # add a list of external references
 
@@ -45,9 +43,6 @@ annotations:
     text: "occupational exposure to %s"
     vars:
       - material
-
-  - annotationProperty: contributor
-    value: orcid
 
 exact_synonym:
   value: exact_synonyms
