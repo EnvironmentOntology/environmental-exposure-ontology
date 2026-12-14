@@ -45,11 +45,20 @@ The full example is in `examples/patient_record/`.
 |---|---|---|
 | `stressor` | what the exposure is to | lead (CHEBI:33585), Escherichia coli (NCBITaxon:562), dust (ENVO:00002008), radiotherapy (MAXO) |
 | `route` | how it got in | ingestion (ExO:0000056), inhalation (ExO:0000057), injection (ExO:0000060), maternal (ExO:0000159) |
-| `medium` | what it came in | liquid water (ENVO:00002006), air (ENVO:00002005), a food (FOODON) |
+| `medium` | what contains the stressor when it reaches the exposed individual | liquid water (ENVO:00002006), water vapour (ENVO:01000266), air (ENVO:00002005), a food (FOODON) |
 | `change` | a change in level of the stressor | increased amount (PATO:0000470), decreased amount (PATO:0001997) |
 | `behavior` | a behaviour the stressor comes with | consumption of an addictive substance (NBO:0001884) |
 
 Every field is a term: `id` (required) and `label` (optional). Give at least a `stressor` or a `route`. `change` and `behavior` need a `stressor` and cannot be used together. Any other combination is allowed.
+
+## Choosing terms
+
+- **Stressor:** use the most specific term you know. If lead(2+) (CHEBI:49807) is what was measured, use it; it is grouped under lead molecular entity (CHEBI:33585) and so under "exposure to lead". A general term is fine when that is all you know: for Escherichia coli, the organism is enough, even if the actual stressor is one of its toxins.
+- **Medium:** record only the last medium, the one that contains the stressor when it reaches the individual. Lead in water that is vaporised and inhaled is medium water vapour, route inhalation (see `examples/patient_record/lead_in_water_vapour.yaml`). Lead in water used to cook a food, or lead in ground cinnamon, is medium the food, route ingestion. Earlier steps (the water the food was cooked in) are not recorded.
+- **Change:** leave it out unless the exposure is specifically to a raised or lowered level of the stressor. Most exposures have no change to speak of (lead has no safe level), or it is not known.
+- **Time:** when the exposure happened and for how long (acute or chronic, onset, duration) are not part of the exposure. Put them on the record that uses it, next to the `exposure` slot.
+
+Terms must be in the ECTO release (see Validating). Some terms you may want are not there yet, for example lead arsenate (CHEBI:81881) or a dermal route.
 
 ## Validating
 

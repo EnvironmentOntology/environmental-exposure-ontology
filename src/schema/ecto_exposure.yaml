@@ -29,6 +29,7 @@ prefixes:
   BFO: http://purl.obolibrary.org/obo/BFO_
   CHEBI: http://purl.obolibrary.org/obo/CHEBI_
   ENVO: http://purl.obolibrary.org/obo/ENVO_
+  FOODON: http://purl.obolibrary.org/obo/FOODON_
   GO: http://purl.obolibrary.org/obo/GO_
   NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
   NCIT: http://purl.obolibrary.org/obo/NCIT_
@@ -51,9 +52,11 @@ classes:
     description: >-
       An exposure, described by its parts. Give at least a stressor or a
       route. "Lead via injection" is a stressor (lead) and a route
-      (injection); "increased salt in water" is a stressor (salt), a change
-      (increased) and a medium (water); "exposure via inhalation" is a route
-      alone.
+      (injection); "lead in water vapour, inhaled" is a stressor (lead), a
+      medium (water vapour) and a route (inhalation); "exposure via
+      inhalation" is a route alone. When and for how long the exposure
+      happened (acute or chronic, onset, duration) is not part of the
+      exposure: record it on the record that uses it.
     attributes:
       stressor:
         range: EctoTerm
@@ -63,7 +66,11 @@ classes:
           agent), an organism (Escherichia coli), an environmental material
           (dust), a process (flooding), a condition or quality (air
           temperature), a medical action (radiotherapy), an activity or an
-          occupation.
+          occupation. Use the most specific term you know (lead(2+),
+          CHEBI:49807, if that is what was measured); exposures to more
+          specific terms are grouped under the general ones (lead(2+) under
+          lead molecular entity). A general term is fine when that is all
+          you know.
         bindings:
           - binds_value_of: id
             range: EctoStressorEnum
@@ -74,7 +81,9 @@ classes:
         description: >-
           Use when the exposure is to a change in the level of the stressor,
           e.g. increased (PATO:0000470) or decreased (PATO:0001997) salt.
-          Needs a stressor. Do not combine with behavior.
+          Leave it out when there is no change to speak of or it is not
+          known; most exposures have none. Needs a stressor. Do not combine
+          with behavior.
         bindings:
           - binds_value_of: id
             range: EctoChangeEnum
@@ -105,8 +114,10 @@ classes:
         range: EctoTerm
         inlined: true
         description: >-
-          What the stressor came in, e.g. liquid water (ENVO:00002006), air
-          (ENVO:00002005), a food.
+          What contains the stressor when it reaches the exposed individual,
+          e.g. liquid water (ENVO:00002006), water vapour (ENVO:01000266),
+          air (ENVO:00002005), a food. Only this last medium is recorded:
+          for lead in water used to cook a food, the medium is the food.
         bindings:
           - binds_value_of: id
             range: EctoMediumEnum
