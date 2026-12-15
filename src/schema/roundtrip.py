@@ -18,6 +18,11 @@ Usage (from the repository root):
     uv run src/schema/roundtrip.py --out /tmp/rt \
         --extra src/schema/examples/patient_record/*.yaml
 
+By default it reasons over the release (ecto.owl). To test pattern changes
+before a release, pass --ontology src/ontology/ecto-edit.owl (run
+`make patterns` first); every row is then compared, none is skipped as newer
+than the release.
+
 Needs uv (for linkml-owl) and docker (obolibrary/odkfull).
 """
 import argparse
@@ -38,9 +43,11 @@ EXPR_NS = "http://purl.obolibrary.org/obo/ecto/expression/"
 INGESTION = "ExO:0000056"
 PARTS = ("stressor", "change", "behavior", "route", "medium")
 
-# Patterns whose medium uses RO:0002243 instead of RO:0016004
-# (EnvironmentOntology/environmental-exposure-ontology#286). Rows from these
-# are expected NOT to be equivalent until the patterns are fixed.
+# Patterns whose medium used RO:0002243 instead of RO:0016004 in releases up
+# to v2026-07-28 (EnvironmentOntology/environmental-exposure-ontology#286,
+# fixed in the patterns since). Against those releases their rows are not
+# equivalent; against a later release they count as equivalent and this set
+# can be removed.
 MEDIUM_RO_0002243 = {"exposure_to_chemical_medium", "exposure_to_change_medium"}
 # The only pattern that wraps a CHEBI role as (has_role some ROLE). Everywhere
 # else ECTO uses roles directly as the stressor, and so does the microschema.
@@ -115,7 +122,7 @@ SELECT ?x ?sup ?label WHERE {
 }""" % EXPR_NS
 
 
-def reason(out_dir, ofn_files, image):
+def reason(out_dir, ofn_files, image, ontology):
     for name, q in (("eq.sparql", SPARQL_EQ), ("sup.sparql", SPARQL_SUP)):
         with open(os.path.join(out_dir, name), "w") as f:
             f.write(q)
@@ -124,7 +131,8 @@ def reason(out_dir, ofn_files, image):
         inputs += ["-i", "/out/" + os.path.basename(p)]
     run(["docker", "run", "--rm", "-v", f"{REPO}:/repo:ro", "-v", f"{out_dir}:/out",
          "-e", "ROBOT_JAVA_ARGS=-Xmx12G", image,
-         "robot", "merge", "-i", "/repo/ecto.owl", *inputs,
+         "robot", "--catalog", "/repo/src/ontology/catalog-v001.xml",
+         "merge", "-i", "/repo/" + ontology, *inputs,
          "reason", "--reasoner", "ELK", "--equivalent-classes-allowed", "all",
          "--axiom-generators", "SubClass EquivalentClass",
          "--exclude-tautologies", "structural",
@@ -159,6 +167,8 @@ def main():
     ap.add_argument("--out", required=True, help="output directory")
     ap.add_argument("--extra", nargs="*", default=[], help="records with an `exposure:` to classify")
     ap.add_argument("--image", default="obolibrary/odkfull:v1.7")
+    ap.add_argument("--ontology", default="ecto.owl",
+                    help="ontology to reason over, relative to the repository root (default: the release)")
     ap.add_argument("--report-only", action="store_true", help="reuse eq.tsv/sup.tsv from a previous run")
     args = ap.parse_args()
     out = os.path.abspath(args.out)
@@ -196,7 +206,7 @@ def main():
         if extras:
             ofns.append(os.path.join(out, "extra.ofn"))
             materialise(schema, [c for _, c in extras.values()], os.path.join(out, "extra.yaml"), ofns[-1])
-        reason(out, ofns, args.image)
+        reason(out, ofns, args.image, args.ontology)
 
     # Equivalences come back as pairs (ROBOT may chain A=B, B=C); close them.
     parent = {}
@@ -232,13 +242,13 @@ def main():
                 return f"{owner[c][0][1]} {owner[c][0][2]} (newer than the release)"
         return f"{c} {labels.get(c, '')}".strip()
 
-    released = released_classes()
+    released = released_classes() if args.ontology == "ecto.owl" else None
     stats = collections.Counter()
     per_pattern = collections.defaultdict(collections.Counter)
     problems = []
     for iri, rows in owner.items():
         for pattern, cls, name in rows:
-            if cls not in released:
+            if released is not None and cls not in released:
                 outcome = "not_in_release"
             elif cls in eq.get(iri, ()):
                 outcome = "equivalent"
