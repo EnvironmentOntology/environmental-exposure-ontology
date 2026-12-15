@@ -45,6 +45,10 @@ MEDIUM_RO_0002243 = {"exposure_to_chemical_medium", "exposure_to_change_medium"}
 # The only pattern that wraps a CHEBI role as (has_role some ROLE). Everywhere
 # else ECTO uses roles directly as the stressor, and so does the microschema.
 ROLE_WRAPPED = {"consumption_of_addictive_substance_by_role_route"}
+# Patterns whose genus is not 'exposure event' but a named subclass of it
+# without a logical definition (ECTO:0000981 occupational exposure). The
+# microschema has no field for that, so their rows are reported, not tested.
+NOT_EXPRESSIBLE = {"occupational_exposure_to_material"}
 
 
 def exposure_for(pattern, row):
@@ -161,12 +165,16 @@ def main():
     os.makedirs(out, exist_ok=True)
 
     classes, owner = [], collections.defaultdict(list)
+    skipped = collections.Counter()
     for fn in sorted(os.listdir(TSV_DIR)):
         if not fn.endswith(".tsv"):
             continue
         pattern = fn[:-4]
         with open(os.path.join(TSV_DIR, fn)) as f:
             for row in csv.DictReader(f, delimiter="\t"):
+                if pattern in NOT_EXPRESSIBLE:
+                    skipped[pattern] += 1
+                    continue
                 e = exposure_for(pattern, row)
                 iri = canonical_iri(e)
                 if iri not in owner:
@@ -243,6 +251,9 @@ def main():
                 problems.append((pattern, cls, name, iri, sorted(eq.get(iri, ())), sup.get(iri, [])))
             stats[outcome] += 1
             per_pattern[pattern][outcome] += 1
+    for pattern, n in skipped.items():
+        stats["not_expressible"] += n
+        per_pattern[pattern]["not_expressible"] += n
 
     report = os.path.join(out, "report.md")
     with open(report, "w") as f:

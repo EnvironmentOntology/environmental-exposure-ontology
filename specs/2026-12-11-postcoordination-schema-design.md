@@ -97,7 +97,7 @@ Files:
 
 - `src/schema/ecto_exposure.yaml` - the microschema. No OWL.
 - `src/schema/README.md` - user documentation.
-- `src/schema/examples/patient_record/` - a schema that imports the microschema (`PatientExposureRecord` with `patient_id`, `condition_occurrence_id`, `exposure`) and two records.
+- `src/schema/examples/patient_record/` - a schema that imports the microschema (`PatientExposureRecord` with `patient_id`, `condition_occurrence_id`, `exposure`) and two records (lead via injection; lead in water vapour, inhaled).
 - `src/schema/examples/invalid/` - exposures that must fail each validator.
 - `src/schema/owl/ecto_exposure_owl.yaml` - the OWL layer (maintainers only).
 - `src/schema/roundtrip.py` - the round-trip test.
@@ -146,7 +146,20 @@ Against the v2026-07-28 release. `roundtrip.py` wrote all 4497 TSV rows as `Ecto
 
 `linkml-validate` passes all 4497. `linkml-term-validator` passes 4483; the 14 failures are exactly the fillers in Findings 3 and 4.
 
-The two patient records: "lead via injection" falls under ECTO:9000945 "exposure to lead" and ECTO:0110003 "exposure via injection" (from `exposure_by_route`, newer than the release). "Increased salt in water" falls under ECTO:4000002 "exposure to increased salt", but not under ECTO:0400001 "exposure to increased salt in water" until #286 is fixed.
+The two patient records: "lead via injection" falls under ECTO:9000945 "exposure to lead" and ECTO:0110003 "exposure via injection" (from `exposure_by_route`, newer than the release). "Increased salt in water" falls under ECTO:4000002 "exposure to increased salt", but not under ECTO:0400001 "exposure to increased salt in water" until #286 is fixed. (That example was replaced after review, see below.)
+
+## Review of #285 (2026-12-14)
+
+@caufieldjh reviewed after merge. Changes made in response:
+
+- `medium` is defined as what contains the stressor when it reaches the exposed individual. Only that last medium is recorded; chains (lead in water used to cook a food) are out of scope. The OWL layer keeps RO:0016004 "has exposure medium".
+- The "increased salt in water" example was replaced by "lead in water vapour, inhaled", one of the review's own cases. The meaning of `change` is as vague as ECTO's `exposure_to_change` classes; filed separately.
+- README and field descriptions say to use the most specific stressor term known, to leave `change` out when there is no change or it is unknown, and that timing (acute or chronic, onset, duration) belongs on the record that uses the exposure, not in the microschema. ECTO classes have no duration, and dismech's `ExposureDescriptor` already has `onset` and `temporality`.
+- Validating against the ECTO release rejects real terms ECTO does not import (lead arsenate, CHEBI:81881; no cinnamon term; no dermal route, #288). Filed separately.
+
+Also found: master added `occupational_exposure_to_material`, whose genus is ECTO:0000981 "occupational exposure" (a primitive subclass of 'exposure event'). The microschema cannot express it, so `roundtrip.py` reports its rows as `not_expressible`. Filed separately.
+
+Round-trip on master's patterns (4536 rows) against the v2026-07-28 release: 4445 equivalent, 40 medium relation, 1 role wrapping, 3 not expressible, 47 newer than the release, 0 unexpected. "Lead in water vapour, inhaled" falls under "exposure to lead via inhalation" (ECTO:0900523, newer than the release).
 
 ## Open
 
