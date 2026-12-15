@@ -84,4 +84,6 @@ When the microschema is imported, run the same commands with your own schema and
 uv run src/schema/roundtrip.py --out /tmp/rt --extra src/schema/examples/patient_record/*.yaml
 ```
 
+It reasons over the release (`ecto.owl`) by default. To check pattern changes before a release, run `make patterns` and add `--ontology src/ontology/ecto-edit.owl`.
+
 Design and findings: `specs/2026-12-11-postcoordination-schema-design.md`.

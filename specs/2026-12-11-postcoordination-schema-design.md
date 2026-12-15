@@ -67,7 +67,7 @@ The named-stressor patterns differ only in which fillers they allow; their logic
 
 ## Findings
 
-1. **Medium relation.** `exposure_to_chemical_medium` and `exposure_to_change_medium` use RO:0002243 ("has exposure transport path"); `exposure_to_chemical_medium_route` uses RO:0016004 ("has exposure medium"). In the release, ECTO:0080003 "exposure to lead in water via ingestion" is not under ECTO:0090017 "exposure to lead in water". The OWL layer uses RO:0016004. Tracked in #286.
+1. **Medium relation.** `exposure_to_chemical_medium` and `exposure_to_change_medium` use RO:0002243 ("has exposure transport path"); `exposure_to_chemical_medium_route` uses RO:0016004 ("has exposure medium"). In the release, ECTO:0080003 "exposure to lead in water via ingestion" is not under ECTO:0090017 "exposure to lead in water". The OWL layer uses RO:0016004. Fixed in #286: all three medium patterns now use RO:0016004, effective from the first release after v2026-07-28.
 2. **Declared variable ranges do not match the fillers in use** (checked against the release `ecto.obo`, reasoned is_a closure):
    - `exposure_to_organism` declares OBI:0100026; all 291 fillers are NCBITaxon.
    - `exposure_to_chemical` declares CHEBI:24431; 505 of its 2802 fillers are CHEBI roles (CHEBI:50906), e.g. "antihypertensive agent". Same in `exposure_to_chemical_route` (63 of 487).
@@ -160,6 +160,10 @@ The two patient records: "lead via injection" falls under ECTO:9000945 "exposure
 Also found: master added `occupational_exposure_to_material`, whose genus is ECTO:0000981 "occupational exposure" (a primitive subclass of 'exposure event'). The microschema cannot express it, so `roundtrip.py` reports its rows as `not_expressible`. Filed separately.
 
 Round-trip on master's patterns (4536 rows) against the v2026-07-28 release: 4445 equivalent, 40 medium relation, 1 role wrapping, 3 not expressible, 47 newer than the release, 0 unexpected. "Lead in water vapour, inhaled" falls under "exposure to lead via inhalation" (ECTO:0900523, newer than the release).
+
+## Medium relation fixed (#286, 2026-12-15)
+
+`exposure_to_chemical_medium` and `exposure_to_change_medium` now use RO:0016004, as agreed on #286. In the reasoned edit file ECTO:0080003 "exposure to lead in water via ingestion" is under ECTO:0090017 "exposure to lead in water"; it is the only medium/route class with a medium-only counterpart. `roundtrip.py` gained `--ontology` to reason over `ecto-edit.owl` instead of the release. Against the edit file: 4532 of 4536 rows equivalent (the 40 medium rows and the 47 classes newer than the release included), 1 role wrapping, 3 not expressible, 0 unexpected. Against the v2026-07-28 release the 40 medium rows stay non-equivalent until the next release.
 
 ## Open
 
