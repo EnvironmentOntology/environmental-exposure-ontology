@@ -51,6 +51,13 @@ The full example is in `examples/patient_record/`.
 
 Every field is a term: `id` (required) and `label` (optional). Give at least a `stressor` or a `route`. `change` and `behavior` need a `stressor` and cannot be used together. Any other combination is allowed.
 
+`stressor`, `route` and `medium` are the parts in ECTO's general model of an exposure, which follows the Exposure Ontology (ExO). `change` and `behavior` are not in that model. They come from two groups of ECTO patterns, and the microschema has them so that those ECTO terms can be described by their parts too:
+
+- `change`: `exposure_to_change` and `exposure_to_change_medium`, e.g. "exposure to increased salt". What the change is relative to is not defined ([#294](https://github.com/EnvironmentOntology/environmental-exposure-ontology/issues/294)).
+- `behavior`: the `consumption_of_addictive_substance` patterns, e.g. "exposure to smoking nicotine". It is only for a substance taken in through a behaviour. When the exposure is to the behaviour itself, e.g. "exposure to tobacco smoking", the behaviour is the `stressor`.
+
+This is a gap in the general model. Until it is settled, the two fields may change.
+
 ## Choosing terms
 
 - **Stressor:** use the most specific term you know. If lead(2+) (CHEBI:49807) is what was measured, use it; it is grouped under lead molecular entity (CHEBI:33585) and so under "exposure to lead". A general term is fine when that is all you know: for Escherichia coli, the organism is enough, even if the actual stressor is one of its toxins.
