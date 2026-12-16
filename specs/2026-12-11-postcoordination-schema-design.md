@@ -167,50 +167,70 @@ Round-trip on master's patterns (4536 rows) against the v2026-07-28 release: 444
 
 ## Proposal for the gaps (2026-12-15)
 
-Status: proposed, nothing implemented.
+Status: the modelling of behaviours is agreed on #302 (2026-12-16), the rest is proposed. Nothing is implemented.
 
 ECTO's general model of an exposure has a stressor, a route and a medium (after ExO). The microschema has two fields that are not in it (`change`, `behavior`), and some exposures cannot be described at all.
 
 | Gap | Proposal | Needs from ECTO |
 |---|---|---|
-| `behavior` | Drop the field. A consumption behaviour is a route. | Change the three `consumption_of_addictive_substance` patterns |
+| `behavior` | Drop the field. A consumption behaviour is a value of the new `context` field. | Change the three `consumption_of_addictive_substance` patterns (#302) |
 | `change` | Keep the field, as an optional qualifier of the stressor | A decision on #294 |
 | Occupational, passive, active, prenatal and experimental exposures | Add an optional `context` field | New IDs for these classes (#299), and a decision on #296 |
 | Several stressors at once | Keep one stressor. Use the product or mixture as the stressor, or record one exposure per stressor | Components of products (#269) |
 | Receptor, outcome, concentration, duration, frequency | Leave out. They belong on the record that uses the exposure | Nothing |
 
-### Behaviour as a route
+### Behaviour as context
 
 "Nicotine through cigarette smoking" becomes:
 
 ```yaml
 exposure:
   stressor: {id: CHEBI:18723, label: nicotine}
-  route:
+  route: {id: ExO:0000057, label: inhalation route}
+  context:
+    - {id: ECTO:0000983, label: active exposure}
     - {id: NBO:0015007, label: cigarette smoking behavior}
 ```
 
-Reasons:
+Agreed on #302, three cases to tell apart:
 
-- RO:0002242 "has exposure route" is defined between an exposure event and "a process by which the exposure stressor comes into contact with the exposure receptor". Smoking is such a process. The relation has no domain or range in ECTO that rules it out.
-- The label template of the ECTO pattern is already "exposure to %s via %s".
-- Today the behaviour is the stimulus and the substance is nested inside it, so "exposure to smoking nicotine" (ECTO:0100002) is not under "exposure to nicotine" (ECTO:9000250).
+1. A person smokes: exposed to nicotine via inhalation, actively. Smoking is the context.
+2. Someone smokes next to them: exposed to nicotine via inhalation, passively. Smoking is the context.
+3. A child grows up with a parent who smokes: exposed to the smoking behaviour itself, with or without the smoke. Smoking is the stressor, as in `exposure_to_behavior`.
 
-Test: all 25 rows of the three patterns, rewritten with the behaviour as a route and classified with ELK over `ecto-edit.owl`.
+In ECTO, the substance becomes the stimulus and the behaviour is attached with RO:0002427 "causally downstream of or within":
+
+```
+'exposure event' and 'active exposure'
+  and 'has_exposure_stimulus' some SUBSTANCE
+  and 'causally downstream of or within' some BEHAVIOR
+```
+
+The 14 terms of `consumption_of_addictive_substance` are about a person's own consumption, so they get 'active exposure'. The 11 maternal terms do not, and keep the maternal route.
+
+The first version of this proposal made the behaviour a route. That was dropped because:
+
+- It fits cases 1 and 2 equally well.
+- 15 of the 25 rows use NBO:0001884 "consumption of an addictive substance", which does not say how the substance gets into the body.
+- In the maternal terms the mother smokes or drinks, but the fetus is exposed.
+
+The property chain of #46 (`has_exposure_stimulus` o `has_input` -> `has_exposure_stimulus`) was tested as well. It puts 24 of the 25 terms under the exposure to their substance without a pattern change, but keeps the behaviour as the stimulus and gives 32 other classes new parents. It can be decided separately.
+
+Test: all 25 rows rewritten as above and classified with ELK over `ecto-edit.owl`, with the inhalation route added to cigarette smoking, cigar smoking and snuffing.
 
 - None of the 25 ECTO classes is under an exposure to its substance today. All 25 rewritten classes are (or under its nearest parent, where ECTO has no class for the substance).
-- The hierarchy among the 25 stays the same (cigarette smoking under smoking), with one exception: "heroin via maternal" is no longer under "opioid agent via maternal". The test used the role directly as the stressor, see Finding 6 and #289.
+- The three classes with the inhalation route are under ECTO:0900393 "exposure to nicotine via inhalation".
+- Case 2 is under ECTO:0900393 and not under "exposure to cigarette smoking". Without 'active exposure' it is under both.
+- The maternal classes are no longer under the classes for own consumption. This is intended, the fetus does not smoke.
+- "Heroin via maternal" is no longer under "opioid agent via maternal". The test used the role directly as the stressor, see Finding 6 and #289.
 
 What it changes:
 
-- `route` becomes multivalued. Eleven of the 25 rows have a behaviour and the maternal route.
-- `EctoRouteEnum` gets NBO:0001845 "consumption behavior" as a second root. All 25 behaviours are under it. Other behaviours are not routes.
-- ECTO:0000987 "exposure via consumption behavior" has to be defined on the route instead of the stimulus. The 25 classes would no longer be under ECTO:0000989 "exposure to behavioral process".
-- A behaviour that is itself the exposure (violence, exercise, "exposure to tobacco smoking" ECTO:6000029) stays a stressor, as in `exposure_to_behavior`. The rule: if you can name the substance, the substance is the stressor and the behaviour is the route.
+- `route` stays single-valued and keeps its values (ExO).
+- ECTO:0000987 "exposure via consumption behavior" has to be defined with RO:0002427 instead of the stimulus. The 25 classes would no longer be under ECTO:0000989 "exposure to behavioral process".
+- A behaviour that is itself the exposure (violence, exercise, "exposure to tobacco smoking" ECTO:6000029) stays a stressor.
 
-Not proposed: an axiom that cigarette smoking implies the inhalation route. It works (cigarette smoking falls under "exposure to nicotine via inhalation"), but it would also apply to the maternal classes, where the fetus does not inhale. Give the inhalation route as well when it is known.
-
-Order: the ECTO patterns first, then the microschema. Until the patterns change, dropping the field would make all 25 rows fail the round trip. It is best done before the microschema is published at a URL, because it breaks data that uses `behavior`, and `route` becomes a list.
+Order: new IDs (#299), then the ECTO patterns (#302), then the microschema. Until the patterns change, dropping the field would make all 25 rows fail the round trip. It is best done before the microschema is published at a URL, because it breaks data that uses `behavior`.
 
 ### Change
 
@@ -218,7 +238,12 @@ Order: the ECTO patterns first, then the microschema. Until the patterns change,
 
 ### Context
 
-An optional, multivalued field with ECTO's own grouping classes as values: occupational, passive, active, prenatal and experimental exposure (now ECTO:0000981 to 0000984 and 0000986). In the OWL layer each value is one more conjunct.
+An optional, multivalued field for how the exposure came about. It has two kinds of values:
+
+- ECTO's own grouping classes: occupational, passive, active, prenatal and experimental exposure (now ECTO:0000981 to 0000984 and 0000986). In the OWL layer each value is one more conjunct.
+- Consumption behaviours (NBO:0001845 and its subclasses). In the OWL layer each value is `RO:0002427 some BEHAVIOR`.
+
+The OWL layer has to treat the two kinds differently. This has not been tried in linkml-owl; if it does not work in one field, it has to be two.
 
 ```yaml
 exposure:
@@ -227,7 +252,7 @@ exposure:
     - {id: ECTO:0000981, label: occupational exposure}
 ```
 
-This is the same logic as `occupational_exposure_to_material`, so its 3 rows, which the round trip skips now, become expressible. In the test they fall under "occupational exposure" and under the exposure to their material. This is option 2 of #296.
+The occupational example is the same logic as `occupational_exposure_to_material`, so its 3 rows, which the round trip skips now, become expressible. In the test they fall under "occupational exposure" and under the exposure to their material. This is option 2 of #296.
 
 Dietary exposure (ECTO:0000985) is not a value, because it is defined by the ingestion route.
 
