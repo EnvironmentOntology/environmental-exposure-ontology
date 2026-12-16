@@ -41,7 +41,7 @@ OWL_SCHEMA = os.path.join(HERE, "owl", "ecto_exposure_owl.yaml")
 TSV_DIR = os.path.join(REPO, "src", "patterns", "data", "default")
 EXPR_NS = "http://purl.obolibrary.org/obo/ecto/expression/"
 INGESTION = "ExO:0000056"
-PARTS = ("stressor", "change", "behavior", "route", "medium")
+PARTS = ("stressor", "change", "route", "medium", "context")
 
 # Patterns whose medium used RO:0002243 instead of RO:0016004 in releases up
 # to v2026-07-28 (EnvironmentOntology/environmental-exposure-ontology#286,
@@ -52,10 +52,16 @@ MEDIUM_RO_0002243 = {"exposure_to_chemical_medium", "exposure_to_change_medium"}
 # The only pattern that wraps a CHEBI role as (has_role some ROLE). Everywhere
 # else ECTO uses roles directly as the stressor, and so does the microschema.
 ROLE_WRAPPED = {"consumption_of_addictive_substance_by_role_route"}
-# Patterns whose genus is not 'exposure event' but a named subclass of it
-# without a logical definition (ECTO:0000981 occupational exposure). The
-# microschema has no field for that, so their rows are reported, not tested.
-NOT_EXPRESSIBLE = {"occupational_exposure_to_material"}
+# Patterns that still have the behaviour as the stimulus and the substance
+# nested in it. Agreed change: the substance is the stimulus and the behaviour
+# the context (EnvironmentOntology/environmental-exposure-ontology#302). Their
+# rows are written the agreed way, so they are not equivalent until the
+# patterns change; after that this set can be removed.
+BEHAVIOR_AS_STIMULUS = {"consumption_of_addictive_substance",
+                        "consumption_of_addictive_substance_route",
+                        "consumption_of_addictive_substance_by_role_route"}
+OCCUPATIONAL = "ECTO:0003016"
+ACTIVE = "ECTO:0003018"
 
 
 def exposure_for(pattern, row):
@@ -66,7 +72,12 @@ def exposure_for(pattern, row):
 
     e = {}
     if pattern.startswith("consumption_of_addictive_substance"):
-        e["stressor"], e["behavior"] = term("stressor"), term("behavior")
+        e["stressor"] = term("stressor")
+        # Without a route the term is about a person's own consumption; with
+        # one (maternal) the behaviour is the mother's.
+        e["context"] = ([] if term("route") else [{"id": ACTIVE}]) + [term("behavior")]
+    elif pattern == "occupational_exposure_to_material":
+        e["stressor"], e["context"] = term("material"), [{"id": OCCUPATIONAL}]
     elif term("degree"):
         e["stressor"], e["change"] = term("attribute"), term("degree")
     else:
@@ -78,7 +89,10 @@ def exposure_for(pattern, row):
 
 def canonical_iri(e):
     """Deterministic IRI from the term IDs."""
-    key = "|".join(f"{k}={e[k]['id'] if k in e else ''}" for k in PARTS)
+    def ids(v):
+        return ",".join(sorted(t["id"] for t in v)) if isinstance(v, list) else v["id"]
+
+    key = "|".join(f"{k}={ids(e[k]) if k in e else ''}" for k in PARTS)
     return "ecto_expr:" + hashlib.sha1(key.encode()).hexdigest()[:16]
 
 
@@ -88,7 +102,8 @@ def run(cmd):
 
 
 UV_OWL = ["uv", "run", "--no-project", "--python", "3.11",
-          "--with", "linkml-owl", "--with", "linkml", "--with", "py-horned-owl<1"]
+          "--with", "linkml-owl", "--with", "linkml>=1.11", "--with", "linkml-runtime>=1.11",
+          "--with", "py-horned-owl<1"]
 
 
 def merged_owl_schema(out_dir):
@@ -175,16 +190,12 @@ def main():
     os.makedirs(out, exist_ok=True)
 
     classes, owner = [], collections.defaultdict(list)
-    skipped = collections.Counter()
     for fn in sorted(os.listdir(TSV_DIR)):
         if not fn.endswith(".tsv"):
             continue
         pattern = fn[:-4]
         with open(os.path.join(TSV_DIR, fn)) as f:
             for row in csv.DictReader(f, delimiter="\t"):
-                if pattern in NOT_EXPRESSIBLE:
-                    skipped[pattern] += 1
-                    continue
                 e = exposure_for(pattern, row)
                 iri = canonical_iri(e)
                 if iri not in owner:
@@ -232,6 +243,8 @@ def main():
             labels[s] = r[2].strip('"').split('"@')[0]
         sup[iri_to_curie(r[0])].append(s)
 
+    released = released_classes() if args.ontology == "ecto.owl" else None
+
     def named(c):
         """Show a generated class by the ECTO class it is equivalent to."""
         if c.startswith("ecto_expr:"):
@@ -239,10 +252,11 @@ def main():
             if ecto:
                 return " / ".join(f"{x} {labels.get(x, '')}".strip() for x in ecto)
             if c in owner:
-                return f"{owner[c][0][1]} {owner[c][0][2]} (newer than the release)"
+                note = ("newer than the release" if released is not None and owner[c][0][1] not in released
+                        else "its row as written here, not equivalent to the ECTO class")
+                return f"{owner[c][0][1]} {owner[c][0][2]} ({note})"
         return f"{c} {labels.get(c, '')}".strip()
 
-    released = released_classes() if args.ontology == "ecto.owl" else None
     stats = collections.Counter()
     per_pattern = collections.defaultdict(collections.Counter)
     problems = []
@@ -256,14 +270,13 @@ def main():
                 outcome = "expected_medium_relation"
             elif pattern in ROLE_WRAPPED:
                 outcome = "expected_role_wrapping"
+            elif pattern in BEHAVIOR_AS_STIMULUS:
+                outcome = "expected_behavior_as_stimulus"
             else:
                 outcome = "UNEXPECTED"
                 problems.append((pattern, cls, name, iri, sorted(eq.get(iri, ())), sup.get(iri, [])))
             stats[outcome] += 1
             per_pattern[pattern][outcome] += 1
-    for pattern, n in skipped.items():
-        stats["not_expressible"] += n
-        per_pattern[pattern]["not_expressible"] += n
 
     report = os.path.join(out, "report.md")
     with open(report, "w") as f:

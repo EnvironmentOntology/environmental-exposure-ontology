@@ -10,11 +10,11 @@ description: >-
   Describe the exposure by its parts instead of picking a single ECTO term:
   a stressor (lead, Escherichia coli, cigarette smoke, heat), optionally the
   route it got in by (injection, inhalation), the medium it came in (water,
-  food), whether it was a change in level (increased, decreased), or the
-  behaviour it came with (smoking, drinking). Any combination is allowed,
-  including ones ECTO has no named term for. Exposures described this way
-  can be matched against ECTO terms by the ECTO tooling; users of this
-  schema do not need to know how.
+  food), whether it was a change in level (increased, decreased), and the
+  context it came about in (occupational, passive, through smoking). Any
+  combination is allowed, including ones ECTO has no named term for.
+  Exposures described this way can be matched against ECTO terms by the ECTO
+  tooling; users of this schema do not need to know how.
 
   Every term must be one ECTO knows about. Check with linkml-term-validator
   against an ECTO release (see the README).
@@ -28,9 +28,11 @@ prefixes:
   ExO: http://purl.obolibrary.org/obo/ExO_
   BFO: http://purl.obolibrary.org/obo/BFO_
   CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+  ECTO: http://purl.obolibrary.org/obo/ECTO_
   ENVO: http://purl.obolibrary.org/obo/ENVO_
   FOODON: http://purl.obolibrary.org/obo/FOODON_
   GO: http://purl.obolibrary.org/obo/GO_
+  NBO: http://purl.obolibrary.org/obo/NBO_
   NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
   NCIT: http://purl.obolibrary.org/obo/NCIT_
   PATO: http://purl.obolibrary.org/obo/PATO_
@@ -65,12 +67,14 @@ classes:
           What the exposure is to: a chemical (lead), a chemical role (opioid
           agent), an organism (Escherichia coli), an environmental material
           (dust), a process (flooding), a condition or quality (air
-          temperature), a medical action (radiotherapy), an activity or an
-          occupation. Use the most specific term you know (lead(2+),
-          CHEBI:49807, if that is what was measured); exposures to more
-          specific terms are grouped under the general ones (lead(2+) under
-          lead molecular entity). A general term is fine when that is all
-          you know.
+          temperature), a medical action (radiotherapy), a behaviour
+          (violence), an activity or an occupation. If someone takes in a
+          substance by smoking or drinking, the substance is the stressor
+          and the behaviour goes in context. Use the most specific term you
+          know (lead(2+), CHEBI:49807, if that is what was measured);
+          exposures to more specific terms are grouped under the general ones
+          (lead(2+) under lead molecular entity). A general term is fine when
+          that is all you know.
         bindings:
           - binds_value_of: id
             range: EctoStressorEnum
@@ -82,22 +86,10 @@ classes:
           Use when the exposure is to a change in the level of the stressor,
           e.g. increased (PATO:0000470) or decreased (PATO:0001997) salt.
           Leave it out when there is no change to speak of or it is not
-          known; most exposures have none. Needs a stressor. Do not combine
-          with behavior.
+          known; most exposures have none. Needs a stressor.
         bindings:
           - binds_value_of: id
             range: EctoChangeEnum
-            obligation_level: REQUIRED
-      behavior:
-        range: EctoTerm
-        inlined: true
-        description: >-
-          Use when the stressor comes with a behaviour, e.g. nicotine through
-          consumption of an addictive substance (NBO:0001884). Needs a
-          stressor. Do not combine with change.
-        bindings:
-          - binds_value_of: id
-            range: EctoBehaviorEnum
             obligation_level: REQUIRED
       route:
         range: EctoTerm
@@ -122,6 +114,22 @@ classes:
           - binds_value_of: id
             range: EctoMediumEnum
             obligation_level: REQUIRED
+      context:
+        range: EctoTerm
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        description: >-
+          How the exposure came about, as one or more terms: the kind of
+          exposure (occupational, passive, active, prenatal or experimental
+          exposure) and the consumption behaviour behind it, e.g. cigarette
+          smoking (NBO:0015007). The behaviour can be someone else's: for
+          second-hand smoke, give cigarette smoking and passive exposure; for
+          a person's own smoking, cigarette smoking and active exposure.
+        bindings:
+          - binds_value_of: id
+            range: EctoContextEnum
+            obligation_level: REQUIRED
     any_of:
       - slot_conditions:
           stressor:
@@ -139,23 +147,6 @@ classes:
           slot_conditions:
             stressor:
               required: true
-      - description: A behaviour needs a stressor.
-        preconditions:
-          slot_conditions:
-            behavior:
-              required: true
-        postconditions:
-          slot_conditions:
-            stressor:
-              required: true
-    none_of:
-      - all_of:
-          - slot_conditions:
-              change:
-                required: true
-          - slot_conditions:
-              behavior:
-                required: true
 
   EctoTerm:
     description: A term from ECTO or one of the ontologies it imports.
@@ -201,16 +192,6 @@ enums:
       relationship_types:
         - rdfs:subClassOf
 
-  EctoBehaviorEnum:
-    description: A behaviour (GO, NBO).
-    reachable_from:
-      source_ontology: obo:ecto
-      source_nodes:
-        - GO:0007610  # behavior
-      include_self: true
-      relationship_types:
-        - rdfs:subClassOf
-
   EctoRouteEnum:
     description: An exposure route (ExO).
     reachable_from:
@@ -227,6 +208,39 @@ enums:
       source_ontology: obo:ecto
       source_nodes:
         - ENVO:00010483  # environmental material
+      include_self: true
+      relationship_types:
+        - rdfs:subClassOf
+
+  EctoContextEnum:
+    description: >-
+      One of ECTO's kinds of exposure (the listed values), or a consumption
+      behaviour (NBO).
+    permissible_values:
+      ECTO:0003016:
+        title: occupational exposure
+        meaning: ECTO:0003016
+        description: In the course of the person's work.
+      ECTO:0003017:
+        title: passive exposure
+        meaning: ECTO:0003017
+        description: Without seeking out or taking in the stressor oneself.
+      ECTO:0003018:
+        title: active exposure
+        meaning: ECTO:0003018
+        description: The person seeks out or takes in the stressor themselves.
+      ECTO:0003019:
+        title: prenatal exposure
+        meaning: ECTO:0003019
+        description: The exposed individual is an embryo or fetus.
+      ECTO:0003021:
+        title: experimental exposure
+        meaning: ECTO:0003021
+        description: Administered as part of an experiment or study.
+    reachable_from:
+      source_ontology: obo:ecto
+      source_nodes:
+        - NBO:0001845  # consumption behavior
       include_self: true
       relationship_types:
         - rdfs:subClassOf
