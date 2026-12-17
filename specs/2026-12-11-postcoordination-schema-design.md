@@ -169,13 +169,13 @@ Round-trip on master's patterns (4536 rows) against the v2026-07-28 release: 444
 
 ## Proposal for the gaps (2026-12-15)
 
-Status: `context` is implemented in the microschema (2026-12-17), after the modelling of behaviours was agreed on #302. The ECTO patterns have not changed yet. The other rows are proposed.
+Status: `context` is implemented in the microschema (2026-12-17), after the modelling of behaviours was agreed on #302. The ECTO patterns have changed as well. The other rows are proposed.
 
 ECTO's general model of an exposure has a stressor, a route and a medium (after ExO). The first version of the microschema had two fields that are not in it (`change`, `behavior`), and some exposures could not be described at all.
 
 | Gap | Proposal | Needs from ECTO |
 |---|---|---|
-| `behavior` | Done: dropped. A consumption behaviour is a value of the new `context` field. | Change the three `consumption_of_addictive_substance` patterns (#302) |
+| `behavior` | Done: dropped. A consumption behaviour is a value of the new `context` field. | Done: the `consumption_of_addictive_substance` patterns (#302) |
 | `change` | Keep the field, as an optional qualifier of the stressor | A decision on #294 |
 | Occupational, passive, active, prenatal and experimental exposures | Done: values of the new `context` field | New IDs for these classes (#299), and a decision on #296 |
 | Several stressors at once | Keep one stressor. Use the product or mixture as the stressor, or record one exposure per stressor | Components of products (#269) |
@@ -229,10 +229,10 @@ Test: all 25 rows rewritten as above and classified with ELK over `ecto-edit.owl
 What it changes:
 
 - `route` stays single-valued and keeps its values (ExO).
-- ECTO:0003022 "exposure via consumption behavior" has to be defined with RO:0002427 instead of the stimulus. The 25 classes would no longer be under ECTO:0003023 "exposure to behavioral process".
+- ECTO:0003022 "exposure via consumption behavior" is defined with RO:0002427 instead of the stimulus. The 25 classes are no longer under ECTO:0003023 "exposure to behavioral process".
 - A behaviour that is itself the exposure (violence, exercise, "exposure to tobacco smoking" ECTO:6000029) stays a stressor.
 
-The microschema changed before the ECTO patterns (#302), so that nobody starts using `behavior`. Until the patterns change, `roundtrip.py` reports the 25 rows as `expected_behavior_as_stimulus`.
+The microschema changed before the ECTO patterns (#302), so that nobody starts using `behavior`. Against releases up to v2026-07-28, `roundtrip.py` reports their rows as `expected_behavior_as_stimulus`.
 
 ### Change
 
@@ -271,6 +271,16 @@ Second-hand smoke (`examples/patient_record/second_hand_smoke.yaml`) falls under
 The changed schema still imports into a copy of dismech's schema, and an entry with `context` passes both validators there.
 
 Versions: linkml-term-validator 0.4.1 ignores `-a` (0.4.5 works), and linkml-runtime 1.10 cannot load a list of terms without labels (1.11 works).
+
+## ECTO patterns changed (#302, 2026-12-17)
+
+The three `consumption_of_addictive_substance` patterns have the substance as the stimulus and the behaviour attached with RO:0002427. Cigarette smoking, cigar smoking and snuffing moved to a new pattern, `consumption_of_addictive_substance_active_route`, with the inhalation route; NBO defines these behaviours as inhaling. NBO's definition of pipe smoking says "tasting or inhaling", so ECTO:0100010 has no route.
+
+`consumption_of_addictive_substance_by_role_route` keeps its `has_role` wrap (#289), which also keeps "heroin via maternal" under "opioid agent via maternal".
+
+Round trip against `ecto-edit.owl`: 4535 of 4536 rows equivalent, 1 role wrapping (ECTO:0300011), 0 unexpected. A cigarette smoker described in the microschema (nicotine, inhalation, active exposure, cigarette smoking) is equivalent to ECTO:0100003 "exposure to cigarette smoking".
+
+"Exposure to hunting" (ECTO:6000030) is no longer under ECTO:0003022, because hunting is its stimulus and not its context.
 
 ## Open
 

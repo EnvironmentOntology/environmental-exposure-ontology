@@ -91,7 +91,7 @@ When the microschema is imported, run the same commands with your own schema and
 
 ## For ECTO maintainers
 
-`owl/ecto_exposure_owl.yaml` turns `EctoExposure` instances into OWL classes built like ECTO's DOSDP patterns, so a reasoner can place them in ECTO. `roundtrip.py` checks that every pattern row, written as an `EctoExposure`, comes out equivalent to its ECTO class, and shows where extra records fall. The rows of the `consumption_of_addictive_substance` patterns are not equivalent until those patterns change ([#302](https://github.com/EnvironmentOntology/environmental-exposure-ontology/issues/302)).
+`owl/ecto_exposure_owl.yaml` turns `EctoExposure` instances into OWL classes built like ECTO's DOSDP patterns, so a reasoner can place them in ECTO. `roundtrip.py` checks that every pattern row, written as an `EctoExposure`, comes out equivalent to its ECTO class, and shows where extra records fall. One row is not: ECTO:0300011, whose pattern wraps the role ([#289](https://github.com/EnvironmentOntology/environmental-exposure-ontology/issues/289)).
 
 ```bash
 uv run src/schema/roundtrip.py --out /tmp/rt --extra src/schema/examples/patient_record/*.yaml

@@ -52,14 +52,16 @@ MEDIUM_RO_0002243 = {"exposure_to_chemical_medium", "exposure_to_change_medium"}
 # The only pattern that wraps a CHEBI role as (has_role some ROLE). Everywhere
 # else ECTO uses roles directly as the stressor, and so does the microschema.
 ROLE_WRAPPED = {"consumption_of_addictive_substance_by_role_route"}
-# Patterns that still have the behaviour as the stimulus and the substance
-# nested in it. Agreed change: the substance is the stimulus and the behaviour
-# the context (EnvironmentOntology/environmental-exposure-ontology#302). Their
-# rows are written the agreed way, so they are not equivalent until the
-# patterns change; after that this set can be removed.
-BEHAVIOR_AS_STIMULUS = {"consumption_of_addictive_substance",
-                        "consumption_of_addictive_substance_route",
-                        "consumption_of_addictive_substance_by_role_route"}
+# Patterns about a person's own consumption ('active exposure'). In the other
+# consumption patterns the behaviour can be someone else's (maternal).
+OWN_CONSUMPTION = {"consumption_of_addictive_substance",
+                   "consumption_of_addictive_substance_active_route"}
+# Patterns that had the behaviour as the stimulus, with the substance nested
+# in it, in releases up to v2026-07-28
+# (EnvironmentOntology/environmental-exposure-ontology#302, fixed in the
+# patterns since). Against those releases their rows are not equivalent;
+# against a later release they count as equivalent and this set can be removed.
+BEHAVIOR_AS_STIMULUS = OWN_CONSUMPTION | {"consumption_of_addictive_substance_route"}
 OCCUPATIONAL = "ECTO:0003016"
 ACTIVE = "ECTO:0003018"
 
@@ -73,9 +75,7 @@ def exposure_for(pattern, row):
     e = {}
     if pattern.startswith("consumption_of_addictive_substance"):
         e["stressor"] = term("stressor")
-        # Without a route the term is about a person's own consumption; with
-        # one (maternal) the behaviour is the mother's.
-        e["context"] = ([] if term("route") else [{"id": ACTIVE}]) + [term("behavior")]
+        e["context"] = ([{"id": ACTIVE}] if pattern in OWN_CONSUMPTION else []) + [term("behavior")]
     elif pattern == "occupational_exposure_to_material":
         e["stressor"], e["context"] = term("material"), [{"id": OCCUPATIONAL}]
     elif term("degree"):
