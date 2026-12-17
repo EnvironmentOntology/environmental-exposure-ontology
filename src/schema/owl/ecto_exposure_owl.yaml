@@ -10,12 +10,15 @@ description: >-
       and [has exposure stimulus (RO:0002309) some STIMULUS]
       and [has exposure route (RO:0002242) some ROUTE]
       and [has exposure medium (RO:0016004) some MEDIUM]
+      and [CONTEXT]*
 
   where STIMULUS is the stressor, or
   CHANGE and (characteristic of (RO:0000052) some STRESSOR) when a change is
-  given (exposure_to_change patterns), or
-  BEHAVIOR and (has input (RO:0002233) some STRESSOR) when a behaviour is
-  given (consumption_of_addictive_substance patterns).
+  given (exposure_to_change patterns).
+
+  Each context value is one more conjunct: an ECTO class (occupational
+  exposure) as it is, a behaviour as
+  causally downstream of or within (RO:0002427) some BEHAVIOR.
 
   Usage (needs py-horned-owl<1):
   linkml-data2owl -s ecto_exposure_owl.yaml -C EctoExposureClassSet data.yaml -o out.ofn
@@ -82,8 +85,6 @@ classes:
         {%- if stressor -%}
         {%- if change -%}
         {%- set stim = "ObjectIntersectionOf(" ~ change.id ~ " ObjectSomeValuesFrom(RO:0000052 " ~ stressor.id ~ "))" -%}
-        {%- elif behavior -%}
-        {%- set stim = "ObjectIntersectionOf(" ~ behavior.id ~ " ObjectSomeValuesFrom(RO:0002233 " ~ stressor.id ~ "))" -%}
         {%- else -%}
         {%- set stim = stressor.id -%}
         {%- endif -%}
@@ -92,7 +93,10 @@ classes:
         EquivalentClasses({{ iri }} ObjectIntersectionOf(ExO:0000002
         {%- if stressor %} ObjectSomeValuesFrom(RO:0002309 {{ stim }}){% endif %}
         {%- if route %} ObjectSomeValuesFrom(RO:0002242 {{ route.id }}){% endif %}
-        {%- if medium %} ObjectSomeValuesFrom(RO:0016004 {{ medium.id }}){% endif %}))
+        {%- if medium %} ObjectSomeValuesFrom(RO:0016004 {{ medium.id }}){% endif %}
+        {%- for c in context or [] %}
+        {%- if c.id.startswith("ECTO:") %} {{ c.id }}{% else %} ObjectSomeValuesFrom(RO:0002427 {{ c.id }}){% endif %}
+        {%- endfor %}))
         {%- if class_label %}
         AnnotationAssertion(rdfs:label {{ iri }} "{{ class_label }}")
         {%- endif %}
