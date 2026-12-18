@@ -46,6 +46,7 @@ Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_6000000>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_9000157>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ExO_0000002>))
 Declaration(Class(<http://purl.obolibrary.org/obo/FOODON_00002403>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0010001>))
 Declaration(Class(<http://purl.obolibrary.org/obo/GO_0007610>))
 Declaration(Class(<http://purl.obolibrary.org/obo/NBO_0001845>))
 Declaration(Class(<http://purl.obolibrary.org/obo/RO_0002310>))
@@ -159,6 +160,142 @@ AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.oboli
 AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0003023> "Broad grouping for behaviour-based exposures, defined on GO 'behavior' (GO:0007610). 'exposure to behavior' (ECTO:6000000, defined on the NCIT behaviour class) is asserted as a subclass of this class on the ECTO side, so NCIT-, GO- and NBO-based behaviour exposures share a common ancestor without ECTO asserting any relationship between the external behaviour classes themselves.")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003023> "exposure to behavioral process")
 EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0003023> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/GO_0007610>)))
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0010001> (exposure to qualitative environmental quality)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0010001> "An exposure to an environmental quality that is described qualitatively, such as an increase or decrease relative to a normal or reference level.")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0010001> "qualitative exposure")
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0010001> "Grouping class with asserted subclasses. It was defined with PATO:0000068 'qualitative', which PATO obsoleted without a replacement (pato-ontology/pato#602).")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0010001> "exposure to qualitative environmental quality")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0010001> <http://purl.obolibrary.org/obo/ECTO_0010000>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0001055> (exposure to decreased air temperature)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0001055> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0001057> (exposure to decreased temperature)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0001057> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0010010> (exposure to increased osmolarity)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0010010> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000001> (exposure to increased temperature)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000001> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000002> (exposure to increased salt)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000002> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000003> (exposure to decreased salt)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000003> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000004> (exposure to increased methane)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000004> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000005> (exposure to decreased methane)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000005> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000008> (exposure to increased sucrose)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000008> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000009> (exposure to increased protein)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000009> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000010> (exposure to increased monosaccharide)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000010> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000011> (exposure to increased cholesterol)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000011> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000012> (exposure to increased triglyceride)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000012> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000017> (exposure to decreased sucrose)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000017> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000018> (exposure to decreased protein)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000018> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000019> (exposure to decreased monosaccharide)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000019> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000020> (exposure to decreased cholesterol)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000020> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000021> (exposure to decreased triglyceride)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000021> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000024> (exposure to increased air pressure)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000024> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000025> (exposure to increased pressure)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000025> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000026> (exposure to decreased pressure)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000026> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000029> (exposure to increased soil temperature)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000029> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000030> (exposure to decreased soil temperature)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000030> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000031> (exposure to increased water temperature)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000031> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000032> (exposure to decreased water temperature)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000032> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000033> (exposure to decreased water pressure)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000033> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000034> (exposure to increased air temperature)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000034> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000035> (exposure to increased water pressure)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000035> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000036> (exposure to decreased air pressure)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000036> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000037> (exposure to decreased arginine)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000037> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000038> (exposure to decreased leucine)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000038> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_4000039> (exposure to decreased lysine)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000039> <http://purl.obolibrary.org/obo/ECTO_0010001>)
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_2000052> (exposure to radioactivity)
 
