@@ -9685,7 +9685,7 @@
       "type" : "CLASS",
       "meta" : {
         "definition" : {
-          "val" : "An exposure event in which the exposure receptor comes into contact with the exposure stressor through the consumption of food or drink as part of the diet."
+          "val" : "An exposure event in which the exposure stimulus is a food material, such as a food, a drink or a diet, and the exposure route is ingestion."
         },
         "basicPropertyValues" : [ {
           "pred" : "http://purl.org/dc/elements/1.1/creator",
@@ -9755,11 +9755,12 @@
       "type" : "CLASS",
       "meta" : {
         "definition" : {
-          "val" : "A exposure event involving the interaction of an exposure receptor to obsolete qualitative."
+          "val" : "An exposure to an environmental quality that is described qualitatively, such as an increase or decrease relative to a normal or reference level."
         },
+        "comments" : [ "Grouping class with asserted subclasses. It was defined with PATO:0000068 'qualitative', which PATO obsoleted without a replacement (pato-ontology/pato#602)." ],
         "synonyms" : [ {
           "pred" : "hasExactSynonym",
-          "val" : "obsolete qualitative exposure"
+          "val" : "qualitative exposure"
         } ]
       }
     }, {
@@ -27994,16 +27995,15 @@
       }
     }, {
       "id" : "http://purl.obolibrary.org/obo/ECTO_4000000",
-      "lbl" : "exposure to change",
+      "lbl" : "obsolete exposure to change",
       "type" : "CLASS",
       "meta" : {
-        "definition" : {
-          "val" : "A exposure event involving the interaction of an exposure receptor to obsolete deviation (from_normal) of characteristic."
-        },
-        "synonyms" : [ {
-          "pred" : "hasExactSynonym",
-          "val" : "exposure to obsolete deviation (from_normal) in characteristic"
-        } ]
+        "comments" : [ "Defined with PATO:0000069, which PATO obsoleted (pato-ontology/pato#602). The increased and decreased exposures it grouped are under ECTO:0010001 and ECTO:0010003." ],
+        "basicPropertyValues" : [ {
+          "pred" : "http://www.geneontology.org/formats/oboInOwl#consider",
+          "val" : "ECTO:0010003"
+        } ],
+        "deprecated" : true
       }
     }, {
       "id" : "http://purl.obolibrary.org/obo/ECTO_4000001",
@@ -69500,6 +69500,9 @@
       "id" : "http://purl.obolibrary.org/obo/FOODON_00002307",
       "type" : "CLASS"
     }, {
+      "id" : "http://purl.obolibrary.org/obo/FOODON_00002403",
+      "type" : "CLASS"
+    }, {
       "id" : "http://purl.obolibrary.org/obo/FOODON_00002473",
       "type" : "CLASS"
     }, {
@@ -71669,12 +71672,6 @@
       "id" : "http://purl.obolibrary.org/obo/PATO_0000001",
       "type" : "CLASS"
     }, {
-      "id" : "http://purl.obolibrary.org/obo/PATO_0000068",
-      "type" : "CLASS"
-    }, {
-      "id" : "http://purl.obolibrary.org/obo/PATO_0000069",
-      "type" : "CLASS"
-    }, {
       "id" : "http://purl.obolibrary.org/obo/PATO_0000470",
       "type" : "CLASS"
     }, {
@@ -71770,6 +71767,10 @@
       "propertyType" : "ANNOTATION"
     }, {
       "id" : "http://purl.org/dc/terms/license",
+      "type" : "PROPERTY",
+      "propertyType" : "ANNOTATION"
+    }, {
+      "id" : "http://www.geneontology.org/formats/oboInOwl#consider",
       "type" : "PROPERTY",
       "propertyType" : "ANNOTATION"
     }, {
@@ -72216,7 +72217,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0001055",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_0001055",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_0001057",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0001057",
       "pred" : "is_a",
@@ -72318,10 +72327,6 @@
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0003002",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
-    }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0003003",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ExO_0000002"
@@ -72392,11 +72397,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0003020",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ExO_0000002"
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0003020",
-      "pred" : "http://purl.obolibrary.org/obo/RO_0002242",
-      "obj" : "http://purl.obolibrary.org/obo/ExO_0000056"
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_0003020",
+      "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
+      "obj" : "http://purl.obolibrary.org/obo/FOODON_00002403"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0003021",
       "pred" : "is_a",
@@ -72428,11 +72437,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0010001",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ExO_0000002"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0010001",
-      "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
-      "obj" : "http://purl.obolibrary.org/obo/PATO_0000068"
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010000"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0010002",
       "pred" : "is_a",
@@ -72497,6 +72502,10 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0010009",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
       "obj" : "http://purl.obolibrary.org/obo/PATO_0002284"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_0010010",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0010010",
       "pred" : "is_a",
@@ -72580,15 +72589,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070004",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070004",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070004",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070004",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -72596,15 +72597,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070005",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070005",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070005",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070005",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -72612,15 +72605,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070006",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070006",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070006",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070006",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -72636,15 +72621,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070008",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070008",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070008",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070008",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -72676,15 +72653,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070012",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070012",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070012",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070012",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -72692,15 +72661,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070013",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070013",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070013",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070013",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -72896,15 +72857,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070038",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070038",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070038",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070038",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -72992,15 +72945,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070048",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070048",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070048",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070048",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73140,15 +73085,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070064",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070064",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070064",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070064",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73192,23 +73129,11 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070069",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070069",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070069",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070069",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
       "obj" : "http://purl.obolibrary.org/obo/FOODON_00003445"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070070",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070070",
       "pred" : "is_a",
@@ -73252,15 +73177,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070075",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070075",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070075",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070075",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73348,15 +73265,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070086",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070086",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070086",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070086",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73396,15 +73305,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070091",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070091",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070091",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070091",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73436,15 +73337,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070095",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070095",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070095",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070095",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73460,15 +73353,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070097",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070097",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070097",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070097",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73484,15 +73369,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070099",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070099",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070099",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070099",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73500,15 +73377,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070100",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070100",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070100",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070100",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73524,15 +73393,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070102",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070102",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070102",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070102",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73548,15 +73409,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070104",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070104",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070104",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070104",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73564,15 +73417,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070105",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070105",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070105",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070105",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73580,15 +73425,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070106",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070106",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070106",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070106",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73596,15 +73433,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070107",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070107",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070107",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070107",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73612,15 +73441,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070108",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070108",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070108",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070108",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73628,15 +73449,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070109",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070109",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070109",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070109",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73644,15 +73457,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070110",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070110",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070110",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070110",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73660,15 +73465,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070111",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070111",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070111",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070111",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73676,15 +73473,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070112",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070112",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070112",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070112",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73692,15 +73481,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070113",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070113",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070113",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070113",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73708,15 +73489,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070114",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070114",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070114",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070114",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73724,15 +73497,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070115",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070115",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070115",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070115",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73740,15 +73505,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070116",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070116",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070116",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070116",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73756,15 +73513,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070117",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070117",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070117",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070117",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73772,15 +73521,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070118",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070118",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070118",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070118",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73788,15 +73529,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070119",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070119",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070119",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070119",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73804,15 +73537,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070120",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070120",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070120",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070120",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73820,15 +73545,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070121",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070121",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070121",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070121",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73836,15 +73553,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070122",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070122",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070122",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070122",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73852,15 +73561,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070123",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070123",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070123",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070123",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73876,15 +73577,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070125",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070125",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070125",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070125",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73892,15 +73585,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070126",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070126",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070126",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070126",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73908,15 +73593,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070127",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070127",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070127",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070127",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73924,15 +73601,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070128",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070128",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070128",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070128",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73940,15 +73609,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070129",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070129",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070129",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070129",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73956,15 +73617,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070130",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070130",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070130",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070130",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73972,15 +73625,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070131",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070131",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070131",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070131",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -73988,15 +73633,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070132",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070132",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070132",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070132",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74012,15 +73649,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070134",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070134",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070134",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070134",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74028,15 +73657,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070135",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070135",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070135",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070135",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74044,15 +73665,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070136",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070136",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070136",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070136",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74060,15 +73673,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070137",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070137",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070137",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070137",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74076,15 +73681,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070138",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070138",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070138",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070138",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74092,15 +73689,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070139",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070139",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070139",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070139",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74108,15 +73697,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070140",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070140",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070140",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070140",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74132,15 +73713,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070142",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070142",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070142",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070142",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74148,15 +73721,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070143",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070143",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070143",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070143",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74164,15 +73729,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070144",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070144",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070144",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070144",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74180,15 +73737,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070145",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070145",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070145",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070145",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74220,15 +73769,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070149",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070149",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070149",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070149",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74236,15 +73777,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070150",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070150",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070150",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070150",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74260,15 +73793,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070152",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070152",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070152",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070152",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74276,15 +73801,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070153",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070153",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070153",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070153",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74304,15 +73821,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070155",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070155",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070155",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070155",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74320,15 +73829,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070156",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070156",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070156",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070156",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74336,15 +73837,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070157",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070157",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070157",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070157",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74360,15 +73853,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070159",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070159",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070159",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070159",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74384,15 +73869,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070161",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070161",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070161",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070161",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74568,15 +74045,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070183",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070183",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070183",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070183",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74600,15 +74069,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070186",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070186",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070186",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070186",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74621,10 +74082,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070187",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
       "obj" : "http://purl.obolibrary.org/obo/FOODON_03301297"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070188",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070188",
       "pred" : "is_a",
@@ -74652,15 +74109,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070191",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070191",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070191",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070191",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74684,15 +74133,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070194",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070194",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070194",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070194",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74724,15 +74165,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070198",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070198",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070198",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070198",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74756,15 +74189,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070201",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070201",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070201",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070201",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74772,15 +74197,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070202",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070202",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070202",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070202",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74788,15 +74205,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070203",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070203",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070203",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070203",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74812,15 +74221,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070205",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070205",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070205",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070205",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74828,15 +74229,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070206",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070206",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070206",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070206",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74844,15 +74237,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070207",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070207",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070207",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070207",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74860,23 +74245,11 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070208",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070208",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070208",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070208",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
       "obj" : "http://purl.obolibrary.org/obo/FOODON_00003866"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070209",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070209",
       "pred" : "is_a",
@@ -74892,15 +74265,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070210",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070210",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070210",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070210",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74908,15 +74273,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070211",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070211",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070211",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070211",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74948,15 +74305,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070215",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070215",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070215",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070215",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -74972,10 +74321,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070217",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070217",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070217",
@@ -74984,15 +74329,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070218",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070218",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070218",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070218",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75000,15 +74337,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070219",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070219",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070219",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070219",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75024,15 +74353,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070221",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070221",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070221",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070221",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75040,15 +74361,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070222",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070222",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070222",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070222",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75056,15 +74369,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070223",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070223",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070223",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070223",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75080,15 +74385,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070225",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070225",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070225",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070225",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75108,15 +74405,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070227",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070227",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070227",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070227",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75132,15 +74421,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070229",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070229",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070229",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070229",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75156,15 +74437,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070232",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070232",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070232",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070232",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75172,15 +74445,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070233",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070233",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070233",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070233",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75204,15 +74469,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070236",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070236",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070236",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070236",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75220,23 +74477,11 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070237",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070237",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070237",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070237",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
       "obj" : "http://purl.obolibrary.org/obo/FOODON_03400125"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070239",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070239",
       "pred" : "is_a",
@@ -75248,10 +74493,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070240",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070240",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070240",
@@ -75260,15 +74501,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070241",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070241",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070241",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070241",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75276,15 +74509,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070242",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070242",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070242",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070242",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75300,15 +74525,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070244",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070244",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070244",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070244",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75332,10 +74549,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070247",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070247",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070247",
@@ -75348,23 +74561,11 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070248",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070248",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070248",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070248",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
       "obj" : "http://purl.obolibrary.org/obo/FOODON_00004102"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070249",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070249",
       "pred" : "is_a",
@@ -75381,10 +74582,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070250",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
       "obj" : "http://purl.obolibrary.org/obo/FOODON_00002681"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070251",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070251",
       "pred" : "is_a",
@@ -75424,10 +74621,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070255",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070255",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070255",
@@ -75436,15 +74629,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070256",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070256",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070256",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070256",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75460,15 +74645,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070258",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070258",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070258",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070258",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75484,15 +74661,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070260",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070260",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070260",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070260",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75500,15 +74669,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070262",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070262",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0070262",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0070262",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -75872,19 +75033,11 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0200002",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0200002",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0200002",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_2000035"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0200003",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0200003",
       "pred" : "is_a",
@@ -76516,15 +75669,7 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0700003",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0000015"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0700003",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0700003",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0700003",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
@@ -76900,10 +76045,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900042",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900042",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900043",
@@ -77148,10 +76289,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900072",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900072",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900072",
@@ -77264,10 +76401,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900087",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900087",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900087",
@@ -77304,10 +76437,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900091",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900091",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900091",
@@ -77329,10 +76458,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900093",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9002563"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900094",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900094",
       "pred" : "is_a",
@@ -77416,10 +76541,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900104",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900104",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900104",
@@ -77436,19 +76557,11 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900106",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900106",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900106",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9001744"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900107",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900107",
       "pred" : "is_a",
@@ -77572,10 +76685,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900120",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900120",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900120",
@@ -77608,19 +76717,11 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900124",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900124",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900124",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9001746"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900125",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900125",
       "pred" : "is_a",
@@ -77645,10 +76746,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900127",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9002685"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900128",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900128",
       "pred" : "is_a",
@@ -78220,10 +77317,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900197",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900197",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900197",
@@ -78248,19 +77341,11 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900200",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900200",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900200",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9001647"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900201",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900201",
       "pred" : "is_a",
@@ -78277,10 +77362,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900202",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9002715"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900203",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900203",
       "pred" : "is_a",
@@ -78632,10 +77713,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900244",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900244",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900244",
@@ -78844,10 +77921,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900268",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900268",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900268",
@@ -78901,10 +77974,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900274",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9001100"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900275",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900275",
       "pred" : "is_a",
@@ -79092,10 +78161,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900297",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900297",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900297",
@@ -79149,10 +78214,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900303",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0900250"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900304",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900304",
       "pred" : "is_a",
@@ -79269,10 +78330,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900316",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9000512"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900317",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900317",
       "pred" : "is_a",
@@ -79412,19 +78469,11 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900333",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900333",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900333",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9002004"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900334",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900334",
       "pred" : "is_a",
@@ -79604,10 +78653,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900356",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900356",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900356",
@@ -79665,10 +78710,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900362",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9002689"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900363",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900363",
       "pred" : "is_a",
@@ -80004,10 +79045,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900403",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900403",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900403",
@@ -80021,10 +79058,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900404",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9001896"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900405",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900405",
       "pred" : "is_a",
@@ -80049,10 +79082,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900407",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9000190"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900408",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900408",
       "pred" : "is_a",
@@ -80152,10 +79181,6 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900419",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900419",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900420",
@@ -80205,10 +79230,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900425",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9000264"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900426",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900426",
       "pred" : "is_a",
@@ -80500,19 +79521,11 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900460",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900460",
-      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0110001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900460",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9001995"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900461",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900461",
       "pred" : "is_a",
@@ -80769,10 +79782,6 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900492",
       "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_9001910"
-    }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_0900493",
-      "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ECTO_0003020"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_0900493",
       "pred" : "is_a",
@@ -84870,9 +83879,9 @@
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
       "obj" : "http://purl.obolibrary.org/obo/NCBITaxon_1813783"
     }, {
-      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000000",
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000001",
       "pred" : "is_a",
-      "obj" : "http://purl.obolibrary.org/obo/ExO_0000002"
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000001",
       "pred" : "is_a",
@@ -84884,7 +83893,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000002",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000002",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000003",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000003",
       "pred" : "is_a",
@@ -84892,7 +83909,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000004",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000004",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000005",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000005",
       "pred" : "is_a",
@@ -84908,7 +83933,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000008",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000008",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000009",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000009",
       "pred" : "is_a",
@@ -84916,11 +83949,23 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000010",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000010",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000011",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000011",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000012",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000012",
       "pred" : "is_a",
@@ -84944,7 +83989,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000017",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000017",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000018",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000018",
       "pred" : "is_a",
@@ -84952,11 +84005,23 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000019",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000019",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000020",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000020",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000021",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000021",
       "pred" : "is_a",
@@ -84972,7 +84037,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000024",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000024",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000025",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000025",
       "pred" : "is_a",
@@ -84981,6 +84054,10 @@
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000025",
       "pred" : "http://purl.obolibrary.org/obo/RO_0002309",
       "obj" : "http://purl.obolibrary.org/obo/PATO_0001576"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000026",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000026",
       "pred" : "is_a",
@@ -85000,7 +84077,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000029",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000029",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000030",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000030",
       "pred" : "is_a",
@@ -85008,7 +84093,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000031",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000031",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000032",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000032",
       "pred" : "is_a",
@@ -85016,7 +84109,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000033",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000033",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000034",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000034",
       "pred" : "is_a",
@@ -85024,7 +84125,15 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000035",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000035",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000036",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000036",
       "pred" : "is_a",
@@ -85032,11 +84141,23 @@
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000037",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000037",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000038",
       "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000038",
+      "pred" : "is_a",
       "obj" : "http://purl.obolibrary.org/obo/ECTO_0010003"
+    }, {
+      "sub" : "http://purl.obolibrary.org/obo/ECTO_4000039",
+      "pred" : "is_a",
+      "obj" : "http://purl.obolibrary.org/obo/ECTO_0010001"
     }, {
       "sub" : "http://purl.obolibrary.org/obo/ECTO_4000039",
       "pred" : "is_a",
@@ -118654,6 +117775,9 @@
       "restrictions" : [ {
         "propertyId" : "http://purl.obolibrary.org/obo/RO_0002242",
         "fillerId" : "http://purl.obolibrary.org/obo/ExO_0000056"
+      }, {
+        "propertyId" : "http://purl.obolibrary.org/obo/RO_0002309",
+        "fillerId" : "http://purl.obolibrary.org/obo/FOODON_00002403"
       } ]
     }, {
       "definedClassId" : "http://purl.obolibrary.org/obo/ECTO_0003022",
@@ -118675,13 +117799,6 @@
       "restrictions" : [ {
         "propertyId" : "http://purl.obolibrary.org/obo/RO_0002309",
         "fillerId" : "http://purl.obolibrary.org/obo/PATO_0000001"
-      } ]
-    }, {
-      "definedClassId" : "http://purl.obolibrary.org/obo/ECTO_0010001",
-      "genusIds" : [ "http://purl.obolibrary.org/obo/ExO_0000002" ],
-      "restrictions" : [ {
-        "propertyId" : "http://purl.obolibrary.org/obo/RO_0002309",
-        "fillerId" : "http://purl.obolibrary.org/obo/PATO_0000068"
       } ]
     }, {
       "definedClassId" : "http://purl.obolibrary.org/obo/ECTO_0010002",
@@ -130906,9 +130023,6 @@
         "propertyId" : "http://purl.obolibrary.org/obo/RO_0002309",
         "fillerId" : "http://purl.obolibrary.org/obo/NCBITaxon_1813783"
       } ]
-    }, {
-      "definedClassId" : "http://purl.obolibrary.org/obo/ECTO_4000000",
-      "genusIds" : [ "http://purl.obolibrary.org/obo/ExO_0000002" ]
     }, {
       "definedClassId" : "http://purl.obolibrary.org/obo/ECTO_4000001",
       "genusIds" : [ "http://purl.obolibrary.org/obo/ExO_0000002" ],

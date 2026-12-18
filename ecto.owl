@@ -110,6 +110,12 @@
     
 
 
+    <!-- http://www.geneontology.org/formats/oboInOwl#consider -->
+
+    <owl:AnnotationProperty rdf:about="http://www.geneontology.org/formats/oboInOwl#consider"/>
+    
+
+
     <!-- http://www.geneontology.org/formats/oboInOwl#hasDbXref -->
 
     <owl:AnnotationProperty rdf:about="http://www.geneontology.org/formats/oboInOwl#hasDbXref">
@@ -163335,6 +163341,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -163373,6 +163380,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -163685,7 +163693,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/ECTO_0003002">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <obo:IAO_0000115>A dietary exposure in which the diet consumed follows the traditional Japanese dietary pattern, based on rice, fish, soybean products, vegetables, seaweed and green tea.</obo:IAO_0000115>
         <dc:creator rdf:resource="https://ai4curation.github.io/aidocs/reference/clients/claude-code/"/>
         <oboInOwl:hasExactSynonym>exposure to Washoku</oboInOwl:hasExactSynonym>
@@ -163985,17 +163992,22 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002242"/>
                         <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/ExO_0000056"/>
                     </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FOODON_00002403"/>
+                    </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002242"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/ExO_0000056"/>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FOODON_00002403"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event in which the exposure receptor comes into contact with the exposure stressor through the consumption of food or drink as part of the diet.</obo:IAO_0000115>
+        <obo:IAO_0000115>An exposure event in which the exposure stimulus is a food material, such as a food, a drink or a diet, and the exposure route is ingestion.</obo:IAO_0000115>
         <dc:creator rdf:resource="https://ai4curation.github.io/aidocs/reference/clients/claude-code/"/>
         <rdfs:label>dietary exposure</rdfs:label>
     </owl:Class>
@@ -164102,26 +164114,10 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
     <!-- http://purl.obolibrary.org/obo/ECTO_0010001 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/ECTO_0010001">
-        <owl:equivalentClass>
-            <owl:Class>
-                <owl:intersectionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
-                    <owl:Restriction>
-                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/PATO_0000068"/>
-                    </owl:Restriction>
-                </owl:intersectionOf>
-            </owl:Class>
-        </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/PATO_0000068"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <obo:IAO_0000115>A exposure event involving the interaction of an exposure receptor to obsolete qualitative.</obo:IAO_0000115>
-        <oboInOwl:hasExactSynonym>obsolete qualitative exposure</oboInOwl:hasExactSynonym>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010000"/>
+        <obo:IAO_0000115>An exposure to an environmental quality that is described qualitatively, such as an increase or decrease relative to a normal or reference level.</obo:IAO_0000115>
+        <oboInOwl:hasExactSynonym>qualitative exposure</oboInOwl:hasExactSynonym>
+        <rdfs:comment>Grouping class with asserted subclasses. It was defined with PATO:0000068 &apos;qualitative&apos;, which PATO obsoleted without a replacement (pato-ontology/pato#602).</rdfs:comment>
         <rdfs:label>exposure to qualitative environmental quality</rdfs:label>
     </owl:Class>
     
@@ -164365,6 +164361,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -164683,9 +164680,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -164717,9 +164712,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -164751,9 +164744,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -164817,9 +164808,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -164947,9 +164936,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -164981,9 +164968,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -165752,9 +165737,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -166076,9 +166059,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -166588,9 +166569,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -166751,9 +166730,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -166785,7 +166762,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -166946,9 +166922,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167300,9 +167274,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167462,9 +167434,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167592,9 +167562,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167658,9 +167626,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167724,9 +167690,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167758,9 +167722,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167824,9 +167786,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167890,9 +167850,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167924,9 +167882,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167958,9 +167914,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -167992,9 +167946,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168026,9 +167978,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168060,9 +168010,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168094,9 +168042,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168128,9 +168074,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168162,9 +168106,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168196,9 +168138,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168230,9 +168170,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168264,9 +168202,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168298,9 +168234,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168332,9 +168266,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168366,9 +168298,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168400,9 +168330,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168434,9 +168362,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168468,9 +168394,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168502,9 +168426,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168536,9 +168458,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168602,9 +168522,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168636,9 +168554,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168670,9 +168586,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168704,9 +168618,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168738,9 +168650,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168772,9 +168682,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168806,9 +168714,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168840,9 +168746,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168906,9 +168810,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168940,9 +168842,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -168974,9 +168874,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169008,9 +168906,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169042,9 +168938,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169076,9 +168970,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169110,9 +169002,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169176,9 +169066,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169210,9 +169098,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169244,9 +169130,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169278,9 +169162,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169408,9 +169290,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169442,9 +169322,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169508,9 +169386,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169542,9 +169418,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169609,9 +169483,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169643,9 +169515,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169677,9 +169547,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169743,9 +169611,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -169804,9 +169670,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -170510,9 +170374,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -170608,9 +170470,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -170674,7 +170534,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -170771,9 +170630,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -170869,9 +170726,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -170999,9 +170854,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171097,9 +170950,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171131,9 +170982,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171165,9 +171014,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171231,9 +171078,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171265,9 +171110,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171299,9 +171142,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171333,9 +171174,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171367,7 +171206,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
@@ -171401,9 +171239,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171435,9 +171271,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171565,9 +171399,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171631,7 +171463,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -171664,9 +171495,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171698,9 +171527,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171764,9 +171591,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171798,9 +171623,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171832,9 +171655,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171898,9 +171719,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -171965,9 +171784,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172031,9 +171848,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172097,9 +171912,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172131,9 +171944,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172229,9 +172040,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172263,9 +172072,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172297,7 +172104,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -172330,7 +172136,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -172363,9 +172168,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172397,9 +172200,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172463,9 +172264,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172561,7 +172360,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
@@ -172595,9 +172393,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172629,7 +172425,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -172694,7 +172489,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
@@ -172824,7 +172618,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -172857,9 +172650,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172923,9 +172714,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -172989,9 +172778,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -173023,9 +172810,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -174782,7 +174567,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_2000035"/>
         <obo:IAO_0000115>An exposure to glycemic agent therapy via ingestion route.</obo:IAO_0000115>
@@ -174810,7 +174594,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_2000027"/>
         <obo:IAO_0000115>An exposure to anticoagulant agent therapy via ingestion route.</obo:IAO_0000115>
@@ -177429,9 +177212,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000015"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -178665,7 +178446,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000231"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <obo:IAO_0000115>An exposure to chemical entity via ingestion route.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>chemical entity exposure via ingestion route</oboInOwl:hasExactSynonym>
@@ -179482,7 +179262,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001781"/>
         <obo:IAO_0000115>An exposure to calcium channel blocker via ingestion route.</obo:IAO_0000115>
@@ -179861,7 +179640,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9002410"/>
         <obo:IAO_0000115>An exposure to gut flora metabolite via ingestion route.</obo:IAO_0000115>
@@ -179971,7 +179749,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001720"/>
         <obo:IAO_0000115>An exposure to non-steroidal anti-inflammatory drug via ingestion route.</obo:IAO_0000115>
@@ -180053,7 +179830,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001883"/>
         <obo:IAO_0000115>An exposure to serotonin uptake inhibitor via ingestion route.</obo:IAO_0000115>
@@ -180324,7 +180100,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001917"/>
         <obo:IAO_0000115>An exposure to angiotensin receptor antagonist via ingestion route.</obo:IAO_0000115>
@@ -180379,7 +180154,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001744"/>
         <obo:IAO_0000115>An exposure to antihypertensive agent via ingestion route.</obo:IAO_0000115>
@@ -180407,7 +180181,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001861"/>
         <obo:IAO_0000115>An exposure to antithyroid drug via ingestion route.</obo:IAO_0000115>
@@ -180763,7 +180536,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9002063"/>
         <obo:IAO_0000115>An exposure to food component via ingestion route.</obo:IAO_0000115>
@@ -180872,7 +180644,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001746"/>
         <obo:IAO_0000115>An exposure to xenobiotic via ingestion route.</obo:IAO_0000115>
@@ -180900,7 +180671,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001728"/>
         <obo:IAO_0000115>An exposure to diuretic via ingestion route.</obo:IAO_0000115>
@@ -180982,7 +180752,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001782"/>
         <obo:IAO_0000115>An exposure to phytotoxin via ingestion route.</obo:IAO_0000115>
@@ -182825,7 +182594,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001711"/>
         <obo:IAO_0000115>An exposure to antiinfective agent via ingestion route.</obo:IAO_0000115>
@@ -182907,7 +182675,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001647"/>
         <obo:IAO_0000115>An exposure to antioxidant via ingestion route.</obo:IAO_0000115>
@@ -182935,7 +182702,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001787"/>
         <obo:IAO_0000115>An exposure to sodium channel blocker via ingestion route.</obo:IAO_0000115>
@@ -182990,7 +182756,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9002011"/>
         <obo:IAO_0000115>An exposure to plant activator via ingestion route.</obo:IAO_0000115>
@@ -184103,7 +183868,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001885"/>
         <obo:IAO_0000115>An exposure to antitussive via ingestion route.</obo:IAO_0000115>
@@ -184756,7 +184520,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001865"/>
         <obo:IAO_0000115>An exposure to nutraceutical via ingestion route.</obo:IAO_0000115>
@@ -184946,7 +184709,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9002035"/>
         <obo:IAO_0000115>An exposure to EC 3.4.14.2 (dipeptidyl-peptidase II) inhibitor via ingestion route.</obo:IAO_0000115>
@@ -185543,7 +185305,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001749"/>
         <obo:IAO_0000115>An exposure to antifungal agent via ingestion route.</obo:IAO_0000115>
@@ -185733,7 +185494,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001968"/>
         <obo:IAO_0000115>An exposure to EC 3.1.3.11 (fructose-bisphosphatase) inhibitor via ingestion route.</obo:IAO_0000115>
@@ -186088,7 +185848,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001877"/>
         <obo:IAO_0000115>An exposure to hepatotoxic agent via ingestion route.</obo:IAO_0000115>
@@ -186523,7 +186282,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9002004"/>
         <obo:IAO_0000115>An exposure to Sir2 inhibitor via ingestion route.</obo:IAO_0000115>
@@ -186551,7 +186309,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001669"/>
         <obo:IAO_0000115>An exposure to ionophore via ingestion route.</obo:IAO_0000115>
@@ -187146,7 +186903,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001966"/>
         <obo:IAO_0000115>An exposure to EC 3.1.1.3 (triacylglycerol lipase) inhibitor via ingestion route.</obo:IAO_0000115>
@@ -187337,7 +187093,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001926"/>
         <obo:IAO_0000115>An exposure to fuel additive via ingestion route.</obo:IAO_0000115>
@@ -188421,7 +188176,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001724"/>
         <obo:IAO_0000115>An exposure to opioid analgesic via ingestion route.</obo:IAO_0000115>
@@ -188476,7 +188230,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9002149"/>
         <obo:IAO_0000115>An exposure to oral contraceptive via ingestion route.</obo:IAO_0000115>
@@ -188558,7 +188311,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001851"/>
         <obo:IAO_0000115>An exposure to laxative via ingestion route.</obo:IAO_0000115>
@@ -188858,7 +188610,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000530"/>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <obo:IAO_0000115>An exposure to pesticide via ingestion route.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>pesticide exposure via ingestion route</oboInOwl:hasExactSynonym>
@@ -189047,7 +188798,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001880"/>
         <obo:IAO_0000115>An exposure to EC 2.7.1.137 (phosphatidylinositol 3-kinase) inhibitor via ingestion route.</obo:IAO_0000115>
@@ -189970,7 +189720,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001995"/>
         <obo:IAO_0000115>An exposure to cell dedifferentiation agent via ingestion route.</obo:IAO_0000115>
@@ -189998,7 +189747,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001973"/>
         <obo:IAO_0000115>An exposure to second generation antipsychotic via ingestion route.</obo:IAO_0000115>
@@ -190838,7 +190586,6 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003020"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001993"/>
         <obo:IAO_0000115>An exposure to P2Y12 receptor antagonist via ingestion route.</obo:IAO_0000115>
@@ -205061,47 +204808,10 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
     <!-- http://purl.obolibrary.org/obo/ECTO_4000000 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/ECTO_4000000">
-        <owl:equivalentClass>
-            <owl:Class>
-                <owl:intersectionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
-                    <owl:Restriction>
-                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/PATO_0000069"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000052"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/PATO_0000001"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
-                    </owl:Restriction>
-                </owl:intersectionOf>
-            </owl:Class>
-        </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/PATO_0000069"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000052"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/PATO_0000001"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <obo:IAO_0000115>A exposure event involving the interaction of an exposure receptor to obsolete deviation (from_normal) of characteristic.</obo:IAO_0000115>
-        <oboInOwl:hasExactSynonym>exposure to obsolete deviation (from_normal) in characteristic</oboInOwl:hasExactSynonym>
-        <rdfs:label>exposure to change</rdfs:label>
+        <oboInOwl:consider>ECTO:0010003</oboInOwl:consider>
+        <rdfs:comment>Defined with PATO:0000069, which PATO obsoleted (pato-ontology/pato#602). The increased and decreased exposures it grouped are under ECTO:0010001 and ECTO:0010003.</rdfs:comment>
+        <rdfs:label>obsolete exposure to change</rdfs:label>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
     </owl:Class>
     
 
@@ -205120,6 +204830,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205158,6 +204869,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205206,6 +204918,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205254,6 +204967,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205302,6 +205016,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205446,6 +205161,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205494,6 +205210,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205542,6 +205259,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205590,6 +205308,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205638,6 +205357,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205878,6 +205598,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205926,6 +205647,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -205974,6 +205696,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206022,6 +205745,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206070,6 +205794,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206214,6 +205939,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206252,6 +205978,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206280,6 +206007,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206414,6 +206142,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206462,6 +206191,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206510,6 +206240,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206558,6 +206289,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206606,6 +206338,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206654,6 +206387,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206702,6 +206436,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206750,6 +206485,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206798,6 +206534,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206846,6 +206583,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>
@@ -206894,6 +206632,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010001"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0010003"/>
         <rdfs:subClassOf>
             <owl:Restriction>

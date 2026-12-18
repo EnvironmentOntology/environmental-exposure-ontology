@@ -60928,6 +60928,7 @@ id: ECTO:0001055
 name: exposure to decreased air temperature
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of temperature of air." []
 synonym: "exposure to decreased amount in temperature of air" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -60935,6 +60936,7 @@ id: ECTO:0001057
 name: exposure to decreased temperature
 def: "A exposure event involving the interaction of an exposure receptor to decreased temperature." []
 synonym: "decreased temperature exposure" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002309 PATO:0001306 ! has exposure stimulus decreased temperature
@@ -61046,7 +61048,6 @@ def: "A dietary exposure in which the diet consumed follows the traditional Japa
 comment: Requested for GWAS Catalog gene-environment interaction traits. An ONS Japanese diet class did not exist at creation time; if one is added this term should be migrated to the exposure_to_diet DOSDP pattern.
 synonym: "exposure to Washoku" EXACT []
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 property_value: dc:creator https://ai4curation.github.io/aidocs/reference/clients/claude-code/
 
 [Term]
@@ -61178,11 +61179,13 @@ property_value: dc:creator https://ai4curation.github.io/aidocs/reference/client
 [Term]
 id: ECTO:0003020
 name: dietary exposure
-def: "An exposure event in which the exposure receptor comes into contact with the exposure stressor through the consumption of food or drink as part of the diet." []
-is_a: ExO:0000002 ! exposure event
+def: "An exposure event in which the exposure stimulus is a food material, such as a food, a drink or a diet, and the exposure route is ingestion." []
+is_a: ECTO:0000015 ! exposure to environmental material
+is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
-relationship: RO:0002242 ExO:0000056 ! has exposure route ingestion route
+intersection_of: RO:0002309 FOODON:00002403 ! has exposure stimulus food material
+relationship: RO:0002309 FOODON:00002403 ! has exposure stimulus food material
 property_value: dc:creator https://ai4curation.github.io/aidocs/reference/clients/claude-code/
 
 [Term]
@@ -61227,12 +61230,10 @@ relationship: RO:0002309 PATO:0000001 ! has exposure stimulus characteristic
 [Term]
 id: ECTO:0010001
 name: exposure to qualitative environmental quality
-def: "A exposure event involving the interaction of an exposure receptor to obsolete qualitative." []
-synonym: "obsolete qualitative exposure" EXACT []
-is_a: ExO:0000002 ! exposure event
-intersection_of: ExO:0000002 ! exposure event
-intersection_of: RO:0002309 PATO:0000068 ! has exposure stimulus obsolete qualitative
-relationship: RO:0002309 PATO:0000068 ! has exposure stimulus obsolete qualitative
+def: "An exposure to an environmental quality that is described qualitatively, such as an increase or decrease relative to a normal or reference level." []
+comment: Grouping class with asserted subclasses. It was defined with PATO:0000068 'qualitative', which PATO obsoleted without a replacement (pato-ontology/pato#602).
+synonym: "qualitative exposure" EXACT []
+is_a: ECTO:0010000 ! exposure to environmental quality
 
 [Term]
 id: ECTO:0010002
@@ -61319,6 +61320,7 @@ id: ECTO:0010010
 name: exposure to increased osmolarity
 def: "A exposure event involving the interaction of an exposure receptor to increased osmolarity." []
 synonym: "increased osmolarity exposure" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002309 PATO:0001657 ! has exposure stimulus increased osmolarity
@@ -61433,9 +61435,7 @@ id: ECTO:0070004
 name: exposure to almond milk via ingestion
 def: "An exposure to almond milk via ingestion." []
 synonym: "almond milk exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003157 ! has exposure stimulus almond milk
@@ -61446,9 +61446,7 @@ id: ECTO:0070005
 name: exposure to soybean milk via ingestion
 def: "An exposure to soybean milk via ingestion." []
 synonym: "soybean milk exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03305289 ! has exposure stimulus soybean milk
@@ -61459,9 +61457,7 @@ id: ECTO:0070006
 name: exposure to milk beverage analog via ingestion
 def: "An exposure to milk beverage analog via ingestion." []
 synonym: "milk beverage analog exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00002034 ! has exposure stimulus milk beverage analog
@@ -61483,9 +61479,7 @@ id: ECTO:0070008
 name: exposure to imitation half and half via ingestion
 def: "An exposure to imitation half and half via ingestion." []
 synonym: "imitation half and half exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03304468 ! has exposure stimulus imitation half and half
@@ -61529,9 +61523,7 @@ id: ECTO:0070012
 name: exposure to margarine via ingestion
 def: "An exposure to margarine via ingestion." []
 synonym: "margarine exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301672 ! has exposure stimulus margarine
@@ -61542,9 +61534,7 @@ id: ECTO:0070013
 name: exposure to butter spread via ingestion
 def: "An exposure to butter blend spread via ingestion." []
 synonym: "butter blend spread exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03303711 ! has exposure stimulus butter blend spread
@@ -61809,9 +61799,7 @@ id: ECTO:0070038
 name: exposure to tomato sauce via ingestion
 def: "An exposure to tomato sauce via ingestion." []
 synonym: "tomato sauce exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301217 ! has exposure stimulus tomato sauce
@@ -61923,9 +61911,7 @@ id: ECTO:0070048
 name: exposure to corn via ingestion
 def: "An exposure to corn kernel via ingestion." []
 synonym: "corn kernel exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03317387 ! has exposure stimulus corn kernel
@@ -62104,9 +62090,7 @@ id: ECTO:0070064
 name: exposure to vegetarian burger via ingestion
 def: "An exposure to vegetarian burger via ingestion." []
 synonym: "vegetarian burger exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003177 ! has exposure stimulus vegetarian burger
@@ -62162,9 +62146,7 @@ id: ECTO:0070069
 name: exposure to sweet potato via ingestion
 def: "An exposure to sweet potato via ingestion." []
 synonym: "sweet potato exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003445 ! has exposure stimulus sweet potato
@@ -62175,7 +62157,6 @@ id: ECTO:0070070
 name: exposure to egg via ingestion
 def: "An exposure to chicken egg via ingestion." []
 synonym: "chicken egg exposure via ingestion" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
@@ -62231,9 +62212,7 @@ id: ECTO:0070075
 name: exposure to poultry via ingestion
 def: "An exposure to poultry (cooked) via ingestion." []
 synonym: "poultry (cooked) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03317344 ! has exposure stimulus poultry (cooked)
@@ -62354,9 +62333,7 @@ id: ECTO:0070086
 name: exposure to beef hamburger (dish) via ingestion
 def: "An exposure to beef hamburger (dish) via ingestion." []
 synonym: "beef hamburger (dish) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00002737 ! has exposure stimulus beef hamburger (dish)
@@ -62411,9 +62388,7 @@ id: ECTO:0070091
 name: exposure to canned tuna via ingestion
 def: "An exposure to tuna (white, solid pack, canned in water) via ingestion." []
 synonym: "tuna (white, solid pack, canned in water) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03309003 ! has exposure stimulus tuna (white, solid pack, canned in water)
@@ -62457,9 +62432,7 @@ id: ECTO:0070095
 name: exposure to tuna steak via ingestion
 def: "An exposure to tuna steak via ingestion." []
 synonym: "tuna steak exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00002987 ! has exposure stimulus tuna steak
@@ -62481,9 +62454,7 @@ id: ECTO:0070097
 name: exposure to salmon via ingestion
 def: "An exposure to salmon via ingestion." []
 synonym: "salmon exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003473 ! has exposure stimulus salmon
@@ -62505,9 +62476,7 @@ id: ECTO:0070099
 name: exposure to bluefish via ingestion
 def: "An exposure to bluefish food product via ingestion." []
 synonym: "bluefish food product exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00001659 ! has exposure stimulus bluefish food product
@@ -62518,9 +62487,7 @@ id: ECTO:0070100
 name: exposure to swordfish via ingestion
 def: "An exposure to swordfish food product via ingestion." []
 synonym: "swordfish food product exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00002307 ! has exposure stimulus swordfish food product
@@ -62542,9 +62509,7 @@ id: ECTO:0070102
 name: exposure to haddock (raw) via ingestion
 def: "An exposure to haddock (raw) via ingestion." []
 synonym: "haddock (raw) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03308024 ! has exposure stimulus haddock (raw)
@@ -62566,9 +62531,7 @@ id: ECTO:0070104
 name: exposure to cold cereal via ingestion
 def: "An exposure to cereal (dry) via ingestion." []
 synonym: "cereal (dry) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03316213 ! has exposure stimulus cereal (dry)
@@ -62579,9 +62542,7 @@ id: ECTO:0070105
 name: exposure to cooked oatmeal via ingestion
 def: "An exposure to oatmeal (cooked) via ingestion." []
 synonym: "oatmeal (cooked) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03310806 ! has exposure stimulus oatmeal (cooked)
@@ -62592,9 +62553,7 @@ id: ECTO:0070106
 name: exposure to cooked oat bran via ingestion
 def: "An exposure to oat bran via ingestion." []
 synonym: "oat bran exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003774 ! has exposure stimulus oat bran
@@ -62605,9 +62564,7 @@ id: ECTO:0070107
 name: exposure to cooked breakfast cereal via ingestion
 def: "An exposure to breakfast cereal (cooked) via ingestion." []
 synonym: "breakfast cereal (cooked) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03311540 ! has exposure stimulus breakfast cereal (cooked)
@@ -62618,9 +62575,7 @@ id: ECTO:0070108
 name: exposure to whole wheat crackers via ingestion
 def: "An exposure to whole wheat cracker via ingestion." []
 synonym: "whole wheat cracker exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03302651 ! has exposure stimulus whole wheat cracker
@@ -62631,9 +62586,7 @@ id: ECTO:0070109
 name: exposure to crackers via ingestion
 def: "An exposure to cracker via ingestion." []
 synonym: "cracker exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00002711 ! has exposure stimulus cracker
@@ -62644,9 +62597,7 @@ id: ECTO:0070110
 name: exposure to white bread via ingestion
 def: "An exposure to white bread via ingestion." []
 synonym: "white bread exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301055 ! has exposure stimulus white bread
@@ -62657,9 +62608,7 @@ id: ECTO:0070111
 name: exposure to pita bread via ingestion
 def: "An exposure to pita bread via ingestion." []
 synonym: "pita bread exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003060 ! has exposure stimulus pita bread
@@ -62670,9 +62619,7 @@ id: ECTO:0070112
 name: exposure to rye bread via ingestion
 def: "An exposure to rye bread (enriched) via ingestion." []
 synonym: "rye bread (enriched) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03305210 ! has exposure stimulus rye bread (enriched)
@@ -62683,9 +62630,7 @@ id: ECTO:0070113
 name: exposure to pumpernickel bread via ingestion
 def: "An exposure to pumpernickel bread via ingestion." []
 synonym: "pumpernickel bread exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03302357 ! has exposure stimulus pumpernickel bread
@@ -62696,9 +62641,7 @@ id: ECTO:0070114
 name: exposure to whole wheat bread via ingestion
 def: "An exposure to whole wheat bread via ingestion." []
 synonym: "whole wheat bread exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301119 ! has exposure stimulus whole wheat bread
@@ -62709,9 +62652,7 @@ id: ECTO:0070115
 name: exposure to multigrain bread via ingestion
 def: "An exposure to multigrain bread via ingestion." []
 synonym: "multigrain bread exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03302478 ! has exposure stimulus multigrain bread
@@ -62722,9 +62663,7 @@ id: ECTO:0070116
 name: exposure to bagel via ingestion
 def: "An exposure to bagel via ingestion." []
 synonym: "bagel exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03309554 ! has exposure stimulus bagel
@@ -62735,9 +62674,7 @@ id: ECTO:0070117
 name: exposure to english muffin via ingestion
 def: "An exposure to english muffin via ingestion." []
 synonym: "english muffin exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03305833 ! has exposure stimulus english muffin
@@ -62748,9 +62685,7 @@ id: ECTO:0070118
 name: exposure to bread roll via ingestion
 def: "An exposure to wheat roll or bun via ingestion." []
 synonym: "wheat roll or bun exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301931 ! has exposure stimulus wheat roll or bun
@@ -62761,9 +62696,7 @@ id: ECTO:0070119
 name: exposure to muffin via ingestion
 def: "An exposure to muffin via ingestion." []
 synonym: "muffin exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03309530 ! has exposure stimulus muffin
@@ -62774,9 +62707,7 @@ id: ECTO:0070120
 name: exposure to biscuit via ingestion
 def: "An exposure to biscuit (quick bread) via ingestion." []
 synonym: "biscuit (quick bread) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301884 ! has exposure stimulus biscuit (quick bread)
@@ -62787,9 +62718,7 @@ id: ECTO:0070121
 name: exposure to pancake via ingestion
 def: "An exposure to pancake via ingestion." []
 synonym: "pancake exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03315258 ! has exposure stimulus pancake
@@ -62800,9 +62729,7 @@ id: ECTO:0070122
 name: exposure to waffle via ingestion
 def: "An exposure to waffle via ingestion." []
 synonym: "waffle exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03315259 ! has exposure stimulus waffle
@@ -62813,9 +62740,7 @@ id: ECTO:0070123
 name: exposure to brown rice via ingestion
 def: "An exposure to brown rice kernel via ingestion." []
 synonym: "brown rice kernel exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003436 ! has exposure stimulus brown rice kernel
@@ -62837,9 +62762,7 @@ id: ECTO:0070125
 name: exposure to pasta via ingestion
 def: "An exposure to pasta via ingestion." []
 synonym: "pasta exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03306347 ! has exposure stimulus pasta
@@ -62850,9 +62773,7 @@ id: ECTO:0070126
 name: exposure to spaghetti noodle via ingestion
 def: "An exposure to spaghetti macaroni (enriched) via ingestion." []
 synonym: "spaghetti macaroni (enriched) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03304262 ! has exposure stimulus spaghetti macaroni (enriched)
@@ -62863,9 +62784,7 @@ id: ECTO:0070127
 name: exposure to couscous via ingestion
 def: "An exposure to couscous (dried) via ingestion." []
 synonym: "couscous (dried) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03303207 ! has exposure stimulus couscous (dried)
@@ -62876,9 +62795,7 @@ id: ECTO:0070128
 name: exposure to tortilla via ingestion
 def: "An exposure to tortilla via ingestion." []
 synonym: "tortilla exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03307668 ! has exposure stimulus tortilla
@@ -62889,9 +62806,7 @@ id: ECTO:0070129
 name: exposure to french fries via ingestion
 def: "An exposure to potato (french-fried) via ingestion." []
 synonym: "potato (french-fried) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301959 ! has exposure stimulus potato (french-fried)
@@ -62902,9 +62817,7 @@ id: ECTO:0070130
 name: exposure to potato via ingestion
 def: "An exposure to potato via ingestion." []
 synonym: "potato exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03315354 ! has exposure stimulus potato
@@ -62915,9 +62828,7 @@ id: ECTO:0070131
 name: exposure to pizza via ingestion
 def: "An exposure to pizza food product via ingestion." []
 synonym: "pizza food product exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03310775 ! has exposure stimulus pizza food product
@@ -62928,9 +62839,7 @@ id: ECTO:0070132
 name: exposure to tea (decaffeinated) via ingestion
 def: "An exposure to tea (decaffeinated) via ingestion." []
 synonym: "tea (decaffeinated) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03312068 ! has exposure stimulus tea (decaffeinated)
@@ -62952,9 +62861,7 @@ id: ECTO:0070134
 name: exposure to coffee (liquid beverage) via ingestion
 def: "An exposure to coffee (liquid drink) via ingestion." []
 synonym: "coffee (liquid drink) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301036 ! has exposure stimulus coffee (liquid drink)
@@ -62965,9 +62872,7 @@ id: ECTO:0070135
 name: exposure to water via ingestion
 def: "An exposure to spring water via ingestion." []
 synonym: "spring water exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03307813 ! has exposure stimulus spring water
@@ -62978,9 +62883,7 @@ id: ECTO:0070136
 name: exposure to sparkling water via ingestion
 def: "An exposure to soda water via ingestion." []
 synonym: "soda water exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03302269 ! has exposure stimulus soda water
@@ -62991,9 +62894,7 @@ id: ECTO:0070137
 name: exposure to milk chocolate via ingestion
 def: "An exposure to milk chocolate via ingestion." []
 synonym: "milk chocolate exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03302806 ! has exposure stimulus milk chocolate
@@ -63004,9 +62905,7 @@ id: ECTO:0070138
 name: exposure to dark chocolate via ingestion
 def: "An exposure to dark chocolate via ingestion." []
 synonym: "dark chocolate exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03303588 ! has exposure stimulus dark chocolate
@@ -63017,9 +62916,7 @@ id: ECTO:0070139
 name: exposure to candy via ingestion
 def: "An exposure to candy via ingestion." []
 synonym: "candy exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301051 ! has exposure stimulus candy
@@ -63030,9 +62927,7 @@ id: ECTO:0070140
 name: exposure to cookie via ingestion
 def: "An exposure to cookie via ingestion." []
 synonym: "cookie exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301585 ! has exposure stimulus cookie
@@ -63054,9 +62949,7 @@ id: ECTO:0070142
 name: exposure to doughnut via ingestion
 def: "An exposure to doughnut via ingestion." []
 synonym: "doughnut exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301938 ! has exposure stimulus doughnut
@@ -63067,9 +62960,7 @@ id: ECTO:0070143
 name: exposure to pastry via ingestion
 def: "An exposure to wheat pastry via ingestion." []
 synonym: "wheat pastry exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03315272 ! has exposure stimulus wheat pastry
@@ -63080,9 +62971,7 @@ id: ECTO:0070144
 name: exposure to cake via ingestion
 def: "An exposure to cake food product via ingestion." []
 synonym: "cake food product exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00001278 ! has exposure stimulus cake food product
@@ -63093,9 +62982,7 @@ id: ECTO:0070145
 name: exposure to pie via ingestion
 def: "An exposure to pie (baked) via ingestion." []
 synonym: "pie (baked) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03317288 ! has exposure stimulus pie (baked)
@@ -63139,9 +63026,7 @@ id: ECTO:0070149
 name: exposure to honey via ingestion
 def: "An exposure to honey food product via ingestion." []
 synonym: "honey food product exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00001178 ! has exposure stimulus honey food product
@@ -63152,9 +63037,7 @@ id: ECTO:0070150
 name: exposure to syrup via ingestion
 def: "An exposure to syrup via ingestion." []
 synonym: "syrup exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03303225 ! has exposure stimulus syrup
@@ -63176,9 +63059,7 @@ id: ECTO:0070152
 name: exposure to potato chips via ingestion
 def: "An exposure to potato chip via ingestion." []
 synonym: "potato chip exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301833 ! has exposure stimulus potato chip
@@ -63189,9 +63070,7 @@ id: ECTO:0070153
 name: exposure to pretzels via ingestion
 def: "An exposure to pretzel via ingestion." []
 synonym: "pretzel exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03303929 ! has exposure stimulus pretzel
@@ -63214,9 +63093,7 @@ id: ECTO:0070155
 name: exposure to walnuts via ingestion
 def: "An exposure to walnut (raw) via ingestion." []
 synonym: "walnut (raw) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03315233 ! has exposure stimulus walnut (raw)
@@ -63227,9 +63104,7 @@ id: ECTO:0070156
 name: exposure to nuts via ingestion
 def: "An exposure to nut (whole or pieces) via ingestion." []
 synonym: "nut (whole or pieces) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03306632 ! has exposure stimulus nut (whole or pieces)
@@ -63240,9 +63115,7 @@ id: ECTO:0070157
 name: exposure to olive oil (extra virgin) via ingestion
 def: "An exposure to olive oil (extra-virgin) via ingestion." []
 synonym: "olive oil (extra-virgin) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00002808 ! has exposure stimulus olive oil (extra-virgin)
@@ -63264,9 +63137,7 @@ id: ECTO:0070159
 name: exposure to salad dressing via ingestion
 def: "An exposure to salad dressing via ingestion." []
 synonym: "salad dressing exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00001290 ! has exposure stimulus salad dressing
@@ -63288,9 +63159,7 @@ id: ECTO:0070161
 name: exposure to sugar (granulated) via ingestion
 def: "An exposure to sugar (granulated) via ingestion." []
 synonym: "sugar (granulated) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301073 ! has exposure stimulus sugar (granulated)
@@ -63532,9 +63401,7 @@ id: ECTO:0070183
 name: exposure to legume food product via ingestion
 def: "An exposure to legume food product via ingestion." []
 synonym: "legume food product exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00001264 ! has exposure stimulus legume food product
@@ -63567,9 +63434,7 @@ id: ECTO:0070186
 name: exposure to poultry (processed) via ingestion
 def: "An exposure to poultry (processed) via ingestion." []
 synonym: "poultry (processed) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03310828 ! has exposure stimulus poultry (processed)
@@ -63591,7 +63456,6 @@ id: ECTO:0070188
 name: exposure to shellfish via ingestion
 def: "An exposure to shellfish species via ingestion." []
 synonym: "shellfish species exposure via ingestion" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
@@ -63625,9 +63489,7 @@ id: ECTO:0070191
 name: exposure to whole grain bread via ingestion
 def: "An exposure to whole grain bread via ingestion." []
 synonym: "whole grain bread exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003923 ! has exposure stimulus whole grain bread
@@ -63660,9 +63522,7 @@ id: ECTO:0070194
 name: exposure to soft drink (caffeinated) via ingestion
 def: "An exposure to soft drink (caffeinated) via ingestion." []
 synonym: "soft drink (caffeinated) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003940 ! has exposure stimulus soft drink (caffeinated)
@@ -63706,9 +63566,7 @@ id: ECTO:0070198
 name: exposure to dairy-based coffee drink via ingestion
 def: "An exposure to dairy-based coffee drink via ingestion." []
 synonym: "dairy-based coffee drink exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003944 ! has exposure stimulus dairy-based coffee drink
@@ -63741,9 +63599,7 @@ id: ECTO:0070201
 name: exposure to sucralose-based sweetener via ingestion
 def: "An exposure to sucralose-based sweetener via ingestion." []
 synonym: "sucralose-based sweetener exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003947 ! has exposure stimulus sucralose-based sweetener
@@ -63754,9 +63610,7 @@ id: ECTO:0070202
 name: exposure to aspartame-based sweetener via ingestion
 def: "An exposure to aspartame-based sweetener via ingestion." []
 synonym: "aspartame-based sweetener exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003948 ! has exposure stimulus aspartame-based sweetener
@@ -63767,9 +63621,7 @@ id: ECTO:0070203
 name: exposure to saccharin-based sweetener via ingestion
 def: "An exposure to saccharin-based sweetener via ingestion." []
 synonym: "saccharin-based sweetener exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003949 ! has exposure stimulus saccharin-based sweetener
@@ -63791,9 +63643,7 @@ id: ECTO:0070205
 name: exposure to high mercury food material via ingestion
 def: "An exposure to high mercury food material via ingestion." []
 synonym: "high mercury food material exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00004101 ! has exposure stimulus high mercury food material
@@ -63804,9 +63654,7 @@ id: ECTO:0070206
 name: exposure to rice milk via ingestion
 def: "An exposure to rice milk beverage via ingestion." []
 synonym: "rice milk beverage exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03311386 ! has exposure stimulus rice milk beverage
@@ -63817,9 +63665,7 @@ id: ECTO:0070207
 name: exposure to coconut milk via ingestion
 def: "An exposure to coconut milk via ingestion." []
 synonym: "coconut milk exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03303084 ! has exposure stimulus coconut milk
@@ -63830,9 +63676,7 @@ id: ECTO:0070208
 name: exposure to cashew milk via ingestion
 def: "An exposure to cashew milk via ingestion." []
 synonym: "cashew milk exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00003866 ! has exposure stimulus cashew milk
@@ -63843,7 +63687,6 @@ id: ECTO:0070209
 name: exposure to dark fish flesh via ingestion
 def: "An exposure to dark fish flesh via ingestion." []
 synonym: "dark fish flesh exposure via ingestion" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
@@ -63856,9 +63699,7 @@ id: ECTO:0070210
 name: exposure to multivitamin preparation via ingestion
 def: "An exposure to multivitamin preparation via ingestion." []
 synonym: "multivitamin preparation exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03315171 ! has exposure stimulus multivitamin preparation
@@ -63869,9 +63710,7 @@ id: ECTO:0070211
 name: exposure to mineral water via ingestion
 def: "An exposure to mineral water via ingestion." []
 synonym: "mineral water exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301328 ! has exposure stimulus mineral water
@@ -63915,9 +63754,7 @@ id: ECTO:0070215
 name: exposure to feedstuff (food for agricultural animals) via ingestion
 def: "An exposure to feedstuff (food for agricultural animals) via ingestion." []
 synonym: "feedstuff (food for agricultural animals) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00004172 ! has exposure stimulus feedstuff (food for agricultural animals)
@@ -63939,7 +63776,6 @@ id: ECTO:0070217
 name: exposure to high fiber food via ingestion
 def: "An exposure to high fiber food via ingestion." []
 synonym: "high fiber food exposure via ingestion" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
@@ -63951,9 +63787,7 @@ id: ECTO:0070218
 name: exposure to sodium chloride food material via ingestion
 def: "An exposure to sodium chloride food material via ingestion." []
 synonym: "sodium chloride food material exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00002250 ! has exposure stimulus sodium chloride food material
@@ -63964,9 +63798,7 @@ id: ECTO:0070219
 name: exposure to brewers grains (exhausted) via ingestion
 def: "An exposure to brewers grains (exhausted) via ingestion." []
 synonym: "brewers grains (exhausted) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03305501 ! has exposure stimulus brewers grains (exhausted)
@@ -63988,9 +63820,7 @@ id: ECTO:0070221
 name: exposure to fruit-flavored beverage (carbonated) via ingestion
 def: "An exposure to fruit-flavored beverage (carbonated) via ingestion." []
 synonym: "fruit-flavored beverage (carbonated) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301869 ! has exposure stimulus fruit-flavored beverage (carbonated)
@@ -64001,9 +63831,7 @@ id: ECTO:0070222
 name: exposure to starch (hydrolyzed, solid) via ingestion
 def: "An exposure to starch (hydrolyzed, solid) via ingestion." []
 synonym: "starch (hydrolyzed, solid) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03317669 ! has exposure stimulus starch (hydrolyzed, solid)
@@ -64014,9 +63842,7 @@ id: ECTO:0070223
 name: exposure to high fibre food material via ingestion
 def: "An exposure to high fibre food material via ingestion." []
 synonym: "high fibre food material exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00004103 ! has exposure stimulus high fibre food material
@@ -64038,9 +63864,7 @@ id: ECTO:0070225
 name: exposure to infant formula via ingestion
 def: "An exposure to infant formula via ingestion." []
 synonym: "infant formula exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03303130 ! has exposure stimulus infant formula
@@ -64063,9 +63887,7 @@ id: ECTO:0070227
 name: exposure to liquid food (prepared, ready for consumption) via ingestion
 def: "An exposure to liquid food (prepared, ready for consumption) via ingestion." []
 synonym: "liquid food (prepared, ready for consumption) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03317133 ! has exposure stimulus liquid food (prepared, ready for consumption)
@@ -64087,9 +63909,7 @@ id: ECTO:0070229
 name: exposure to noodle via ingestion
 def: "An exposure to noodle via ingestion." []
 synonym: "noodle exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03306944 ! has exposure stimulus noodle
@@ -64111,9 +63931,7 @@ id: ECTO:0070232
 name: exposure to vegetable food product via ingestion
 def: "An exposure to vegetable food product via ingestion." []
 synonym: "vegetable food product exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00001261 ! has exposure stimulus vegetable food product
@@ -64124,9 +63942,7 @@ id: ECTO:0070233
 name: exposure to vegetable or vegetable product (us cfr) via ingestion
 def: "An exposure to vegetable or vegetable product (us cfr) via ingestion." []
 synonym: "vegetable or vegetable product (us cfr) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03400152 ! has exposure stimulus vegetable or vegetable product (us cfr)
@@ -64159,9 +63975,7 @@ id: ECTO:0070236
 name: exposure to carbohydrate reduced food via ingestion
 def: "An exposure to carbohydrate reduced food via ingestion." []
 synonym: "carbohydrate reduced food exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03315824 ! has exposure stimulus carbohydrate reduced food
@@ -64172,9 +63986,7 @@ id: ECTO:0070237
 name: exposure to grain or starch product (us cfr) via ingestion
 def: "An exposure to grain or starch product (us cfr) via ingestion." []
 synonym: "grain or starch product (us cfr) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03400125 ! has exposure stimulus grain or starch product (us cfr)
@@ -64185,7 +63997,6 @@ id: ECTO:0070239
 name: exposure to seaweed via ingestion
 def: "An exposure to seaweed via ingestion." []
 synonym: "seaweed exposure via ingestion" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
@@ -64197,7 +64008,6 @@ id: ECTO:0070240
 name: exposure to spirulina via ingestion
 def: "An exposure to spirulina via ingestion." []
 synonym: "spirulina exposure via ingestion" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
@@ -64209,9 +64019,7 @@ id: ECTO:0070241
 name: exposure to wheat germ via ingestion
 def: "An exposure to wheat germ via ingestion." []
 synonym: "wheat germ exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03301595 ! has exposure stimulus wheat germ
@@ -64222,9 +64030,7 @@ id: ECTO:0070242
 name: exposure to blood meal via ingestion
 def: "An exposure to blood meal via ingestion." []
 synonym: "blood meal exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00001564 ! has exposure stimulus blood meal
@@ -64246,9 +64052,7 @@ id: ECTO:0070244
 name: exposure to crustacean (whole or flesh piece) via ingestion
 def: "An exposure to crustacean (whole or flesh piece) via ingestion." []
 synonym: "crustacean (whole or flesh piece) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03317448 ! has exposure stimulus crustacean (whole or flesh piece)
@@ -64281,7 +64085,6 @@ id: ECTO:0070247
 name: exposure to fat content 50-80%, > 25% pufa via ingestion
 def: "An exposure to fat content 50-80%, > 25% pufa via ingestion." []
 synonym: "fat content 50-80%, > 25% pufa exposure via ingestion" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
@@ -64294,9 +64097,7 @@ id: ECTO:0070248
 name: exposure to high fructose food material via ingestion
 def: "An exposure to high fructose food material via ingestion." []
 synonym: "high fructose food material exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00004102 ! has exposure stimulus high fructose food material
@@ -64307,7 +64108,6 @@ id: ECTO:0070249
 name: exposure to insect via ingestion
 def: "An exposure to insect via ingestion." []
 synonym: "insect exposure via ingestion" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
@@ -64330,7 +64130,6 @@ id: ECTO:0070251
 name: exposure to fat content 46-60% via ingestion
 def: "An exposure to fat content 46-60% via ingestion." []
 synonym: "fat content 46-60% exposure via ingestion" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
@@ -64376,7 +64175,6 @@ id: ECTO:0070255
 name: exposure to fish via ingestion
 def: "An exposure to fish species via ingestion." []
 synonym: "fish species exposure via ingestion" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
@@ -64388,9 +64186,7 @@ id: ECTO:0070256
 name: exposure to dietary supplement via ingestion
 def: "An exposure to dietary supplement via ingestion." []
 synonym: "dietary supplement exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03401298 ! has exposure stimulus dietary supplement
@@ -64412,9 +64208,7 @@ id: ECTO:0070258
 name: exposure to mammalian meat food product via ingestion
 def: "An exposure to mammalian meat food product via ingestion." []
 synonym: "mammalian meat food product exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00001006 ! has exposure stimulus mammalian meat food product
@@ -64436,9 +64230,7 @@ id: ECTO:0070260
 name: exposure to dairy food product via ingestion
 def: "An exposure to dairy food product via ingestion." []
 synonym: "dairy food product exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00001256 ! has exposure stimulus dairy food product
@@ -64449,9 +64241,7 @@ id: ECTO:0070262
 name: exposure to tea beverage via ingestion
 def: "An exposure to tea beverage (liquid) via ingestion." []
 synonym: "tea beverage (liquid) exposure via ingestion" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:00001245 ! has exposure stimulus tea beverage (liquid)
@@ -64936,7 +64726,6 @@ id: ECTO:0200002
 name: exposure to glycemic agent therapy via ingestion
 def: "An exposure to glycemic agent therapy via ingestion route." []
 synonym: "glycemic agent therapy exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:2000035 ! exposure to glycemic agents
 intersection_of: ExO:0000002 ! exposure event
@@ -64948,7 +64737,6 @@ id: ECTO:0200003
 name: exposure to anticoagulant therapy via ingestion
 def: "An exposure to anticoagulant agent therapy via ingestion route." []
 synonym: "anticoagulant agent therapy exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:2000027 ! exposure to anticoagulants
 intersection_of: ExO:0000002 ! exposure event
@@ -65664,9 +65452,7 @@ id: ECTO:0700003
 name: exposure to red meat via ingestion
 def: "A exposure event involving the interaction of an exposure receptor to red meat (eurofir) via ingestion route." []
 synonym: "red meat (eurofir) exposure via ingestion route" EXACT []
-is_a: ECTO:0000015 ! exposure to environmental material
 is_a: ECTO:0003020 ! dietary exposure
-is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
 intersection_of: RO:0002309 FOODON:03400794 ! has exposure stimulus red meat (eurofir)
@@ -66156,7 +65942,6 @@ name: exposure to chemical entity via ingestion
 def: "An exposure to chemical entity via ingestion route." []
 synonym: "chemical entity exposure via ingestion route" EXACT []
 is_a: ECTO:0000231 ! exposure to chemical
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
@@ -66488,7 +66273,6 @@ id: ECTO:0900072
 name: exposure to calcium channel blocker via ingestion
 def: "An exposure to calcium channel blocker via ingestion route." []
 synonym: "calcium channel blocker exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001781 ! exposure to calcium channel blocker
 intersection_of: ExO:0000002 ! exposure event
@@ -66643,7 +66427,6 @@ id: ECTO:0900087
 name: exposure to gut flora metabolite via ingestion
 def: "An exposure to gut flora metabolite via ingestion route." []
 synonym: "gut flora metabolite exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9002410 ! exposure to gut flora metabolite
 intersection_of: ExO:0000002 ! exposure event
@@ -66689,7 +66472,6 @@ id: ECTO:0900091
 name: exposure to non-steroidal anti-inflammatory drug via ingestion
 def: "An exposure to non-steroidal anti-inflammatory drug via ingestion route." []
 synonym: "non-steroidal anti-inflammatory drug exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001720 ! exposure to non-steroidal anti-inflammatory drug
 intersection_of: ExO:0000002 ! exposure event
@@ -66723,7 +66505,6 @@ id: ECTO:0900094
 name: exposure to serotonin uptake inhibitor via ingestion
 def: "An exposure to serotonin uptake inhibitor via ingestion route." []
 synonym: "serotonin uptake inhibitor exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001883 ! exposure to serotonin uptake inhibitor
 intersection_of: ExO:0000002 ! exposure event
@@ -66834,7 +66615,6 @@ id: ECTO:0900104
 name: exposure to angiotensin receptor antagonist via ingestion
 def: "An exposure to angiotensin receptor antagonist via ingestion route." []
 synonym: "angiotensin receptor antagonist exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001917 ! exposure to angiotensin receptor antagonist
 intersection_of: ExO:0000002 ! exposure event
@@ -66857,7 +66637,6 @@ id: ECTO:0900106
 name: exposure to antihypertensive agent via ingestion
 def: "An exposure to antihypertensive agent via ingestion route." []
 synonym: "antihypertensive agent exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001744 ! exposure to antihypertensive agent
 intersection_of: ExO:0000002 ! exposure event
@@ -66869,7 +66648,6 @@ id: ECTO:0900107
 name: exposure to antithyroid drug via ingestion
 def: "An exposure to antithyroid drug via ingestion route." []
 synonym: "antithyroid drug exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001861 ! exposure to antithyroid drug
 intersection_of: ExO:0000002 ! exposure event
@@ -67017,7 +66795,6 @@ id: ECTO:0900120
 name: exposure to food component via ingestion
 def: "An exposure to food component via ingestion route." []
 synonym: "food component exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9002063 ! exposure to food component
 intersection_of: ExO:0000002 ! exposure event
@@ -67062,7 +66839,6 @@ id: ECTO:0900124
 name: exposure to xenobiotic via ingestion
 def: "An exposure to xenobiotic via ingestion route." []
 synonym: "xenobiotic exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001746 ! exposure to xenobiotic
 intersection_of: ExO:0000002 ! exposure event
@@ -67074,7 +66850,6 @@ id: ECTO:0900125
 name: exposure to diuretic via ingestion
 def: "An exposure to diuretic via ingestion route." []
 synonym: "diuretic exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001728 ! exposure to diuretic
 intersection_of: ExO:0000002 ! exposure event
@@ -67108,7 +66883,6 @@ id: ECTO:0900128
 name: exposure to phytotoxin via ingestion
 def: "An exposure to phytotoxin via ingestion route." []
 synonym: "phytotoxin exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001782 ! exposure to phytotoxin
 intersection_of: ExO:0000002 ! exposure event
@@ -67863,7 +67637,6 @@ id: ECTO:0900197
 name: exposure to antiinfective agent via ingestion
 def: "An exposure to antiinfective agent via ingestion route." []
 synonym: "antiinfective agent exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001711 ! exposure to antiinfective agent
 intersection_of: ExO:0000002 ! exposure event
@@ -67897,7 +67670,6 @@ id: ECTO:0900200
 name: exposure to antioxidant via ingestion
 def: "An exposure to antioxidant via ingestion route." []
 synonym: "antioxidant exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001647 ! exposure to antioxidant
 intersection_of: ExO:0000002 ! exposure event
@@ -67909,7 +67681,6 @@ id: ECTO:0900201
 name: exposure to sodium channel blocker via ingestion
 def: "An exposure to sodium channel blocker via ingestion route." []
 synonym: "sodium channel blocker exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001787 ! exposure to sodium channel blocker
 intersection_of: ExO:0000002 ! exposure event
@@ -67932,7 +67703,6 @@ id: ECTO:0900203
 name: exposure to plant activator via ingestion
 def: "An exposure to plant activator via ingestion route." []
 synonym: "plant activator exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9002011 ! exposure to plant activator
 intersection_of: ExO:0000002 ! exposure event
@@ -68389,7 +68159,6 @@ id: ECTO:0900244
 name: exposure to antitussive via ingestion
 def: "An exposure to antitussive via ingestion route." []
 synonym: "antitussive exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001885 ! exposure to antitussive
 intersection_of: ExO:0000002 ! exposure event
@@ -68658,7 +68427,6 @@ id: ECTO:0900268
 name: exposure to nutraceutical via ingestion
 def: "An exposure to nutraceutical via ingestion route." []
 synonym: "nutraceutical exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001865 ! exposure to nutraceutical
 intersection_of: ExO:0000002 ! exposure event
@@ -68736,7 +68504,6 @@ id: ECTO:0900275
 name: exposure to EC 3.4.14.2 (dipeptidyl-peptidase II) inhibitor via ingestion
 def: "An exposure to EC 3.4.14.2 (dipeptidyl-peptidase II) inhibitor via ingestion route." []
 synonym: "EC 3.4.14.2 (dipeptidyl-peptidase II) inhibitor exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9002035 ! exposure to EC 3.4.14.2 (dipeptidyl-peptidase II) inhibitor
 intersection_of: ExO:0000002 ! exposure event
@@ -68981,7 +68748,6 @@ id: ECTO:0900297
 name: exposure to antifungal agent via ingestion
 def: "An exposure to antifungal agent via ingestion route." []
 synonym: "antifungal agent exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001749 ! exposure to antifungal agent
 intersection_of: ExO:0000002 ! exposure event
@@ -69059,7 +68825,6 @@ id: ECTO:0900304
 name: exposure to EC 3.1.3.11 (fructose-bisphosphatase) inhibitor via ingestion
 def: "An exposure to EC 3.1.3.11 (fructose-bisphosphatase) inhibitor via ingestion route." []
 synonym: "EC 3.1.3.11 (fructose-bisphosphatase) inhibitor exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001968 ! exposure to EC 3.1.3.11 (fructose-bisphosphatase) inhibitor
 intersection_of: ExO:0000002 ! exposure event
@@ -69206,7 +68971,6 @@ id: ECTO:0900317
 name: exposure to hepatotoxic agent via ingestion
 def: "An exposure to hepatotoxic agent via ingestion route." []
 synonym: "hepatotoxic agent exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001877 ! exposure to hepatotoxic agent
 intersection_of: ExO:0000002 ! exposure event
@@ -69385,7 +69149,6 @@ id: ECTO:0900333
 name: exposure to Sir2 inhibitor via ingestion
 def: "An exposure to Sir2 inhibitor via ingestion route." []
 synonym: "Sir2 inhibitor exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9002004 ! exposure to Sir2 inhibitor
 intersection_of: ExO:0000002 ! exposure event
@@ -69397,7 +69160,6 @@ id: ECTO:0900334
 name: exposure to ionophore via ingestion
 def: "An exposure to ionophore via ingestion route." []
 synonym: "ionophore exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001669 ! exposure to ionophore
 intersection_of: ExO:0000002 ! exposure event
@@ -69640,7 +69402,6 @@ id: ECTO:0900356
 name: exposure to EC 3.1.1.3 (triacylglycerol lipase) inhibitor via ingestion
 def: "An exposure to EC 3.1.1.3 (triacylglycerol lipase) inhibitor via ingestion route." []
 synonym: "EC 3.1.1.3 (triacylglycerol lipase) inhibitor exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001966 ! exposure to EC 3.1.1.3 (triacylglycerol lipase) inhibitor
 intersection_of: ExO:0000002 ! exposure event
@@ -69719,7 +69480,6 @@ id: ECTO:0900363
 name: exposure to fuel additive via ingestion
 def: "An exposure to fuel additive via ingestion route." []
 synonym: "fuel additive exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001926 ! exposure to fuel additive
 intersection_of: ExO:0000002 ! exposure event
@@ -70163,7 +69923,6 @@ id: ECTO:0900403
 name: exposure to opioid analgesic via ingestion
 def: "An exposure to opioid analgesic via ingestion route." []
 synonym: "opioid analgesic exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001724 ! exposure to opioid analgesic
 intersection_of: ExO:0000002 ! exposure event
@@ -70186,7 +69945,6 @@ id: ECTO:0900405
 name: exposure to oral contraceptive via ingestion
 def: "An exposure to oral contraceptive via ingestion route." []
 synonym: "oral contraceptive exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9002149 ! exposure to oral contraceptive
 intersection_of: ExO:0000002 ! exposure event
@@ -70220,7 +69978,6 @@ id: ECTO:0900408
 name: exposure to laxative via ingestion
 def: "An exposure to laxative via ingestion route." []
 synonym: "laxative exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001851 ! exposure to laxative
 intersection_of: ExO:0000002 ! exposure event
@@ -70344,7 +70101,6 @@ name: exposure to pesticide via ingestion
 def: "An exposure to pesticide via ingestion route." []
 synonym: "pesticide exposure via ingestion route" EXACT []
 is_a: ECTO:0000530 ! exposure to pesticide
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002242 ExO:0000056 ! has exposure route ingestion route
@@ -70421,7 +70177,6 @@ id: ECTO:0900426
 name: exposure to EC 2.7.1.137 (phosphatidylinositol 3-kinase) inhibitor via ingestion
 def: "An exposure to EC 2.7.1.137 (phosphatidylinositol 3-kinase) inhibitor via ingestion route." []
 synonym: "EC 2.7.1.137 (phosphatidylinositol 3-kinase) inhibitor exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001880 ! exposure to EC 2.7.1.137 (phosphatidylinositol 3-kinase) inhibitor
 intersection_of: ExO:0000002 ! exposure event
@@ -70800,7 +70555,6 @@ id: ECTO:0900460
 name: exposure to cell dedifferentiation agent via ingestion
 def: "An exposure to cell dedifferentiation agent via ingestion route." []
 synonym: "cell dedifferentiation agent exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001995 ! exposure to cell dedifferentiation agent
 intersection_of: ExO:0000002 ! exposure event
@@ -70812,7 +70566,6 @@ id: ECTO:0900461
 name: exposure to second generation antipsychotic via ingestion
 def: "An exposure to second generation antipsychotic via ingestion route." []
 synonym: "second generation antipsychotic exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001973 ! exposure to second generation antipsychotic
 intersection_of: ExO:0000002 ! exposure event
@@ -71156,7 +70909,6 @@ id: ECTO:0900493
 name: exposure to P2Y12 receptor antagonist via ingestion
 def: "An exposure to P2Y12 receptor antagonist via ingestion route." []
 synonym: "P2Y12 receptor antagonist exposure via ingestion route" EXACT []
-is_a: ECTO:0003020 ! dietary exposure
 is_a: ECTO:0110001 ! exposure via ingestion
 is_a: ECTO:9001993 ! exposure to P2Y12 receptor antagonist
 intersection_of: ExO:0000002 ! exposure event
@@ -76290,16 +76042,17 @@ relationship: RO:0002309 NCBITaxon:1813783 ! has exposure stimulus
 
 [Term]
 id: ECTO:4000000
-name: exposure to change
-def: "A exposure event involving the interaction of an exposure receptor to obsolete deviation (from_normal) of characteristic." []
-synonym: "exposure to obsolete deviation (from_normal) in characteristic" EXACT []
-is_a: ExO:0000002 ! exposure event
+name: obsolete exposure to change
+comment: Defined with PATO:0000069, which PATO obsoleted (pato-ontology/pato#602). The increased and decreased exposures it grouped are under ECTO:0010001 and ECTO:0010003.
+is_obsolete: true
+consider: ECTO:0010003
 
 [Term]
 id: ECTO:4000001
 name: exposure to increased temperature
 def: "A exposure event involving the interaction of an exposure receptor to increased temperature." []
 synonym: "increased temperature exposure" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002309 PATO:0001305 ! has exposure stimulus increased temperature
@@ -76310,6 +76063,7 @@ id: ECTO:4000002
 name: exposure to increased salt
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of salt." []
 synonym: "exposure to increased amount in salt" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76317,6 +76071,7 @@ id: ECTO:4000003
 name: exposure to decreased salt
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of salt." []
 synonym: "exposure to decreased amount in salt" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76324,6 +76079,7 @@ id: ECTO:4000004
 name: exposure to increased methane
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of methane." []
 synonym: "exposure to increased amount in methane" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76331,6 +76087,7 @@ id: ECTO:4000005
 name: exposure to decreased methane
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of methane." []
 synonym: "exposure to decreased amount in methane" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76352,6 +76109,7 @@ id: ECTO:4000008
 name: exposure to increased sucrose
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of sucrose." []
 synonym: "exposure to increased amount in sucrose" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76359,6 +76117,7 @@ id: ECTO:4000009
 name: exposure to increased protein
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of protein." []
 synonym: "exposure to increased amount in protein" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76366,6 +76125,7 @@ id: ECTO:4000010
 name: exposure to increased monosaccharide
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of monosaccharide." []
 synonym: "exposure to increased amount in monosaccharide" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76373,6 +76133,7 @@ id: ECTO:4000011
 name: exposure to increased cholesterol
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of cholesterol." []
 synonym: "exposure to increased amount in cholesterol" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76380,6 +76141,7 @@ id: ECTO:4000012
 name: exposure to increased triglyceride
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of triglyceride." []
 synonym: "exposure to increased amount in triglyceride" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76415,6 +76177,7 @@ id: ECTO:4000017
 name: exposure to decreased sucrose
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of sucrose." []
 synonym: "exposure to decreased amount in sucrose" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76422,6 +76185,7 @@ id: ECTO:4000018
 name: exposure to decreased protein
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of protein." []
 synonym: "exposure to decreased amount in protein" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76429,6 +76193,7 @@ id: ECTO:4000019
 name: exposure to decreased monosaccharide
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of monosaccharide." []
 synonym: "exposure to decreased amount in monosaccharide" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76436,6 +76201,7 @@ id: ECTO:4000020
 name: exposure to decreased cholesterol
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of cholesterol." []
 synonym: "exposure to decreased amount in cholesterol" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76443,6 +76209,7 @@ id: ECTO:4000021
 name: exposure to decreased triglyceride
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of triglyceride." []
 synonym: "exposure to decreased amount in triglyceride" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76464,6 +76231,7 @@ id: ECTO:4000024
 name: exposure to increased air pressure
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of pressure of air." []
 synonym: "exposure to increased amount in pressure of air" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76471,6 +76239,7 @@ id: ECTO:4000025
 name: exposure to increased pressure
 def: "A exposure event involving the interaction of an exposure receptor to increased pressure." []
 synonym: "increased pressure exposure" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002309 PATO:0001576 ! has exposure stimulus increased pressure
@@ -76481,6 +76250,7 @@ id: ECTO:4000026
 name: exposure to decreased pressure
 def: "A exposure event involving the interaction of an exposure receptor to decreased pressure." []
 synonym: "decreased pressure exposure" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002309 PATO:0001575 ! has exposure stimulus decreased pressure
@@ -76505,6 +76275,7 @@ id: ECTO:4000029
 name: exposure to increased soil temperature
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of temperature of soil." []
 synonym: "exposure to increased amount in temperature of soil" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76512,6 +76283,7 @@ id: ECTO:4000030
 name: exposure to decreased soil temperature
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of temperature of soil." []
 synonym: "exposure to decreased amount in temperature of soil" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76519,6 +76291,7 @@ id: ECTO:4000031
 name: exposure to increased water temperature
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of temperature of water." []
 synonym: "exposure to increased amount in temperature of water" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76526,6 +76299,7 @@ id: ECTO:4000032
 name: exposure to decreased water temperature
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of temperature of water." []
 synonym: "exposure to decreased amount in temperature of water" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76533,6 +76307,7 @@ id: ECTO:4000033
 name: exposure to decreased water pressure
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of pressure of water." []
 synonym: "exposure to decreased amount in pressure of water" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76540,6 +76315,7 @@ id: ECTO:4000034
 name: exposure to increased air temperature
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of temperature of air." []
 synonym: "exposure to increased amount in temperature of air" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76547,6 +76323,7 @@ id: ECTO:4000035
 name: exposure to increased water pressure
 def: "A exposure event involving the interaction of an exposure receptor to increased amount of pressure of water." []
 synonym: "exposure to increased amount in pressure of water" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76554,6 +76331,7 @@ id: ECTO:4000036
 name: exposure to decreased air pressure
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of pressure of air." []
 synonym: "exposure to decreased amount in pressure of air" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76561,6 +76339,7 @@ id: ECTO:4000037
 name: exposure to decreased arginine
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of arginine." []
 synonym: "exposure to decreased amount in arginine" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76568,6 +76347,7 @@ id: ECTO:4000038
 name: exposure to decreased leucine
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of leucine." []
 synonym: "exposure to decreased amount in leucine" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
@@ -76575,6 +76355,7 @@ id: ECTO:4000039
 name: exposure to decreased lysine
 def: "A exposure event involving the interaction of an exposure receptor to decreased amount of lysine." []
 synonym: "exposure to decreased amount in lysine" EXACT []
+is_a: ECTO:0010001 ! exposure to qualitative environmental quality
 is_a: ECTO:0010003 ! exposure to environmental physical object quality
 
 [Term]
