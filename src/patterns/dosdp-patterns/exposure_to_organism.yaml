@@ -5,7 +5,9 @@ description: "exposures to an organism"
 
 classes:
   exposure event: ExO:0000002
-  organism: OBI:0100026
+  # The fillers are NCBITaxon taxa (and OPMI:0000417 patient, under
+  # NCBITaxon:9606); OBI is not imported.
+  organism: NCBITaxon:1
 
 annotationProperties:
   exact_synonym: oio:hasExactSynonym
