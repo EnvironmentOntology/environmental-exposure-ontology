@@ -6,7 +6,8 @@
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
-     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">
     <owl:Ontology rdf:about="http://purl.obolibrary.org/obo/ecto/components/obsoletes.owl"/>
     
 
@@ -25,6 +26,12 @@
     <!-- http://purl.obolibrary.org/obo/IAO_0100001 -->
 
     <owl:AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0100001"/>
+    
+
+
+    <!-- http://www.geneontology.org/formats/oboInOwl#consider -->
+
+    <owl:AnnotationProperty rdf:about="http://www.geneontology.org/formats/oboInOwl#consider"/>
     
 
 
@@ -130,6 +137,17 @@
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/ECTO_0030001">
         <rdfs:label>obsolete exposure to high vegetable diet</rdfs:label>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/ECTO_4000000 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/ECTO_4000000">
+        <oboInOwl:consider>ECTO:0010003</oboInOwl:consider>
+        <rdfs:comment>Defined with PATO:0000069, which PATO obsoleted (pato-ontology/pato#602). The increased and decreased exposures it grouped are under ECTO:0010001 and ECTO:0010003.</rdfs:comment>
+        <rdfs:label>obsolete exposure to change</rdfs:label>
         <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
     </owl:Class>
     

@@ -8,8 +8,11 @@ contributors:
 
 classes:
   exposure event: ExO:0000002
-  attribute: PATO:0001018
-  degree: PATO:0000069
+  # attribute fillers are chemical entities (CHEBI:24431), material entities
+  # (BFO:0000040) and characteristics (PATO:0000001), which share no superclass
+  # in ECTO; dosdp-tools does not take a union as a var range.
+  thing: owl:Thing
+  characteristic: PATO:0000001
   medium: ENVO:00010483
 
 relations:
@@ -19,8 +22,8 @@ relations:
   has exposure medium: RO:0016004
 
 vars:
-  degree: "'degree'"
-  attribute: "'attribute'"
+  degree: "'characteristic'"
+  attribute: "'thing'"
   medium: "'medium'"
 
 name:
