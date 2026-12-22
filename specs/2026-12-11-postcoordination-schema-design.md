@@ -238,7 +238,7 @@ The microschema changed before the ECTO patterns (#302), so that nobody starts u
 
 ### Change
 
-`change` cannot become a route, and there is no single term for "a rise in methane in air" to use as the stressor. It is used by 61 ECTO pattern terms.
+`change` cannot become a route, and there is no single term for "a rise in methane in air" to use as the stressor. It is used by 62 ECTO pattern terms.
 
 Decided (2026-12-22), replacing the question in #294 of what the change is relative to: ECTO keeps only the classes where the change itself is the stressor, such as a sudden drop in temperature or a rise in PM2.5. The stressor is the change event, so the reference level does not matter. Classes that describe a level instead (the nutrient classes, "in food" or not) or a state ("freezing water") do not fit and are fixed in a follow-up issue, which also settles how the change is modelled (the current degree terms are PATO "increased/decreased amount", which compare to normal). The field stays: it is the only way to tell "exposure to PM2.5" from "exposure to a rise in PM2.5".
 
