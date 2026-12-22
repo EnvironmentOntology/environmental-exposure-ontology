@@ -39,7 +39,6 @@ import_group:
     - <http://purl.obolibrary.org/obo/HANCESTRO_*>
     - <http://purl.obolibrary.org/obo/FAO_*>
     - <http://purl.obolibrary.org/obo/HP_*>
-    - <http://purl.obolibrary.org/obo/OMRSE_*>
     - <http://purl.obolibrary.org/obo/IAO_0000027*>
     - <http://purl.obolibrary.org/obo/RO_0002310*>
     - <http://purl.obolibrary.org/obo/ENVO_00002002*>
@@ -93,6 +92,10 @@ import_group:
     # Re-enabled (was removed in dcbb8e4 over enpadasi/Ontology-for-Nutritional-Studies#33);
     # ECTO references ONS:1000038/1000039. make_base keeps only ONS-native axioms.
     - id: ons
+      make_base: TRUE
+    # For OMRSE:00000285 'occupation activity', the context of an occupational
+    # exposure (#296).
+    - id: omrse
       make_base: TRUE
 robot_java_args: '-Xmx8G'
 components:
