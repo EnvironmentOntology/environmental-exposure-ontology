@@ -7,8 +7,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 
 Ontology(<http://purl.obolibrary.org/obo/ecto/imports/merged_import.owl>
-<http://purl.obolibrary.org/obo/ecto/releases/2026-12-18/imports/merged_import.owl>
-Annotation(owl:versionInfo "2026-12-18")
+<http://purl.obolibrary.org/obo/ecto/releases/2026-12-22/imports/merged_import.owl>
+Annotation(owl:versionInfo "2026-12-22")
 
 Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000001>))
 Declaration(Class(<http://purl.obolibrary.org/obo/BFO_0000002>))
@@ -12735,11 +12735,16 @@ Declaration(Class(<http://purl.obolibrary.org/obo/NCIT_C75563>))
 Declaration(Class(<http://purl.obolibrary.org/obo/NCIT_C86589>))
 Declaration(Class(<http://purl.obolibrary.org/obo/NCIT_C93214>))
 Declaration(Class(<http://purl.obolibrary.org/obo/NCIT_C96640>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ONS_0000094>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OGMS_0000097>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000010>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000011>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000030>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000172>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000285>))
+Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00002072>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ONS_1000001>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ONS_1000003>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ONS_1000005>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ONS_1000008>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ONS_1000019>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ONS_1000020>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ONS_1000038>))
@@ -12754,8 +12759,6 @@ Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000048>))
 Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000051>))
 Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000052>))
 Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000057>))
-Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000068>))
-Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000069>))
 Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000070>))
 Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000085>))
 Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0000117>))
@@ -15436,8 +15439,8 @@ Declaration(AnnotationProperty(<http://purl.org/dc/elements/1.1/creator>))
 Declaration(AnnotationProperty(<http://purl.org/dc/elements/1.1/description>))
 Declaration(AnnotationProperty(<http://purl.org/dc/elements/1.1/title>))
 Declaration(AnnotationProperty(<http://purl.org/dc/terms/license>))
-Declaration(AnnotationProperty(<http://purl.org/dc/terms/title>))
 Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#SubsetProperty>))
+Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#consider>))
 Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#hasDbXref>))
 Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym>))
 Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#id>))
@@ -15468,6 +15471,10 @@ AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0100001> "ter
 # Annotation Property: <http://www.geneontology.org/formats/oboInOwl#SubsetProperty> (subset_property)
 
 AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#SubsetProperty> "subset_property")
+
+# Annotation Property: <http://www.geneontology.org/formats/oboInOwl#consider> (consider)
+
+AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#consider> "consider")
 
 # Annotation Property: <http://www.geneontology.org/formats/oboInOwl#hasDbXref> (has cross-reference)
 
@@ -132146,13 +132153,51 @@ SubClassOf(<http://purl.obolibrary.org/obo/NCIT_C93214> <http://purl.obolibrary.
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/NCIT_C96640> "Total Body Radiography")
 SubClassOf(<http://purl.obolibrary.org/obo/NCIT_C96640> <http://purl.obolibrary.org/obo/NCIT_C38101>)
 
-# Class: <http://purl.obolibrary.org/obo/ONS_0000094> (obsolete: individual dietary pattern)
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000010> (health care role)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ONS_0000094> "A descriptive diet pertaining to an individual organism."@en)
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0100001> <http://purl.obolibrary.org/obo/ONS_0000094> <http://purl.obolibrary.org/obo/ONS_0000080>)
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ONS_0000094> "eating pattern"@en)
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ONS_0000094> "obsolete: individual dietary pattern"@en)
-SubClassOf(<http://purl.obolibrary.org/obo/ONS_0000094> <http://purl.obolibrary.org/obo/ONS_1000008>)
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000010> "A role in human social processes that is realized by health care processes such as seeking or providing treatment for disease and injury, diagnosing disease and injury, or undergoing diagnosis."@en)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/OMRSE_00000010> "healthcare role"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000010> "health care role"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000010> <http://purl.obolibrary.org/obo/OMRSE_00002072>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000010> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000054> <http://purl.obolibrary.org/obo/OGMS_0000097>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000011> (patient role)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000011> "A health care role borne by an organism and that is realized by presenting to a health care provider in a clinical encounter."@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00000011> "In order to avoid the presumption of the formal structures and institutions of Western civilization, bearing a patient role does not entail that the organism presents at an official place of business, with an organization formally and legally registered with various gov't entities, with a person endowed by the gov't with certain certifications."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000011> "patient role"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000011> <http://purl.obolibrary.org/obo/OMRSE_00000010>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000030> (human patient role)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000030> "A patient role that inheres in a human being."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000030> "human patient role"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/OMRSE_00000030> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/OMRSE_00000011> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/NCBITaxon_9606>)))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000030> <http://purl.obolibrary.org/obo/OMRSE_00000011>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000030> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/NCBITaxon_9606>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000172> (health care function)
+
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/OMRSE_00000172> "healthcare function"@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000172> "health care function"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/OMRSE_00000172> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/BFO_0000034> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000054> <http://purl.obolibrary.org/obo/OGMS_0000097>)))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000172> <http://purl.obolibrary.org/obo/BFO_0000034>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000172> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/BFO_0000054> <http://purl.obolibrary.org/obo/OGMS_0000097>))
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00000285> (occupation activity)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00000285> "A process in which an occupation holder participates that realizes either an occupation disposition or job role."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00000285> "occupation activity"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00000285> <http://purl.obolibrary.org/obo/BFO_0000015>)
+
+# Class: <http://purl.obolibrary.org/obo/OMRSE_00002072> (role in human social processes)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OMRSE_00002072> "A role that inheres in some entity that is realized in a social act."@en)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/OMRSE_00002072> "Previous definition: A role played by an entity in human social processes."@en)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OMRSE_00002072> "role in human social processes"@en)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00002072> <http://purl.obolibrary.org/obo/BFO_0000023>)
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00002072> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/BFO_0000040>))
+SubClassOf(<http://purl.obolibrary.org/obo/OMRSE_00002072> ObjectAllValuesFrom(<http://purl.obolibrary.org/obo/RO_0000052> <http://purl.obolibrary.org/obo/BFO_0000040>))
 
 # Class: <http://purl.obolibrary.org/obo/ONS_1000001> (diet)
 
@@ -132173,13 +132218,6 @@ SubClassOf(<http://purl.obolibrary.org/obo/ONS_1000003> <http://purl.obolibrary.
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ONS_1000005> "A diet defined by the nutritional presence or absence of types of food bioactive compounds."@en)
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ONS_1000005> "diet by nutritional composition"@en)
 SubClassOf(<http://purl.obolibrary.org/obo/ONS_1000005> <http://purl.obolibrary.org/obo/ONS_1000001>)
-
-# Class: <http://purl.obolibrary.org/obo/ONS_1000008> (descriptive diet)
-
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ONS_1000008> "A diet which represents food types or items consumed in the regular course of eating and drinking by an individual or population over some duration of time."@en)
-AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ONS_1000008> "The food entities in a descriptive diet may be characterized by kind of diet as well as other (food survey or log) parameters such as quantity, time, frequency or duration of aggregate consumption, meal type and/or setting."@en)
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ONS_1000008> "descriptive diet"@en)
-SubClassOf(<http://purl.obolibrary.org/obo/ONS_1000008> <http://purl.obolibrary.org/obo/ONS_1000001>)
 
 # Class: <http://purl.obolibrary.org/obo/ONS_1000019> (diet by food organism)
 
@@ -132224,8 +132262,10 @@ SubClassOf(<http://purl.obolibrary.org/obo/OPMI_0000093> ObjectSomeValuesFrom(<h
 AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/OPMI_0000417> "a human who is a recipient of a health care service performed by healthcare professionals.")
 AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/OPMI_0000417> "Hong Yu, Oliver He")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/OPMI_0000417> "patient"@en)
+EquivalentClasses(<http://purl.obolibrary.org/obo/OPMI_0000417> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000087> <http://purl.obolibrary.org/obo/OMRSE_00000030>))
 SubClassOf(<http://purl.obolibrary.org/obo/OPMI_0000417> <http://purl.obolibrary.org/obo/NCBITaxon_9606>)
 SubClassOf(<http://purl.obolibrary.org/obo/OPMI_0000417> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/OPMI_0000481> <http://purl.obolibrary.org/obo/OPMI_0000470>))
+SubClassOf(<http://purl.obolibrary.org/obo/OPMI_0000417> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000087> <http://purl.obolibrary.org/obo/OMRSE_00000030>))
 
 # Class: <http://purl.obolibrary.org/obo/OPMI_0000470> (person ID)
 
@@ -132291,23 +132331,6 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/PATO_0000057> "PATO:0000057")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/PATO_0000057> "occurrence")
 SubClassOf(<http://purl.obolibrary.org/obo/PATO_0000057> <http://purl.obolibrary.org/obo/PATO_0002323>)
-
-# Class: <http://purl.obolibrary.org/obo/PATO_0000068> (obsolete qualitative)
-
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/PATO_0000068> "A quality of an entity that is descriptive or observational, typically not represented numerically.")
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "https://libguides.macalester.edu/c.php?g=527786&p=3608639") Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "https://www.ncbi.nlm.nih.gov/books/NBK470395/") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/PATO_0000068> "OBSOLETE. A quality of an entity that is descriptive or observational, typically not represented numerically.")
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/PATO_0000068> "PATO:0000068")
-AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/PATO_0000068> "Obsoleted in https://github.com/pato-ontology/pato/issues/602. The qualitative/quantitative dichotomy has no role in the new upper model. Children have been reclassified: intensity, magnitude, secondary -> modifier characteristic; conspicuousness -> physical object characteristic; normal -> comparative modifier characteristic; deviation (from_normal) -> obsoleted (replaced_by abnormal).")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/PATO_0000068> "obsolete qualitative")
-
-# Class: <http://purl.obolibrary.org/obo/PATO_0000069> (obsolete deviation (from_normal))
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PATOC:GVG") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/PATO_0000069> "OBSOLETE. A quality inhering in a bearer by virtue of the whether the bearer differs from normal or average.")
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0100001> <http://purl.obolibrary.org/obo/PATO_0000069> <http://purl.obolibrary.org/obo/PATO_0000460>)
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "OBO:legacy") <http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/PATO_0000069> "deviation (from_normal)")
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#id> <http://purl.obolibrary.org/obo/PATO_0000069> "PATO:0000069")
-AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/PATO_0000069> "Obsoleted in https://github.com/pato-ontology/pato/issues/602. Functionally identical to PATO:0000460 abnormal; replaced_by abnormal. Prior label kept as exact synonym on abnormal.")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/PATO_0000069> "obsolete deviation (from_normal)")
 
 # Class: <http://purl.obolibrary.org/obo/PATO_0000070> (amount)
 

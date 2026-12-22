@@ -10,7 +10,7 @@
 # More information: https://github.com/INCATools/ontology-development-kit/
 
 # Fingerprint of the configuration file when this Makefile was last generated
-CONFIG_HASH=                169dc30e298cefd713450eab004470e9a71ca52685d0c1d98d84b73d16e6133e
+CONFIG_HASH=                7b74f4d2d786cd643fb33ea096d72efe6c68de0eb84de9b0dec9eb70021e1b3d
 
 
 # ----------------------------------------
@@ -192,7 +192,7 @@ all_main: $(MAIN_FILES)
 # ----------------------------------------
 
 
-IMPORTS =  chebi envo cob bfo exo go maxo foodon nbo opmi omo ncit ncbitaxon pato ro uberon xco ons
+IMPORTS =  chebi envo cob bfo exo go maxo foodon nbo opmi omo ncit ncbitaxon pato ro uberon xco ons omrse
 
 IMPORT_ROOTS =  $(IMPORTDIR)/merged_import
 IMPORT_OWL_FILES = $(foreach n,$(IMPORT_ROOTS), $(n).owl)
@@ -418,7 +418,6 @@ $(IMPORTDIR)/merged_import.owl: $(MIRRORDIR)/merged.owl $(ALL_TERMS) \
 		 remove --select "<http://purl.obolibrary.org/obo/HANCESTRO_*>" \
 		 remove --select "<http://purl.obolibrary.org/obo/FAO_*>" \
 		 remove --select "<http://purl.obolibrary.org/obo/HP_*>" \
-		 remove --select "<http://purl.obolibrary.org/obo/OMRSE_*>" \
 		 remove --select "<http://purl.obolibrary.org/obo/IAO_0000027*>" \
 		 remove --select "<http://purl.obolibrary.org/obo/RO_0002310*>" \
 		 remove --select "<http://purl.obolibrary.org/obo/ENVO_00002002*>" \
@@ -650,6 +649,14 @@ mirror-xco: | $(TMPDIR)
 mirror-ons: | $(TMPDIR)
 	curl -L $(OBOBASE)/ons.owl --create-dirs -o $(TMPDIR)/ons-download.owl --retry 4 --max-time 200 && \
 	$(ROBOT) remove -i $(TMPDIR)/ons-download.owl --base-iri http://purl.obolibrary.org/obo/ONS --axioms external --preserve-structure false --trim false -o $(TMPDIR)/$@.owl
+
+
+## ONTOLOGY: omrse
+.PHONY: mirror-omrse
+.PRECIOUS: $(MIRRORDIR)/omrse.owl
+mirror-omrse: | $(TMPDIR)
+	curl -L $(OBOBASE)/omrse.owl --create-dirs -o $(TMPDIR)/omrse-download.owl --retry 4 --max-time 200 && \
+	$(ROBOT) remove -i $(TMPDIR)/omrse-download.owl --base-iri http://purl.obolibrary.org/obo/OMRSE --axioms external --preserve-structure false --trim false -o $(TMPDIR)/$@.owl
 
 ALL_MIRRORS = $(patsubst %, $(MIRRORDIR)/%.owl, $(IMPORTS))
 MERGE_MIRRORS = true

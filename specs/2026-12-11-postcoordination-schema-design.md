@@ -25,7 +25,7 @@ The microschema is for data engineers and schema developers. Nothing in `ecto_ex
 
 - A microschema that other LinkML schemas import and use as the range of their own slot.
 - Every used ECTO pattern is expressible, and the OWL built from it is equivalent to the ECTO class.
-- Any combination of stressor, route, medium, change and context is allowed, including ones no pattern covers.
+- Any combination of stressor (with or without a modifier), route, medium, involvement and context is allowed, including ones no pattern covers.
 - Terms are checked against the ECTO release: the term must exist in ECTO's import closure and be of the right kind.
 
 ## Non-goals
@@ -63,7 +63,7 @@ STIMULUS takes one of three forms:
 
 `exposure_by_route` has no stressor: `'exposure event' and (RO:0002242 some ROUTE)`.
 
-The named-stressor patterns differ only in which fillers they allow; their logic is identical. The change and behaviour forms are a named stressor plus one qualifier. So the user-facing shape is flat: a stressor plus optional `change`, `route` and `medium`, and a `context` for the behaviours (see Behaviour as context) and for `occupational_exposure_to_material`, which was added later and has 'occupational exposure' as its genus.
+The named-stressor patterns differ only in which fillers they allow; their logic is identical. The change and behaviour forms are a named stressor plus one qualifier. So the user-facing shape is flat: a stressor (with an optional `modifier` since 2026-12-22, `change` before) plus optional `route` and `medium`, and a `context` for the behaviours (see Behaviour as context) and for `occupational_exposure_to_material`, which was added later and has 'occupational exposure' as its genus.
 
 ## Findings
 
@@ -97,14 +97,15 @@ Files:
 
 - `src/schema/ecto_exposure.yaml` - the microschema. No OWL.
 - `src/schema/README.md` - user documentation.
-- `src/schema/examples/patient_record/` - a schema that imports the microschema (`PatientExposureRecord` with `patient_id`, `condition_occurrence_id`, `exposure`) and two records (lead via injection; lead in water vapour, inhaled).
+- `src/schema/examples/patient_record/` - a schema that imports the microschema (`PatientExposureRecord` with `patient_id`, `condition_occurrence_id`, `exposure`) and records (lead via injection; lead in water vapour, inhaled; second-hand smoke; a miner inhaling dust; a cold snap).
 - `src/schema/examples/invalid/` - exposures that must fail each validator.
 - `src/schema/owl/ecto_exposure_owl.yaml` - the OWL layer (maintainers only).
 - `src/schema/roundtrip.py` - the round-trip test.
 
 Microschema:
 
-- `EctoExposure`: `stressor`, `change`, `route`, `medium`, each an `EctoTerm` (inlined), and `context`, a list of `EctoTerm`. Rules: stressor or route required; change needs a stressor.
+- `EctoExposure`: `stressor` (an `EctoStressor`), `route`, `medium`, `involvement`, each an `EctoTerm` (inlined), and `context`, a list of `EctoTerm`. Rule: stressor or route required.
+- `EctoStressor`: an `EctoTerm` with an optional `modifier` (an `EctoTerm`).
 - `EctoTerm`: `id` (required CURIE), `label` (optional; checked against the ontology when given).
 - Every element name starts with `Ecto`, because LinkML imports share one namespace and importing schemas define their own `Term` and `ExposureRouteEnum` (dismech defines both).
 - No identifier and no tree root: an exposure is always a value inside someone else's record.
@@ -113,19 +114,20 @@ Value sets are dynamic enums (`reachable_from`, `rdfs:subClassOf`, roots include
 
 | Slot | Enum | Roots |
 |---|---|---|
-| `stressor` | `EctoStressorEnum` | CHEBI:24431, CHEBI:50906, NCBITaxon:1, BFO:0000040, BFO:0000015, BFO:0000020, NCIT:C43431, NCIT:C25193, GO:0007610 |
-| `change` | `EctoChangeEnum` | PATO:0000001 |
+| `stressor` | `EctoStressorEnum` | CHEBI:24431, CHEBI:50906, NCBITaxon:1, BFO:0000040, BFO:0000015, BFO:0000020, PATO:0000001, NCIT:C43431, NCIT:C25193, GO:0007610 |
+| `stressor.modifier` | `EctoModifierEnum` | PATO:0000001 |
 | `route` | `EctoRouteEnum` | ExO:0000055 |
 | `medium` | `EctoMediumEnum` | ENVO:00010483 |
-| `context` | `EctoContextEnum` | NBO:0001845, plus five listed ECTO classes: ECTO:0003016 to ECTO:0003019 and ECTO:0003021 |
+| `involvement` | `EctoInvolvementEnum` | two listed ECTO classes: active ECTO:0003018, passive ECTO:0003017 |
+| `context` | `EctoContextEnum` | NBO:0000313, OMRSE:00000285, ENVO:01001436 |
 
-The stressor roots are wide (BFO level) because ECTO's fillers are spread across ENVO material, system, construction, product, layer and geographic feature, ENVO process and MAXO, PATO and ENVO qualities. Narrower roots would reject fillers ECTO already uses. The five ECTO classes are listed instead of reached from the ontology, so that their subclasses ("occupational fume exposure") are not valid contexts, and because no release has them yet.
+The stressor roots are wide (BFO level) because ECTO's fillers are spread across ENVO material, system, construction, product, layer and geographic feature, ENVO process and MAXO, PATO and ENVO qualities. Narrower roots would reject fillers ECTO already uses. The two involvement classes are listed instead of reached from the ontology, so that their subclasses ("exposure to cigarette smoking" is under active exposure) are not valid values.
 
-The change attribute and behaviour input fillers all fall inside the same stressor value set, so one stressor slot covers all three stimulus forms.
+The change attribute and behaviour input fillers all fall inside the same stressor value set, so one stressor slot covers all three stimulus forms. PATO:0000001 was added as a root on 2026-12-22: in ECTO it is not under BFO:0000020, so no PATO or ENVO quality (temperature of air, ENVO:09200001) was valid before, 30 pattern rows in all. 20 other pattern fillers are still outside the roots (NCIT Poverty, photon, weather and others; #288).
 
 Validate against the ECTO release (`-a simpleobo:ecto.obo`), not the source ontologies: a reasoner can only place an exposure whose terms are in ECTO's import closure.
 
-OWL layer: `EctoExposureClass` (is_a `EctoExposure`, adds `iri` and `class_label`) with an `owl.template`; `EctoExposureClassSet` as tree root. STIMULUS is the stressor; with `change` it is `CHANGE and (RO:0000052 some STRESSOR)`. Route uses RO:0002242, medium RO:0016004. Each context value is one more conjunct: an ECTO class as it is, a behaviour as `RO:0002427 some BEHAVIOR`. IRIs are `http://purl.obolibrary.org/obo/ecto/expression/` plus a hash of the term IDs.
+OWL layer: `EctoExposureClass` (is_a `EctoExposure`, adds `iri` and `class_label`) with an `owl.template`; `EctoExposureClassSet` as tree root. STIMULUS is the stressor; with a modifier it is `MODIFIER and (RO:0000052 some STRESSOR)`. Route uses RO:0002242, medium RO:0016004. `involvement` is one more conjunct as it is; each context value is `RO:0002427 some ACTIVITY`. IRIs are `http://purl.obolibrary.org/obo/ecto/expression/` plus a hash of the term IDs.
 
 ## Use in dismech
 
@@ -169,15 +171,15 @@ Round-trip on master's patterns (4536 rows) against the v2026-07-28 release: 444
 
 ## Proposal for the gaps (2026-12-15)
 
-Status: `context` is implemented in the microschema (2026-12-17), after the modelling of behaviours was agreed on #302. The ECTO patterns have not changed yet. The other rows are proposed.
+Status: `context` is implemented in the microschema (2026-12-17), after the modelling of behaviours was agreed on #302. The ECTO patterns have changed as well. The other rows are proposed.
 
 ECTO's general model of an exposure has a stressor, a route and a medium (after ExO). The first version of the microschema had two fields that are not in it (`change`, `behavior`), and some exposures could not be described at all.
 
 | Gap | Proposal | Needs from ECTO |
 |---|---|---|
-| `behavior` | Done: dropped. A consumption behaviour is a value of the new `context` field. | Change the three `consumption_of_addictive_substance` patterns (#302) |
-| `change` | Keep the field, as an optional qualifier of the stressor | A decision on #294 |
-| Occupational, passive, active, prenatal and experimental exposures | Done: values of the new `context` field | New IDs for these classes (#299), and a decision on #296 |
+| `behavior` | Done: dropped. A consumption behaviour is a value of the new `context` field. | Done: the `consumption_of_addictive_substance` patterns (#302) |
+| `change` | Done: moved into the stressor as `modifier` | Which classes stay is #309 |
+| Occupational, passive, active, prenatal and experimental exposures | Done: occupational from `context` (occupation activity), active and passive in `involvement`; prenatal and experimental left to the record | Done: new IDs (#299); occupational exposure defined with OMRSE:00000285 (#296) |
 | Several stressors at once | Keep one stressor. Use the product or mixture as the stressor, or record one exposure per stressor | Components of products (#269) |
 | Receptor, outcome, concentration, duration, frequency | Leave out. They belong on the record that uses the exposure | Nothing |
 
@@ -189,8 +191,8 @@ ECTO's general model of an exposure has a stressor, a route and a medium (after 
 exposure:
   stressor: {id: CHEBI:18723, label: nicotine}
   route: {id: ExO:0000057, label: inhalation route}
+  involvement: {id: ECTO:0003018, label: active exposure}
   context:
-    - {id: ECTO:0003018, label: active exposure}
     - {id: NBO:0015007, label: cigarette smoking behavior}
 ```
 
@@ -229,34 +231,55 @@ Test: all 25 rows rewritten as above and classified with ELK over `ecto-edit.owl
 What it changes:
 
 - `route` stays single-valued and keeps its values (ExO).
-- ECTO:0003022 "exposure via consumption behavior" has to be defined with RO:0002427 instead of the stimulus. The 25 classes would no longer be under ECTO:0003023 "exposure to behavioral process".
+- ECTO:0003022 "exposure via consumption behavior" is defined with RO:0002427 instead of the stimulus. The 25 classes are no longer under ECTO:0003023 "exposure to behavioral process".
 - A behaviour that is itself the exposure (violence, exercise, "exposure to tobacco smoking" ECTO:6000029) stays a stressor.
 
-The microschema changed before the ECTO patterns (#302), so that nobody starts using `behavior`. Until the patterns change, `roundtrip.py` reports the 25 rows as `expected_behavior_as_stimulus`.
+The microschema changed before the ECTO patterns (#302), so that nobody starts using `behavior`. Against releases up to v2026-07-28, `roundtrip.py` reports their rows as `expected_behavior_as_stimulus`.
 
 ### Change
 
-`change` cannot become a route, and there is no single term for "increased salt" to use as the stressor. It is used by 63 ECTO terms. Proposed definition, for #294: the level of the stressor in the environment or medium, relative to what is usual there, never the level in the organism.
+`change` cannot become a route, and there is no single term for "a rise in methane in air" to use as the stressor. It is used by 61 ECTO pattern terms.
+
+Decided (2026-12-22), replacing the question in #294 of what the change is relative to: ECTO keeps only the classes where the change itself is the stressor, such as a sudden drop in temperature or a rise in PM2.5. The stressor is the change event, so the reference level does not matter. Classes that describe a level instead (the nutrient classes, "in food" or not) or a state ("freezing water") do not fit and are fixed in a follow-up issue, which also settles how the change is modelled (the current degree terms are PATO "increased/decreased amount", which compare to normal). The field stays: it is the only way to tell "exposure to PM2.5" from "exposure to a rise in PM2.5".
+
+Decided later the same day: `change` moves into the stressor as `stressor.modifier` (`EctoModifierEnum`, any PATO quality), after uPheno's modifier in phenotype terms. The OWL is unchanged: the modifier is a quality of the stressor, so it belongs on the stressor and not on the exposure. What the modifier is compared to is left open, as uPheno does with comparators (https://obophenotype.github.io/upheno/reference/core-concepts/); the value set is not narrowed.
 
 ### Context
 
-An optional, multivalued field for how the exposure came about. It has two kinds of values:
+An optional, multivalued field for the behaviour or activity the exposure came about through: behaviours (NBO:0000313 and below), occupation activity (OMRSE:00000285) and uses of the environment such as mining (ENVO:01001436 and below). In the OWL layer each value is `RO:0002427 some ACTIVITY`.
 
-- ECTO's own grouping classes: occupational, passive, active, prenatal and experimental exposure (ECTO:0003016 to ECTO:0003019 and ECTO:0003021). In the OWL layer each value is one more conjunct.
-- Consumption behaviours (NBO:0001845 and its subclasses). In the OWL layer each value is `RO:0002427 some BEHAVIOR`.
+Decided (2026-12-22): context takes only these. A first version also took six ECTO classes (occupational, passive, active, prenatal, experimental, via consumption behavior), which mixed three different things in one field:
 
-The OWL template tells the two kinds apart by the prefix (ECTO or not).
+- Occupational (ECTO:0003016) and via consumption behavior (ECTO:0003022) are defined as `'exposure event' and RO:0002427 some ACTIVITY`, so they are two ways to say what the activity says. ECTO derives them from the activity.
+- Active and passive (ECTO:0003018, ECTO:0003017) are primitive and say whether the exposed individual took in the stressor themselves, with or without a behaviour. They are the single-valued field `involvement`, one more conjunct in the OWL layer. Single-valued, so an exposure cannot be both.
+- Prenatal and experimental (ECTO:0003019, ECTO:0003021) are about the exposed individual and the study. They are left to the record that uses the exposure, like the receptor. No pattern uses them.
+
+ECTO's "exposure to" classes (ECTO:0001591 exposure to occupation, exposure to a behaviour) are not values either, because they make the behaviour or the job the stressor.
 
 ```yaml
 exposure:
   stressor: {id: ENVO:02000107, label: grain dust}
   context:
-    - {id: ECTO:0003016, label: occupational exposure}
+    - {id: OMRSE:00000285, label: occupation activity}
 ```
 
-The occupational example is the same logic as `occupational_exposure_to_material`, so its 3 rows, which the round trip had to skip before, are expressible. This is option 2 of #296.
+The occupational example is the same logic as `occupational_exposure_to_material`, so its 3 rows, which the round trip had to skip before, are expressible (equivalent from the first release after v2026-12-18; against earlier releases the round trip reports them as `expected_occupational_undefined`). #296: occupational exposure is defined with RO:0002427 some OMRSE:00000285 'occupation activity', a process; NCIT:C25193 'Occupation' is a conceptual entity and does not fit the relation. OMRSE was excluded from the imports and is now an import.
 
 Dietary exposure (ECTO:0003020) is not a value, because it is defined by the ingestion route.
+
+### Involvement
+
+Decided (2026-12-22): `involvement` stays an optional, single-valued enum (active ECTO:0003018, passive ECTO:0003017), with no default.
+
+What it says: active exposure is defined as the exposure in which the receptor "intentionally seeks out, selects, or self-administers the exposure stressor". It is not a quality of the stressor (the smoker and the bystander inhale the same nicotine) and not a modifier of the route (both inhale). It relates the exposed individual to the activity in `context`: the receptor is the agent of the behaviour that brings the exposure about. In OWL that would be `RO:0002427 some (BEHAVIOR and has_agent some <the receptor of this exposure>)`, which a class expression cannot state, so the two ECTO classes are primitive and the microschema adds them as they are.
+
+Options considered:
+
+- Drop the field and leave active and passive to the record, like prenatal and experimental. It is about the receptor, which the microschema leaves out. Cost: the 14 own-consumption pattern rows, which carry 'active exposure' since #302, would no longer round-trip as equivalent, and the exposure alone could not tell own smoking from second-hand smoke.
+- A boolean flag (`self_administered`). The same meaning and OWL as the enum, but tools read a missing boolean as false, so "not recorded" would turn into "passive".
+- Keep the enum (chosen). It keeps the 14 rows equivalent and the own and second-hand smoking examples apart.
+
+Leaving it out means not recorded, not "neither": every exposure is one or the other, and an expression without it is classified above both. For most stressors (lead in water, a cold snap) the question does not come up, so the field is mostly empty and matters for behaviours (smoking, drinking, drug use).
 
 ## Context implemented (2026-12-17)
 
@@ -271,6 +294,16 @@ Second-hand smoke (`examples/patient_record/second_hand_smoke.yaml`) falls under
 The changed schema still imports into a copy of dismech's schema, and an entry with `context` passes both validators there.
 
 Versions: linkml-term-validator 0.4.1 ignores `-a` (0.4.5 works), and linkml-runtime 1.10 cannot load a list of terms without labels (1.11 works).
+
+## ECTO patterns changed (#302, 2026-12-17)
+
+The three `consumption_of_addictive_substance` patterns have the substance as the stimulus and the behaviour attached with RO:0002427. Cigarette smoking, cigar smoking and snuffing moved to a new pattern, `consumption_of_addictive_substance_active_route`, with the inhalation route; NBO defines these behaviours as inhaling. NBO's definition of pipe smoking says "tasting or inhaling", so ECTO:0100010 has no route.
+
+`consumption_of_addictive_substance_by_role_route` keeps its `has_role` wrap (#289), which also keeps "heroin via maternal" under "opioid agent via maternal".
+
+Round trip against `ecto-edit.owl`: 4535 of 4536 rows equivalent, 1 role wrapping (ECTO:0300011), 0 unexpected. A cigarette smoker described in the microschema (nicotine, inhalation, active exposure, cigarette smoking) is equivalent to ECTO:0100003 "exposure to cigarette smoking".
+
+"Exposure to hunting" (ECTO:6000030) is no longer under ECTO:0003022, because hunting is its stimulus and not its context.
 
 ## Open
 

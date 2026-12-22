@@ -14,7 +14,23 @@
 - stressor:
     id: CHEBI:18723
   context:
-    - id: ECTO:9000250       # exposure to nicotine, not one of the kinds of exposure
+    - id: ECTO:9000250       # exposure to nicotine, not a behaviour or activity
+- stressor:
+    id: CHEBI:18723
+  context:
+    - id: ECTO:0003017       # passive exposure goes in involvement, not context
+- stressor:
+    id: CHEBI:18723
+  involvement:
+    id: ECTO:0003019         # prenatal exposure, not active or passive
+- stressor:
+    id: ENVO:00002008        # dust (fine)
+  context:
+    - id: ECTO:0001591       # exposure to occupation: the job as stressor, not a context
+- stressor:
+    id: CHEBI:16183          # methane (fine)
+    modifier:
+      id: ExO:0000057        # inhalation route, not a quality
 - stressor:
     id: CHEBI:33585
     label: arsenic           # wrong label

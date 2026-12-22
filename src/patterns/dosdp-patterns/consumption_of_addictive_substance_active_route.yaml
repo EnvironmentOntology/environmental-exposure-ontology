@@ -1,0 +1,56 @@
+pattern_name: consumption_of_addictive_substance_active_route
+pattern_iri: http://purl.obolibrary.org/obo/ecto/patterns/consumption_of_addictive_substance_active_route.yaml
+
+description: "Exposures to an addictive substance through the exposed individual's own behavior, like smoking or drinking, where the behavior determines the route, e.g. inhalation for cigarette smoking. The substance is the stimulus, the behavior is the context in which the exposure comes about."
+
+contributors:
+  - https://orcid.org/0000-0002-7356-1779
+
+classes:
+  exposure event: ExO:0000002
+  active exposure: ECTO:0003018
+  substance: CHEBI:24431
+  behavior: NBO:0001845
+  route: ExO:0000055
+
+annotationProperties:
+  exact_synonym: oio:hasExactSynonym
+
+relations:
+  has_exposure_stimulus: RO:0002309
+  has_exposure_route: RO:0002242
+  causally_downstream_of_or_within: RO:0002427
+
+vars:
+  stressor: "'substance'"
+  behavior: "'behavior'"
+  route: "'route'"
+
+name:
+  text: "exposure to %s via %s via %s"
+  vars:
+    - stressor
+    - behavior
+    - route
+
+annotations:
+  - annotationProperty: exact_synonym
+    text: "%s %s exposure via %s"
+    vars:
+      - stressor
+      - behavior
+      - route
+
+def:
+  text: "An active exposure to %s via %s that comes about through %s."
+  vars:
+    - stressor
+    - route
+    - behavior
+
+equivalentTo:
+  text: "'exposure event' and 'active exposure' and 'has_exposure_stimulus' some %s and 'has_exposure_route' some %s and 'causally_downstream_of_or_within' some %s"
+  vars:
+    - stressor
+    - route
+    - behavior
