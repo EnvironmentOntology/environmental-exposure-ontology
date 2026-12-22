@@ -25,7 +25,7 @@ The microschema is for data engineers and schema developers. Nothing in `ecto_ex
 
 - A microschema that other LinkML schemas import and use as the range of their own slot.
 - Every used ECTO pattern is expressible, and the OWL built from it is equivalent to the ECTO class.
-- Any combination of stressor, route, medium, change and context is allowed, including ones no pattern covers.
+- Any combination of stressor (with or without a modifier), route, medium, involvement and context is allowed, including ones no pattern covers.
 - Terms are checked against the ECTO release: the term must exist in ECTO's import closure and be of the right kind.
 
 ## Non-goals
@@ -63,7 +63,7 @@ STIMULUS takes one of three forms:
 
 `exposure_by_route` has no stressor: `'exposure event' and (RO:0002242 some ROUTE)`.
 
-The named-stressor patterns differ only in which fillers they allow; their logic is identical. The change and behaviour forms are a named stressor plus one qualifier. So the user-facing shape is flat: a stressor plus optional `change`, `route` and `medium`, and a `context` for the behaviours (see Behaviour as context) and for `occupational_exposure_to_material`, which was added later and has 'occupational exposure' as its genus.
+The named-stressor patterns differ only in which fillers they allow; their logic is identical. The change and behaviour forms are a named stressor plus one qualifier. So the user-facing shape is flat: a stressor (with an optional `modifier` since 2026-12-22, `change` before) plus optional `route` and `medium`, and a `context` for the behaviours (see Behaviour as context) and for `occupational_exposure_to_material`, which was added later and has 'occupational exposure' as its genus.
 
 ## Findings
 
@@ -97,14 +97,15 @@ Files:
 
 - `src/schema/ecto_exposure.yaml` - the microschema. No OWL.
 - `src/schema/README.md` - user documentation.
-- `src/schema/examples/patient_record/` - a schema that imports the microschema (`PatientExposureRecord` with `patient_id`, `condition_occurrence_id`, `exposure`) and two records (lead via injection; lead in water vapour, inhaled).
+- `src/schema/examples/patient_record/` - a schema that imports the microschema (`PatientExposureRecord` with `patient_id`, `condition_occurrence_id`, `exposure`) and records (lead via injection; lead in water vapour, inhaled; second-hand smoke; a miner inhaling dust; a cold snap).
 - `src/schema/examples/invalid/` - exposures that must fail each validator.
 - `src/schema/owl/ecto_exposure_owl.yaml` - the OWL layer (maintainers only).
 - `src/schema/roundtrip.py` - the round-trip test.
 
 Microschema:
 
-- `EctoExposure`: `stressor`, `change`, `route`, `medium`, `involvement`, each an `EctoTerm` (inlined), and `context`, a list of `EctoTerm`. Rules: stressor or route required; change needs a stressor.
+- `EctoExposure`: `stressor` (an `EctoStressor`), `route`, `medium`, `involvement`, each an `EctoTerm` (inlined), and `context`, a list of `EctoTerm`. Rule: stressor or route required.
+- `EctoStressor`: an `EctoTerm` with an optional `modifier` (an `EctoTerm`).
 - `EctoTerm`: `id` (required CURIE), `label` (optional; checked against the ontology when given).
 - Every element name starts with `Ecto`, because LinkML imports share one namespace and importing schemas define their own `Term` and `ExposureRouteEnum` (dismech defines both).
 - No identifier and no tree root: an exposure is always a value inside someone else's record.
@@ -113,8 +114,8 @@ Value sets are dynamic enums (`reachable_from`, `rdfs:subClassOf`, roots include
 
 | Slot | Enum | Roots |
 |---|---|---|
-| `stressor` | `EctoStressorEnum` | CHEBI:24431, CHEBI:50906, NCBITaxon:1, BFO:0000040, BFO:0000015, BFO:0000020, NCIT:C43431, NCIT:C25193, GO:0007610 |
-| `change` | `EctoChangeEnum` | PATO:0000001 |
+| `stressor` | `EctoStressorEnum` | CHEBI:24431, CHEBI:50906, NCBITaxon:1, BFO:0000040, BFO:0000015, BFO:0000020, PATO:0000001, NCIT:C43431, NCIT:C25193, GO:0007610 |
+| `stressor.modifier` | `EctoModifierEnum` | PATO:0000001 |
 | `route` | `EctoRouteEnum` | ExO:0000055 |
 | `medium` | `EctoMediumEnum` | ENVO:00010483 |
 | `involvement` | `EctoInvolvementEnum` | two listed ECTO classes: active ECTO:0003018, passive ECTO:0003017 |
@@ -122,11 +123,11 @@ Value sets are dynamic enums (`reachable_from`, `rdfs:subClassOf`, roots include
 
 The stressor roots are wide (BFO level) because ECTO's fillers are spread across ENVO material, system, construction, product, layer and geographic feature, ENVO process and MAXO, PATO and ENVO qualities. Narrower roots would reject fillers ECTO already uses. The two involvement classes are listed instead of reached from the ontology, so that their subclasses ("exposure to cigarette smoking" is under active exposure) are not valid values.
 
-The change attribute and behaviour input fillers all fall inside the same stressor value set, so one stressor slot covers all three stimulus forms.
+The change attribute and behaviour input fillers all fall inside the same stressor value set, so one stressor slot covers all three stimulus forms. PATO:0000001 was added as a root on 2026-12-22: in ECTO it is not under BFO:0000020, so no PATO or ENVO quality (temperature of air, ENVO:09200001) was valid before, 30 pattern rows in all. 20 other pattern fillers are still outside the roots (NCIT Poverty, photon, weather and others; #288).
 
 Validate against the ECTO release (`-a simpleobo:ecto.obo`), not the source ontologies: a reasoner can only place an exposure whose terms are in ECTO's import closure.
 
-OWL layer: `EctoExposureClass` (is_a `EctoExposure`, adds `iri` and `class_label`) with an `owl.template`; `EctoExposureClassSet` as tree root. STIMULUS is the stressor; with `change` it is `CHANGE and (RO:0000052 some STRESSOR)`. Route uses RO:0002242, medium RO:0016004. `involvement` is one more conjunct as it is; each context value is `RO:0002427 some ACTIVITY`. IRIs are `http://purl.obolibrary.org/obo/ecto/expression/` plus a hash of the term IDs.
+OWL layer: `EctoExposureClass` (is_a `EctoExposure`, adds `iri` and `class_label`) with an `owl.template`; `EctoExposureClassSet` as tree root. STIMULUS is the stressor; with a modifier it is `MODIFIER and (RO:0000052 some STRESSOR)`. Route uses RO:0002242, medium RO:0016004. `involvement` is one more conjunct as it is; each context value is `RO:0002427 some ACTIVITY`. IRIs are `http://purl.obolibrary.org/obo/ecto/expression/` plus a hash of the term IDs.
 
 ## Use in dismech
 
@@ -177,7 +178,7 @@ ECTO's general model of an exposure has a stressor, a route and a medium (after 
 | Gap | Proposal | Needs from ECTO |
 |---|---|---|
 | `behavior` | Done: dropped. A consumption behaviour is a value of the new `context` field. | Done: the `consumption_of_addictive_substance` patterns (#302) |
-| `change` | Keep the field: the change itself is the stressor | Decided (2026-12-22): only classes where the change is the stressor stay; the others are fixed in a follow-up issue |
+| `change` | Done: moved into the stressor as `modifier` | Which classes stay is #309 |
 | Occupational, passive, active, prenatal and experimental exposures | Done: occupational from `context` (occupation activity), active and passive in `involvement`; prenatal and experimental left to the record | Done: new IDs (#299); occupational exposure defined with OMRSE:00000285 (#296) |
 | Several stressors at once | Keep one stressor. Use the product or mixture as the stressor, or record one exposure per stressor | Components of products (#269) |
 | Receptor, outcome, concentration, duration, frequency | Leave out. They belong on the record that uses the exposure | Nothing |
@@ -239,7 +240,9 @@ The microschema changed before the ECTO patterns (#302), so that nobody starts u
 
 `change` cannot become a route, and there is no single term for "a rise in methane in air" to use as the stressor. It is used by 61 ECTO pattern terms.
 
-Decided (2026-12-22), replacing the question in #294 of what the change is relative to: ECTO keeps only the classes where the change itself is the stressor, such as a sudden drop in temperature or a rise in PM2.5. The stressor is the change event, so the reference level does not matter. Classes that describe a level instead (the nutrient classes, "in food" or not) or a state ("freezing water") do not fit and are fixed in a follow-up issue, which also settles how the change is modelled (the current degree terms are PATO "increased/decreased amount", which compare to normal). The field stays: it is the only way to tell "exposure to PM2.5" from "exposure to a rise in PM2.5". Its description says the change is the stressor; `EctoChangeEnum` (any PATO quality) is narrowed once the model is settled.
+Decided (2026-12-22), replacing the question in #294 of what the change is relative to: ECTO keeps only the classes where the change itself is the stressor, such as a sudden drop in temperature or a rise in PM2.5. The stressor is the change event, so the reference level does not matter. Classes that describe a level instead (the nutrient classes, "in food" or not) or a state ("freezing water") do not fit and are fixed in a follow-up issue, which also settles how the change is modelled (the current degree terms are PATO "increased/decreased amount", which compare to normal). The field stays: it is the only way to tell "exposure to PM2.5" from "exposure to a rise in PM2.5".
+
+Decided later the same day: `change` moves into the stressor as `stressor.modifier` (`EctoModifierEnum`, any PATO quality), after uPheno's modifier in phenotype terms. The OWL is unchanged: the modifier is a quality of the stressor, so it belongs on the stressor and not on the exposure. What the modifier is compared to is left open, as uPheno does with comparators (https://obophenotype.github.io/upheno/reference/core-concepts/); the value set is not narrowed.
 
 ### Context
 

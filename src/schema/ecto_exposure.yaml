@@ -8,9 +8,9 @@ description: >-
   for example as the value of an `exposure` slot on a patient record.
 
   Describe the exposure by its parts instead of picking a single ECTO term:
-  a stressor (lead, Escherichia coli, cigarette smoke, heat), optionally the
-  route it got in by (injection, inhalation), the medium it came in (water,
-  food), whether the stressor is a change (a rise or a drop), whether the
+  a stressor (lead, Escherichia coli, cigarette smoke, heat), if needed with
+  a modifier (increased methane), optionally the route it got in by
+  (injection, inhalation), the medium it came in (water, food), whether the
   exposed individual took it in actively or passively, and the behaviour or
   activity it came about through (smoking, work, mining). Any combination is
   allowed, including ones ECTO has no named term for.
@@ -63,7 +63,7 @@ classes:
       exposure: record it on the record that uses it.
     attributes:
       stressor:
-        range: EctoTerm
+        range: EctoStressor
         inlined: true
         description: >-
           What the exposure is to: a chemical (lead), a chemical role (opioid
@@ -76,25 +76,11 @@ classes:
           know (lead(2+), CHEBI:49807, if that is what was measured);
           exposures to more specific terms are grouped under the general ones
           (lead(2+) under lead molecular entity). A general term is fine when
-          that is all you know.
+          that is all you know. A quality of the stressor, such as increased,
+          goes in its modifier.
         bindings:
           - binds_value_of: id
             range: EctoStressorEnum
-            obligation_level: REQUIRED
-      change:
-        range: EctoTerm
-        inlined: true
-        description: >-
-          Use when the change itself is what the exposure is to: a rise or a
-          drop, e.g. a sudden drop in air temperature (stressor air
-          temperature, change decreased, PATO:0001997) or a rise in
-          methane in air (change increased, PATO:0000470). Not for a level
-          that is high or low compared to normal (a high-salt diet is an
-          exposure to salt; record the amount on the record that uses the
-          exposure). Most exposures have no change. Needs a stressor.
-        bindings:
-          - binds_value_of: id
-            range: EctoChangeEnum
             obligation_level: REQUIRED
       route:
         range: EctoTerm
@@ -158,16 +144,26 @@ classes:
       - slot_conditions:
           route:
             required: true
-    rules:
-      - description: A change needs a stressor.
-        preconditions:
-          slot_conditions:
-            change:
-              required: true
-        postconditions:
-          slot_conditions:
-            stressor:
-              required: true
+
+  EctoStressor:
+    is_a: EctoTerm
+    description: The stressor term, optionally with a modifier.
+    attributes:
+      modifier:
+        range: EctoTerm
+        inlined: true
+        description: >-
+          A quality of the stressor, e.g. increased amount (PATO:0000470) for
+          increased methane (stressor CHEBI:16183), or decreased amount
+          (PATO:0001997). As in phenotype terms, the modifier does not say
+          compared to what (a normal level, an earlier state); see the
+          comparators section in
+          https://obophenotype.github.io/upheno/reference/core-concepts/.
+          Most exposures have no modifier.
+        bindings:
+          - binds_value_of: id
+            range: EctoModifierEnum
+            obligation_level: REQUIRED
 
   EctoTerm:
     description: A term from ECTO or one of the ontologies it imports.
@@ -186,7 +182,8 @@ enums:
     description: >-
       Anything ECTO knows under one of these: chemical entity, role
       (CHEBI), organism (NCBITaxon), material entity, process, quality or
-      disposition (BFO), activity or occupation (NCIT), behavior (GO).
+      disposition (BFO), characteristic (PATO), activity or occupation
+      (NCIT), behavior (GO).
     reachable_from:
       source_ontology: obo:ecto
       source_nodes:
@@ -196,6 +193,7 @@ enums:
         - BFO:0000040  # material entity
         - BFO:0000015  # process
         - BFO:0000020  # specifically dependent continuant (qualities, dispositions)
+        - PATO:0000001  # characteristic; not under BFO:0000020 in ECTO (temperature of air)
         - NCIT:C43431  # Activity
         - NCIT:C25193  # Occupation
         - GO:0007610   # behavior
@@ -203,8 +201,8 @@ enums:
       relationship_types:
         - rdfs:subClassOf
 
-  EctoChangeEnum:
-    description: A quality such as increased or decreased (PATO).
+  EctoModifierEnum:
+    description: A quality such as increased or decreased amount (PATO).
     reachable_from:
       source_ontology: obo:ecto
       source_nodes:

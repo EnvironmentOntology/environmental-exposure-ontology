@@ -14,8 +14,8 @@ description: >-
       and [causally downstream of or within (RO:0002427) some CONTEXT]*
 
   where STIMULUS is the stressor, or
-  CHANGE and (characteristic of (RO:0000052) some STRESSOR) when a change is
-  given (exposure_to_change patterns).
+  MODIFIER and (characteristic of (RO:0000052) some STRESSOR) when the
+  stressor has a modifier (exposure_to_change patterns).
 
   INVOLVEMENT is active or passive exposure (an ECTO class), as it is.
 
@@ -83,8 +83,8 @@ classes:
     annotations:
       owl.template: |-
         {%- if stressor -%}
-        {%- if change -%}
-        {%- set stim = "ObjectIntersectionOf(" ~ change.id ~ " ObjectSomeValuesFrom(RO:0000052 " ~ stressor.id ~ "))" -%}
+        {%- if stressor.modifier -%}
+        {%- set stim = "ObjectIntersectionOf(" ~ stressor.modifier.id ~ " ObjectSomeValuesFrom(RO:0000052 " ~ stressor.id ~ "))" -%}
         {%- else -%}
         {%- set stim = stressor.id -%}
         {%- endif -%}

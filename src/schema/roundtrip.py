@@ -41,7 +41,7 @@ OWL_SCHEMA = os.path.join(HERE, "owl", "ecto_exposure_owl.yaml")
 TSV_DIR = os.path.join(REPO, "src", "patterns", "data", "default")
 EXPR_NS = "http://purl.obolibrary.org/obo/ecto/expression/"
 INGESTION = "ExO:0000056"
-PARTS = ("stressor", "change", "route", "medium", "involvement", "context")
+PARTS = ("stressor", "route", "medium", "involvement", "context")
 
 # Patterns whose medium used RO:0002243 instead of RO:0016004 in releases up
 # to v2026-07-28 (EnvironmentOntology/environmental-exposure-ontology#286,
@@ -87,7 +87,7 @@ def exposure_for(pattern, row):
     elif pattern == "occupational_exposure_to_material":
         e["stressor"], e["context"] = term("material"), [{"id": OCCUPATION_ACTIVITY}]
     elif term("degree"):
-        e["stressor"], e["change"] = term("attribute"), term("degree")
+        e["stressor"] = {**term("attribute"), "modifier": term("degree")}
     else:
         e["stressor"] = term("stressor")
     e["route"] = {"id": INGESTION} if pattern == "food_ingestion" else term("route")
@@ -98,7 +98,9 @@ def exposure_for(pattern, row):
 def canonical_iri(e):
     """Deterministic IRI from the term IDs."""
     def ids(v):
-        return ",".join(sorted(t["id"] for t in v)) if isinstance(v, list) else v["id"]
+        if isinstance(v, list):
+            return ",".join(sorted(t["id"] for t in v))
+        return v["id"] + ("^" + v["modifier"]["id"] if v.get("modifier") else "")
 
     key = "|".join(f"{k}={ids(e[k]) if k in e else ''}" for k in PARTS)
     return "ecto_expr:" + hashlib.sha1(key.encode()).hexdigest()[:16]

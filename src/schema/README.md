@@ -44,18 +44,17 @@ The full example is in `examples/patient_record/`.
 | field | what it is | example |
 |---|---|---|
 | `stressor` | what the exposure is to | lead (CHEBI:33585), Escherichia coli (NCBITaxon:562), dust (ENVO:00002008), radiotherapy (MAXO) |
+| `stressor.modifier` | a quality of the stressor | increased amount (PATO:0000470), decreased amount (PATO:0001997) |
 | `route` | how it got in | ingestion (ExO:0000056), inhalation (ExO:0000057), injection (ExO:0000060), maternal (ExO:0000159) |
 | `medium` | what contains the stressor when it reaches the exposed individual | liquid water (ENVO:00002006), water vapour (ENVO:01000266), air (ENVO:00002005), a food (FOODON) |
-| `change` | the stressor is a rise or a drop | increased amount (PATO:0000470), decreased amount (PATO:0001997) |
 | `involvement` | whether the exposed individual took in the stressor themselves | active exposure (ECTO:0003018), passive exposure (ECTO:0003017) |
 | `context` | the behaviour or activity the exposure came about through, a list | cigarette smoking behavior (NBO:0015007), occupation activity (OMRSE:00000285), mining (ENVO:01001437) |
 
-Every field is a term (`context` a list of terms): `id` (required) and `label` (optional). Give at least a `stressor` or a `route`. `change` needs a `stressor`. Any other combination is allowed.
+Every field is a term (`context` a list of terms): `id` (required) and `label` (optional). Give at least a `stressor` or a `route`. Any combination is allowed.
 
-`stressor`, `route` and `medium` are the parts in ECTO's general model of an exposure, which follows the Exposure Ontology (ExO). `change`, `involvement` and `context` are not in that model. The microschema has them for ECTO terms that say more than stressor, route and medium:
+`stressor`, `route` and `medium` are the parts in ECTO's general model of an exposure, which follows the Exposure Ontology (ExO). The stressor's `modifier`, `involvement` and `context` are not in that model. The microschema has them for ECTO terms that say more than stressor, route and medium:
 
-- `change`: `exposure_to_change` and `exposure_to_change_medium`, e.g. "exposure to decreased air temperature". The change itself is the stressor (a sudden drop in temperature, a rise in methane in air). The classes that describe a level instead, such as the nutrient classes, are being fixed, and the allowed values will be narrowed with them.
-- `context`: terms such as "occupational fume exposure" and "exposure to cigarette smoking". The values are:
+- `modifier`: `exposure_to_change` and `exposure_to_change_medium`, e.g. "exposure to decreased air temperature" is stressor temperature of air (ENVO:09200001) with modifier decreased amount (PATO:0001997). It becomes 'MODIFIER and characteristic of some STRESSOR'. As in phenotype terms, the modifier does not say compared to what; see the comparators section of the [uPheno core concepts](https://obophenotype.github.io/upheno/reference/core-concepts/).
 - `involvement`: active (ECTO:0003018) or passive exposure (ECTO:0003017), as in the consumption patterns. It goes into the expression as it is.
 - `context`: a behaviour (NBO, e.g. smoking, drinking), an occupation activity (OMRSE:00000285), or a use of the environment such as mining (ENVO:01001437). Each becomes 'causally downstream of or within' (RO:0002427) some term. ECTO places the result under occupational exposure (ECTO:0003016) or exposure via consumption behavior (ECTO:0003022), so these are not values themselves. ECTO's "exposure to" classes are not allowed either: "exposure to cigarette smoking behavior" or "exposure to occupation" (ECTO:0001591) make the behaviour or the job the stressor.
 
@@ -65,7 +64,7 @@ Every field is a term (`context` a list of terms): `id` (required) and `label` (
 
 - **Stressor:** use the most specific term you know. If lead(2+) (CHEBI:49807) is what was measured, use it; it is grouped under lead molecular entity (CHEBI:33585) and so under "exposure to lead". A general term is fine when that is all you know: for Escherichia coli, the organism is enough, even if the actual stressor is one of its toxins.
 - **Medium:** record only the last medium, the one that contains the stressor when it reaches the individual. Lead in water that is vaporised and inhaled is medium water vapour, route inhalation (see `examples/patient_record/lead_in_water_vapour.yaml`). Lead in water used to cook a food, or lead in ground cinnamon, is medium the food, route ingestion. Earlier steps (the water the food was cooked in) are not recorded.
-- **Change:** use it only when the rise or drop itself is what the exposure is to, such as a sudden drop in air temperature. A level that is high or low compared to normal is not a change: a high-salt diet is an exposure to salt, with the amount recorded on the record that uses the exposure. Most exposures have no change.
+- **Modifier:** give one when a quality of the stressor is what the exposure is to, such as decreased air temperature (see `examples/patient_record/cold_snap.yaml`). Most exposures have none. An amount or concentration goes on the record that uses the exposure.
 - **Behaviours:** if you can name the substance, the substance is the stressor and the behaviour is the context.
   - A person smokes: stressor nicotine, route inhalation, involvement active exposure, context cigarette smoking behavior.
   - Someone smokes next to them: the same with involvement passive exposure (see `examples/patient_record/second_hand_smoke.yaml`).
