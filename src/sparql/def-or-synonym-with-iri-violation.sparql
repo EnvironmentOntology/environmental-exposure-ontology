@@ -1,0 +1,32 @@
+PREFIX obo: <http://purl.obolibrary.org/obo/>
+PREFIX oboInOwl: <http://www.geneontology.org/formats/oboInOwl#>
+
+# ECTO definitions and synonyms that contain a raw OBO IRI. `make patterns`
+# writes the filler IRI into the text when the filler has no label in
+# imports/merged_import.owl (#300).
+
+SELECT ?term ?property ?value
+WHERE {
+  VALUES ?property {
+    obo:IAO_0000115
+    oboInOwl:hasExactSynonym
+    oboInOwl:hasNarrowSynonym
+    oboInOwl:hasBroadSynonym
+    oboInOwl:hasRelatedSynonym
+  }
+  ?term ?property ?value .
+  FILTER (CONTAINS(STR(?value), "purl.obolibrary.org/obo/"))
+  FILTER (isIRI(?term) && STRSTARTS(STR(?term), "http://purl.obolibrary.org/obo/ECTO_"))
+  # Fillers known to be missing from the import. Remove a line once the
+  # import has the filler and `make patterns` has been rerun.
+  FILTER NOT EXISTS {
+    VALUES ?missing {
+      obo:NCBITaxon_255431   # ECTO:3000330, next taxslim release (#300)
+      obo:NCBITaxon_1813783  # ECTO:3000331, next taxslim release (#300)
+      obo:NCIT_C46088        # ECTO:2000131, missing from the NCIT slim (#291)
+      obo:NCIT_C16424        # ECTO:6000043, missing from the NCIT slim (#291)
+      obo:NCIT_C222297       # ECTO:6000044, missing from the NCIT slim (#291)
+    }
+    FILTER (REGEX(STR(?value), CONCAT(STR(?missing), "([^0-9]|$)")))
+  }
+}

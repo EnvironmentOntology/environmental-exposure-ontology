@@ -10,7 +10,7 @@
 # More information: https://github.com/INCATools/ontology-development-kit/
 
 # Fingerprint of the configuration file when this Makefile was last generated
-CONFIG_HASH=                7b74f4d2d786cd643fb33ea096d72efe6c68de0eb84de9b0dec9eb70021e1b3d
+CONFIG_HASH=                8438b2786fc57c5e05b22294319bea99d2c005c83cd13fd10b4f7f2edb03c377
 
 
 # ----------------------------------------
@@ -46,7 +46,7 @@ REPORT_FAIL_ON =            ERROR
 REPORT_LABEL =              
 REPORT_PROFILE_OPTS =       
 OBO_FORMAT_OPTIONS =        --clean-obo "strict drop-untranslatable-axioms"
-SPARQL_VALIDATION_CHECKS =  owldef-self-reference iri-range label-with-iri multiple-replaced_by 
+SPARQL_VALIDATION_CHECKS =  owldef-self-reference iri-range label-with-iri multiple-replaced_by def-or-synonym-with-iri 
 SPARQL_EXPORTS =            basic-report class-count-by-prefix edges xrefs obsoletes synonyms 
 ODK_VERSION_MAKEFILE =      v1.6.1
 RELAX_OPTIONS =             --include-subclass-of true
