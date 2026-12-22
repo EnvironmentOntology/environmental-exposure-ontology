@@ -10,9 +10,10 @@ description: >-
   Describe the exposure by its parts instead of picking a single ECTO term:
   a stressor (lead, Escherichia coli, cigarette smoke, heat), optionally the
   route it got in by (injection, inhalation), the medium it came in (water,
-  food), whether it was a change in level (increased, decreased), and the
-  context it came about in (occupational, passive, through smoking). Any
-  combination is allowed, including ones ECTO has no named term for.
+  food), whether the stressor is a change (a rise or a drop), whether the
+  exposed individual took it in actively or passively, and the behaviour or
+  activity it came about through (smoking, work, mining). Any combination is
+  allowed, including ones ECTO has no named term for.
   Exposures described this way can be matched against ECTO terms by the ECTO
   tooling; users of this schema do not need to know how.
 
@@ -124,20 +125,31 @@ classes:
         inlined: true
         inlined_as_list: true
         description: >-
-          How the exposure came about, as one or more terms: the kind of
-          exposure (occupational, passive, active, prenatal, experimental, or
-          through a consumption behaviour), and the behaviour or activity
-          behind it, e.g. cigarette smoking (NBO:0015007), occupation activity
-          (OMRSE:00000285) or mining (ENVO:01001437). The behaviour can be
-          someone else's: for second-hand smoke, give cigarette smoking and
-          passive exposure; for a person's own smoking, cigarette smoking and
-          active exposure; for a miner inhaling dust at work, occupational
-          exposure and mining. Context is never what the exposure is to: when
-          the behaviour or job itself is the stressor (growing up with a parent
-          who smokes, the job itself), put it in stressor.
+          The behaviour or activity the exposure came about through, as one or
+          more terms, e.g. cigarette smoking (NBO:0015007), occupation activity
+          (OMRSE:00000285), mining (ENVO:01001437). For an exposure at work,
+          give occupation activity, plus the kind of work if ECTO has it: a
+          miner inhaling dust at work is occupation activity and mining. The
+          behaviour can be someone else's (second-hand smoke). Context is
+          never what the exposure is to: when the behaviour or job itself is
+          the stressor (growing up with a parent who smokes, the job itself),
+          put it in stressor.
         bindings:
           - binds_value_of: id
             range: EctoContextEnum
+            obligation_level: REQUIRED
+      involvement:
+        range: EctoTerm
+        inlined: true
+        description: >-
+          Whether the exposed individual sought out or took in the stressor
+          themselves (active exposure, ECTO:0003018), e.g. their own smoking,
+          or came into contact with it without doing so (passive exposure,
+          ECTO:0003017), e.g. someone else's smoke. Leave it out when not
+          known.
+        bindings:
+          - binds_value_of: id
+            range: EctoInvolvementEnum
             obligation_level: REQUIRED
     any_of:
       - slot_conditions:
@@ -223,35 +235,11 @@ enums:
 
   EctoContextEnum:
     description: >-
-      One of ECTO's kinds of exposure (the listed values), a behaviour (NBO),
-      an occupation activity (OMRSE) or a use of the environment such as
-      mining (ENVO). ECTO's "exposure to" classes are not context: they make
-      the behaviour the stressor.
-    permissible_values:
-      ECTO:0003016:
-        title: occupational exposure
-        meaning: ECTO:0003016
-        description: In the course of the person's work.
-      ECTO:0003017:
-        title: passive exposure
-        meaning: ECTO:0003017
-        description: Without seeking out or taking in the stressor oneself.
-      ECTO:0003018:
-        title: active exposure
-        meaning: ECTO:0003018
-        description: The person seeks out or takes in the stressor themselves.
-      ECTO:0003019:
-        title: prenatal exposure
-        meaning: ECTO:0003019
-        description: The exposed individual is an embryo or fetus.
-      ECTO:0003021:
-        title: experimental exposure
-        meaning: ECTO:0003021
-        description: Administered as part of an experiment or study.
-      ECTO:0003022:
-        title: exposure via consumption behavior
-        meaning: ECTO:0003022
-        description: Through a consumption behaviour, such as smoking or drinking.
+      A behaviour (NBO), an occupation activity (OMRSE) or a use of the
+      environment such as mining (ENVO). ECTO classes are not context: ECTO
+      derives occupational exposure (ECTO:0003016) and exposure via
+      consumption behavior (ECTO:0003022) from these, and its "exposure to"
+      classes make the behaviour the stressor.
     reachable_from:
       source_ontology: obo:ecto
       source_nodes:
@@ -261,3 +249,15 @@ enums:
       include_self: true
       relationship_types:
         - rdfs:subClassOf
+
+  EctoInvolvementEnum:
+    description: Active or passive exposure (ECTO).
+    permissible_values:
+      ECTO:0003018:
+        title: active exposure
+        meaning: ECTO:0003018
+        description: The exposed individual seeks out or takes in the stressor themselves.
+      ECTO:0003017:
+        title: passive exposure
+        meaning: ECTO:0003017
+        description: The exposed individual comes into contact with the stressor without seeking it out.

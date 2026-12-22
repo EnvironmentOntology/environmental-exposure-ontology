@@ -41,7 +41,7 @@ OWL_SCHEMA = os.path.join(HERE, "owl", "ecto_exposure_owl.yaml")
 TSV_DIR = os.path.join(REPO, "src", "patterns", "data", "default")
 EXPR_NS = "http://purl.obolibrary.org/obo/ecto/expression/"
 INGESTION = "ExO:0000056"
-PARTS = ("stressor", "change", "route", "medium", "context")
+PARTS = ("stressor", "change", "route", "medium", "involvement", "context")
 
 # Patterns whose medium used RO:0002243 instead of RO:0016004 in releases up
 # to v2026-07-28 (EnvironmentOntology/environmental-exposure-ontology#286,
@@ -62,7 +62,13 @@ OWN_CONSUMPTION = {"consumption_of_addictive_substance",
 # patterns since). Against those releases their rows are not equivalent;
 # against a later release they count as equivalent and this set can be removed.
 BEHAVIOR_AS_STIMULUS = OWN_CONSUMPTION | {"consumption_of_addictive_substance_route"}
-OCCUPATIONAL = "ECTO:0003016"
+# ECTO:0003016 'occupational exposure' had no logical definition in releases
+# up to v2026-12-18; since #296 it is defined by RO:0002427 some 'occupation
+# activity', which is how the microschema writes it. Against those releases
+# these rows are not equivalent; against a later release they count as
+# equivalent and this set can be removed.
+OCCUPATIONAL_UNDEFINED = {"occupational_exposure_to_material"}
+OCCUPATION_ACTIVITY = "OMRSE:00000285"
 ACTIVE = "ECTO:0003018"
 
 
@@ -75,9 +81,11 @@ def exposure_for(pattern, row):
     e = {}
     if pattern.startswith("consumption_of_addictive_substance"):
         e["stressor"] = term("stressor")
-        e["context"] = ([{"id": ACTIVE}] if pattern in OWN_CONSUMPTION else []) + [term("behavior")]
+        e["context"] = [term("behavior")]
+        if pattern in OWN_CONSUMPTION:
+            e["involvement"] = {"id": ACTIVE}
     elif pattern == "occupational_exposure_to_material":
-        e["stressor"], e["context"] = term("material"), [{"id": OCCUPATIONAL}]
+        e["stressor"], e["context"] = term("material"), [{"id": OCCUPATION_ACTIVITY}]
     elif term("degree"):
         e["stressor"], e["change"] = term("attribute"), term("degree")
     else:
@@ -272,6 +280,8 @@ def main():
                 outcome = "expected_role_wrapping"
             elif pattern in BEHAVIOR_AS_STIMULUS:
                 outcome = "expected_behavior_as_stimulus"
+            elif pattern in OCCUPATIONAL_UNDEFINED:
+                outcome = "expected_occupational_undefined"
             else:
                 outcome = "UNEXPECTED"
                 problems.append((pattern, cls, name, iri, sorted(eq.get(iri, ())), sup.get(iri, [])))
