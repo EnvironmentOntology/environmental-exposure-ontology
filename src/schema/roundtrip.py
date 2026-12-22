@@ -41,7 +41,7 @@ OWL_SCHEMA = os.path.join(HERE, "owl", "ecto_exposure_owl.yaml")
 TSV_DIR = os.path.join(REPO, "src", "patterns", "data", "default")
 EXPR_NS = "http://purl.obolibrary.org/obo/ecto/expression/"
 INGESTION = "ExO:0000056"
-PARTS = ("stressor", "change", "route", "medium", "context")
+PARTS = ("stressor", "route", "medium", "involvement", "context")
 
 # Patterns whose medium used RO:0002243 instead of RO:0016004 in releases up
 # to v2026-07-28 (EnvironmentOntology/environmental-exposure-ontology#286,
@@ -52,15 +52,23 @@ MEDIUM_RO_0002243 = {"exposure_to_chemical_medium", "exposure_to_change_medium"}
 # The only pattern that wraps a CHEBI role as (has_role some ROLE). Everywhere
 # else ECTO uses roles directly as the stressor, and so does the microschema.
 ROLE_WRAPPED = {"consumption_of_addictive_substance_by_role_route"}
-# Patterns that still have the behaviour as the stimulus and the substance
-# nested in it. Agreed change: the substance is the stimulus and the behaviour
-# the context (EnvironmentOntology/environmental-exposure-ontology#302). Their
-# rows are written the agreed way, so they are not equivalent until the
-# patterns change; after that this set can be removed.
-BEHAVIOR_AS_STIMULUS = {"consumption_of_addictive_substance",
-                        "consumption_of_addictive_substance_route",
-                        "consumption_of_addictive_substance_by_role_route"}
-OCCUPATIONAL = "ECTO:0003016"
+# Patterns about a person's own consumption ('active exposure'). In the other
+# consumption patterns the behaviour can be someone else's (maternal).
+OWN_CONSUMPTION = {"consumption_of_addictive_substance",
+                   "consumption_of_addictive_substance_active_route"}
+# Patterns that had the behaviour as the stimulus, with the substance nested
+# in it, in releases up to v2026-07-28
+# (EnvironmentOntology/environmental-exposure-ontology#302, fixed in the
+# patterns since). Against those releases their rows are not equivalent;
+# against a later release they count as equivalent and this set can be removed.
+BEHAVIOR_AS_STIMULUS = OWN_CONSUMPTION | {"consumption_of_addictive_substance_route"}
+# ECTO:0003016 'occupational exposure' had no logical definition in releases
+# up to v2026-12-18; since #296 it is defined by RO:0002427 some 'occupation
+# activity', which is how the microschema writes it. Against those releases
+# these rows are not equivalent; against a later release they count as
+# equivalent and this set can be removed.
+OCCUPATIONAL_UNDEFINED = {"occupational_exposure_to_material"}
+OCCUPATION_ACTIVITY = "OMRSE:00000285"
 ACTIVE = "ECTO:0003018"
 
 
@@ -73,13 +81,13 @@ def exposure_for(pattern, row):
     e = {}
     if pattern.startswith("consumption_of_addictive_substance"):
         e["stressor"] = term("stressor")
-        # Without a route the term is about a person's own consumption; with
-        # one (maternal) the behaviour is the mother's.
-        e["context"] = ([] if term("route") else [{"id": ACTIVE}]) + [term("behavior")]
+        e["context"] = [term("behavior")]
+        if pattern in OWN_CONSUMPTION:
+            e["involvement"] = {"id": ACTIVE}
     elif pattern == "occupational_exposure_to_material":
-        e["stressor"], e["context"] = term("material"), [{"id": OCCUPATIONAL}]
+        e["stressor"], e["context"] = term("material"), [{"id": OCCUPATION_ACTIVITY}]
     elif term("degree"):
-        e["stressor"], e["change"] = term("attribute"), term("degree")
+        e["stressor"] = {**term("attribute"), "modifier": term("degree")}
     else:
         e["stressor"] = term("stressor")
     e["route"] = {"id": INGESTION} if pattern == "food_ingestion" else term("route")
@@ -90,7 +98,9 @@ def exposure_for(pattern, row):
 def canonical_iri(e):
     """Deterministic IRI from the term IDs."""
     def ids(v):
-        return ",".join(sorted(t["id"] for t in v)) if isinstance(v, list) else v["id"]
+        if isinstance(v, list):
+            return ",".join(sorted(t["id"] for t in v))
+        return v["id"] + ("^" + v["modifier"]["id"] if v.get("modifier") else "")
 
     key = "|".join(f"{k}={ids(e[k]) if k in e else ''}" for k in PARTS)
     return "ecto_expr:" + hashlib.sha1(key.encode()).hexdigest()[:16]
@@ -272,6 +282,8 @@ def main():
                 outcome = "expected_role_wrapping"
             elif pattern in BEHAVIOR_AS_STIMULUS:
                 outcome = "expected_behavior_as_stimulus"
+            elif pattern in OCCUPATIONAL_UNDEFINED:
+                outcome = "expected_occupational_undefined"
             else:
                 outcome = "UNEXPECTED"
                 problems.append((pattern, cls, name, iri, sorted(eq.get(iri, ())), sup.get(iri, [])))

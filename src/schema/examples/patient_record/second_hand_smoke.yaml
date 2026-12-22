@@ -1,6 +1,6 @@
 # The patient breathes in the smoke of someone else's cigarettes: exposed to
-# nicotine via inhalation, passively. For a patient who smokes, use active
-# exposure (ECTO:0003018) instead.
+# nicotine via inhalation, passively, through cigarette smoking. For a patient
+# who smokes, use active exposure (ECTO:0003018) instead.
 patient_id: patient:789
 exposure:
   stressor:
@@ -9,8 +9,9 @@ exposure:
   route:
     id: ExO:0000057
     label: inhalation route
+  involvement:
+    id: ECTO:0003017
+    label: passive exposure
   context:
-    - id: ECTO:0003017
-      label: passive exposure
     - id: NBO:0015007
       label: cigarette smoking behavior

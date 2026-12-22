@@ -10,15 +10,14 @@ description: >-
       and [has exposure stimulus (RO:0002309) some STIMULUS]
       and [has exposure route (RO:0002242) some ROUTE]
       and [has exposure medium (RO:0016004) some MEDIUM]
-      and [CONTEXT]*
+      and [INVOLVEMENT]
+      and [causally downstream of or within (RO:0002427) some CONTEXT]*
 
   where STIMULUS is the stressor, or
-  CHANGE and (characteristic of (RO:0000052) some STRESSOR) when a change is
-  given (exposure_to_change patterns).
+  MODIFIER and (characteristic of (RO:0000052) some STRESSOR) when the
+  stressor has a modifier (exposure_to_change patterns).
 
-  Each context value is one more conjunct: an ECTO class (occupational
-  exposure) as it is, a behaviour as
-  causally downstream of or within (RO:0002427) some BEHAVIOR.
+  INVOLVEMENT is active or passive exposure (an ECTO class), as it is.
 
   Usage (needs py-horned-owl<1):
   linkml-data2owl -s ecto_exposure_owl.yaml -C EctoExposureClassSet data.yaml -o out.ofn
@@ -44,6 +43,7 @@ prefixes:
   NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
   NCIT: http://purl.obolibrary.org/obo/NCIT_
   OBI: http://purl.obolibrary.org/obo/OBI_
+  OMRSE: http://purl.obolibrary.org/obo/OMRSE_
   ONS: http://purl.obolibrary.org/obo/ONS_
   OPMI: http://purl.obolibrary.org/obo/OPMI_
   PATO: http://purl.obolibrary.org/obo/PATO_
@@ -83,8 +83,8 @@ classes:
     annotations:
       owl.template: |-
         {%- if stressor -%}
-        {%- if change -%}
-        {%- set stim = "ObjectIntersectionOf(" ~ change.id ~ " ObjectSomeValuesFrom(RO:0000052 " ~ stressor.id ~ "))" -%}
+        {%- if stressor.modifier -%}
+        {%- set stim = "ObjectIntersectionOf(" ~ stressor.modifier.id ~ " ObjectSomeValuesFrom(RO:0000052 " ~ stressor.id ~ "))" -%}
         {%- else -%}
         {%- set stim = stressor.id -%}
         {%- endif -%}
@@ -94,9 +94,8 @@ classes:
         {%- if stressor %} ObjectSomeValuesFrom(RO:0002309 {{ stim }}){% endif %}
         {%- if route %} ObjectSomeValuesFrom(RO:0002242 {{ route.id }}){% endif %}
         {%- if medium %} ObjectSomeValuesFrom(RO:0016004 {{ medium.id }}){% endif %}
-        {%- for c in context or [] %}
-        {%- if c.id.startswith("ECTO:") %} {{ c.id }}{% else %} ObjectSomeValuesFrom(RO:0002427 {{ c.id }}){% endif %}
-        {%- endfor %}))
+        {%- if involvement %} {{ involvement.id }}{% endif %}
+        {%- for c in context or [] %} ObjectSomeValuesFrom(RO:0002427 {{ c.id }}){% endfor %}))
         {%- if class_label %}
         AnnotationAssertion(rdfs:label {{ iri }} "{{ class_label }}")
         {%- endif %}

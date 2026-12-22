@@ -7,8 +7,8 @@ Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
 
 
 Ontology(<http://purl.obolibrary.org/obo/ecto/patterns/definitions.owl>
-<http://purl.obolibrary.org/obo/ecto/releases/2026-12-18/patterns/definitions.owl>
-Annotation(owl:versionInfo "2026-12-18")
+<http://purl.obolibrary.org/obo/ecto/releases/2026-12-22/patterns/definitions.owl>
+Annotation(owl:versionInfo "2026-12-22")
 
 Declaration(Class(<http://purl.obolibrary.org/obo/CHEBI_10022>))
 Declaration(Class(<http://purl.obolibrary.org/obo/CHEBI_10023>))
@@ -2900,6 +2900,7 @@ Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0001659>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0002002>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003001>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003016>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003018>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0010000>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0010002>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0010003>))
@@ -8463,9 +8464,9 @@ Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0015009>))
 Declaration(Class(<http://purl.obolibrary.org/obo/PATO_0085001>))
 Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0000052>))
 Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0000087>))
-Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0002233>))
 Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0002242>))
 Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0002309>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0002427>))
 Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0016004>))
 Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000115>))
 Declaration(AnnotationProperty(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym>))
@@ -11019,101 +11020,101 @@ EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0090018> ObjectIntersecti
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100000> (exposure to nicotine addictive consumption)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100000> "An exposure event involving nicotine consumption of an addictive substance")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100000> "An active exposure to nicotine that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100000> "nicotine consumption of an addictive substance exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100000> "exposure to nicotine addictive consumption")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100000> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100000> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100001> (exposure to drinking alcohol)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100001> "An exposure event involving ethanol consumption of an addictive substance")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100001> "An active exposure to ethanol that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100001> "ethanol consumption of an addictive substance exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100001> "exposure to drinking alcohol")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100001> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_16236>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100001> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_16236>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100002> (exposure to smoking nicotine)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100002> "An exposure event involving nicotine smoking behavior")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100002> "An active exposure to nicotine that comes about through smoking behavior.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100002> "nicotine smoking behavior exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100002> "exposure to smoking nicotine")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100002> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0015005> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100002> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0015005>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100003> (exposure to cigarette smoking)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100003> "An exposure event involving nicotine cigarette smoking behavior")
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100003> "nicotine cigarette smoking behavior exposure")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100003> "An active exposure to nicotine via inhalation route that comes about through cigarette smoking behavior.")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100003> "nicotine cigarette smoking behavior exposure via inhalation route")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100003> "exposure to cigarette smoking")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100003> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0015007> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100003> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000057>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0015007>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100004> (exposure to cigar smoking)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100004> "An exposure event involving nicotine cigar smoking behavior")
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100004> "nicotine cigar smoking behavior exposure")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100004> "An active exposure to nicotine via inhalation route that comes about through cigar smoking behavior.")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100004> "nicotine cigar smoking behavior exposure via inhalation route")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100004> "exposure to cigar smoking")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100004> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0015008> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100004> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000057>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0015008>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100005> (exposure to cannabis)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100005> "An exposure event involving Cannabis sativa consumption of an addictive substance")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100005> "An active exposure to Cannabis sativa that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100005> "Cannabis sativa consumption of an addictive substance exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100005> "exposure to cannabis")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100005> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/NCBITaxon_3483>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100005> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/NCBITaxon_3483>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100006> (exposure to morphiane alkaloid)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100006> "An exposure event involving morphinane alkaloid consumption of an addictive substance")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100006> "An active exposure to morphinane alkaloid that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100006> "morphinane alkaloid consumption of an addictive substance exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100006> "exposure to morphiane alkaloid")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100006> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_25418>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100006> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_25418>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100007> (exposure to cocaine addictive consumption)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100007> "An exposure event involving cocaine consumption of an addictive substance")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100007> "An active exposure to cocaine that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100007> "cocaine consumption of an addictive substance exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100007> "exposure to cocaine addictive consumption")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100007> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_27958>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100007> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_27958>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100008> (exposure to methamphetamine addictive consumption)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100008> "An exposure event involving methamphetamine consumption of an addictive substance")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100008> "An active exposure to methamphetamine that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100008> "methamphetamine consumption of an addictive substance exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100008> "exposure to methamphetamine addictive consumption")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100008> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_6809>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100008> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_6809>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100009> (exposure to heroin addictive consumption)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100009> "An exposure event involving heroin consumption of an addictive substance")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100009> "An active exposure to heroin that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100009> "heroin consumption of an addictive substance exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100009> "exposure to heroin addictive consumption")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100009> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_27808>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100009> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_27808>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100010> (exposure to tobacco pipe smoking)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100010> "An exposure event involving nicotine pipe smoking behavior")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100010> "An active exposure to nicotine that comes about through pipe smoking behavior.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100010> "nicotine pipe smoking behavior exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100010> "exposure to tobacco pipe smoking")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100010> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0015006> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100010> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0015006>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100011> (exposure to tobacco chewing)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100011> "An exposure event involving nicotine tobacco chewing behavior")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100011> "An active exposure to nicotine that comes about through tobacco chewing behavior.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100011> "nicotine tobacco chewing behavior exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100011> "exposure to tobacco chewing")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100011> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0045001> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100011> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0045001>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100012> (exposure to snuffing)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100012> "An exposure event involving nicotine snuffing behavior")
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100012> "nicotine snuffing behavior exposure")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100012> "An active exposure to nicotine via inhalation route that comes about through snuffing behavior.")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100012> "nicotine snuffing behavior exposure via inhalation route")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100012> "exposure to snuffing")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100012> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0015009> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100012> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000057>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0015009>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0100013> (exposure to tobacco)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100013> "An exposure event involving nicotine tobacco consumption")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0100013> "An active exposure to nicotine that comes about through tobacco consumption.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0100013> "nicotine tobacco consumption exposure")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0100013> "exposure to tobacco")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100013> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0045000> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0100013> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ECTO_0003018> <http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0045000>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0110001> (exposure via ingestion)
 
@@ -11180,80 +11181,80 @@ EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0200004> ObjectIntersecti
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300000> (exposure to nicotine via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300000> "An exposure event involving nicotine consumption of an addictive substance via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300000> "An exposure to nicotine via maternal that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300000> "nicotine consumption of an addictive substance exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300000> "exposure to nicotine via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300000> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300000> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300001> (exposure to drinking alcohol via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300001> "An exposure event involving ethanol consumption of an addictive substance via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300001> "An exposure to ethanol via maternal that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300001> "ethanol consumption of an addictive substance exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300001> "exposure to drinking alcohol via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300001> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_16236>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300001> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_16236>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300002> (exposure to smoking nicotine via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300002> "An exposure event involving nicotine smoking behavior via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300002> "An exposure to nicotine via maternal that comes about through smoking behavior.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300002> "nicotine smoking behavior exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300002> "exposure to smoking nicotine via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300002> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0015005> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300002> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0015005>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300003> (exposure to cigarette smoking via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300003> "An exposure event involving nicotine cigarette smoking behavior via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300003> "An exposure to nicotine via maternal that comes about through cigarette smoking behavior.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300003> "nicotine cigarette smoking behavior exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300003> "exposure to cigarette smoking via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300003> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0015007> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300003> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0015007>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300004> (exposure to cigar smoking via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300004> "An exposure event involving nicotine cigar smoking behavior via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300004> "An exposure to nicotine via maternal that comes about through cigar smoking behavior.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300004> "nicotine cigar smoking behavior exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300004> "exposure to cigar smoking via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300004> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0015008> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_18723>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300004> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_18723>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0015008>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300006> (exposure to morphiane alkaloid via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300006> "An exposure event involving morphinane alkaloid consumption of an addictive substance via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300006> "An exposure to morphinane alkaloid via maternal that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300006> "morphinane alkaloid consumption of an addictive substance exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300006> "exposure to morphiane alkaloid via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300006> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_25418>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300006> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_25418>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300007> (exposure to cocaine via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300007> "An exposure event involving cocaine consumption of an addictive substance via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300007> "An exposure to cocaine via maternal that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300007> "cocaine consumption of an addictive substance exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300007> "exposure to cocaine via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300007> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_27958>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300007> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_27958>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300008> (exposure to methamphetamine via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300008> "An exposure event involving methamphetamine consumption of an addictive substance via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300008> "An exposure to methamphetamine via maternal that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300008> "methamphetamine consumption of an addictive substance exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300008> "exposure to methamphetamine via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300008> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_6809>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300008> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_6809>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300009> (exposure to heroin via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300009> "An exposure event involving heroin consumption of an addictive substance via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300009> "An exposure to heroin via maternal that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300009> "heroin consumption of an addictive substance exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300009> "exposure to heroin via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300009> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_27808>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300009> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_27808>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300010> (exposure to cannabinoid via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300010> "An exposure event involving cannabinoid consumption of an addictive substance via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300010> "An exposure to cannabinoid via maternal that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300010> "cannabinoid consumption of an addictive substance exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300010> "exposure to cannabinoid via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300010> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> <http://purl.obolibrary.org/obo/CHEBI_67194>)))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300010> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/CHEBI_67194>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0300011> (exposure to opioid agent via maternal)
 
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300011> "An exposure event involving opioid agent consumption of an addictive substance via maternal")
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0300011> "An exposure to opioid agent via maternal that comes about through consumption of an addictive substance.")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0300011> "opioid agent consumption of an addictive substance exposure via maternal")
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0300011> "exposure to opioid agent via maternal")
-EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300011> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/NBO_0001884> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002233> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000087> <http://purl.obolibrary.org/obo/CHEBI_60598>))))))
+EquivalentClasses(<http://purl.obolibrary.org/obo/ECTO_0300011> ObjectIntersectionOf(<http://purl.obolibrary.org/obo/ExO_0000002> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002242> <http://purl.obolibrary.org/obo/ExO_0000159>) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002309> ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0000087> <http://purl.obolibrary.org/obo/CHEBI_60598>)) ObjectSomeValuesFrom(<http://purl.obolibrary.org/obo/RO_0002427> <http://purl.obolibrary.org/obo/NBO_0001884>)))
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0400000> (exposure to environmental layer)
 
