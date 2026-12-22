@@ -17,14 +17,6 @@ Annotation(<http://purl.org/dc/elements/1.1/description> "ECTO describes exposur
 Annotation(<http://purl.org/dc/elements/1.1/title> "Environment Exposure Ontology")
 Annotation(<http://purl.org/dc/terms/license> <https://creativecommons.org/publicdomain/zero/1.0/>)
 
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003016>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003017>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003018>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003019>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003020>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003021>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003022>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003023>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003000>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003002>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003003>))
@@ -40,19 +32,27 @@ Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003012>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003013>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003014>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003015>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_2000131>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003016>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003017>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003018>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003019>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003020>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003021>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003022>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0003023>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0010001>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_2000052>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_2000131>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_6000000>))
+Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_7000147>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_9000157>))
 Declaration(Class(<http://purl.obolibrary.org/obo/ExO_0000002>))
 Declaration(Class(<http://purl.obolibrary.org/obo/FOODON_00002403>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_0010001>))
 Declaration(Class(<http://purl.obolibrary.org/obo/GO_0007610>))
 Declaration(Class(<http://purl.obolibrary.org/obo/NBO_0001845>))
 Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000285>))
 Declaration(Class(<http://purl.obolibrary.org/obo/RO_0002310>))
 Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0002309>))
-Declaration(Class(<http://purl.obolibrary.org/obo/ECTO_7000147>))
 Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000700>))
 Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/ecto#mrex>))
 Declaration(AnnotationProperty(<http://purl.org/dc/elements/1.1/creator>))
@@ -69,7 +69,7 @@ Declaration(Datatype(xml:string))
 #   Annotation Properties
 ############################
 
-# Annotation Property: <http://purl.obolibrary.org/obo/IAO_0000115> (textual definition)
+# Annotation Property: <http://purl.obolibrary.org/obo/IAO_0000115> (definition)
 
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000115> "definition")
 
@@ -88,20 +88,132 @@ AnnotationAssertion(rdfs:label <http://www.geneontology.org/formats/oboInOwl#has
 
 
 
-############################
-#   Classes
-############################
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_7000147> (exposure to plastic production compound)
-
-AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_7000147> "A exposure event involving the interaction of an exposure receptor to a plastic production compound.")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_7000147> "exposure to plastic production compound")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_7000147> <http://purl.obolibrary.org/obo/ExO_0000002>)
-
 
 ############################
 #   Classes
 ############################
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0001055> (exposure to decreased air temperature)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0001055> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0001057> (exposure to decreased temperature)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0001057> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003000> (exposure to environmental enrichment)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:11257907") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003000> "An exposure to a housing or husbandry condition in which the environment of the exposure receptor is enriched with additional stimuli, objects or social opportunities relative to standard conditions.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003000> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003000> "exposure to environmental enrichment")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003000> <http://purl.obolibrary.org/obo/ECTO_1000000>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003002> (exposure to Japanese diet)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33259625") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003002> "A dietary exposure in which the diet consumed follows the traditional Japanese dietary pattern, based on rice, fish, soybean products, vegetables, seaweed and green tea.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003002> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003002> "exposure to Washoku")
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0003002> "Requested for GWAS Catalog gene-environment interaction traits. An ONS Japanese diet class did not exist at creation time; if one is added this term should be migrated to the exposure_to_diet DOSDP pattern.")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003002> "exposure to Japanese diet")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003002> <http://purl.obolibrary.org/obo/ECTO_0003020>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003003> (exposure to season of birth)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33298226") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003003> "An exposure event in which the exposure stimulus is the set of environmental conditions associated with the season of the year during which the exposure receptor was born.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003003> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0003003> "Grouping class for season-of-birth exposures reported as gene-environment interaction factors (e.g. GWAS Catalog microbiome GxE traits). Season of birth is usually a proxy for conditions such as sunlight, vitamin D, infections and diet around birth; the seasons are as reported by the study and depend on the hemisphere.")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003003> "exposure to season of birth")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003003> <http://purl.obolibrary.org/obo/ExO_0000002>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003004> (exposure to birth in spring)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33298226") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003004> "A season of birth exposure in which the exposure receptor was born during spring.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003004> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003004> "exposure to birth in spring")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003004> <http://purl.obolibrary.org/obo/ECTO_0003003>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003005> (exposure to birth in summer)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33298226") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003005> "A season of birth exposure in which the exposure receptor was born during summer.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003005> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003005> "exposure to birth in summer")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003005> <http://purl.obolibrary.org/obo/ECTO_0003003>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003006> (exposure to birth in autumn)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33298226") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003006> "A season of birth exposure in which the exposure receptor was born during autumn.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003006> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003006> "exposure to birth in fall")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003006> "exposure to birth in autumn")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003006> <http://purl.obolibrary.org/obo/ECTO_0003003>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003007> (exposure to birth in winter)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33298226") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003007> "A season of birth exposure in which the exposure receptor was born during winter.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003007> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003007> "exposure to birth in winter")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003007> <http://purl.obolibrary.org/obo/ECTO_0003003>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003008> (exposure to mode of delivery)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:27475754") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003008> "An exposure event in which the exposure stimulus is the way the exposure receptor was delivered at birth.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003008> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0003008> "Grouping class for delivery-mode exposures of the newborn, requested for early-life microbiome gene-environment interaction traits.")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003008> "exposure to mode of delivery")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003008> <http://purl.obolibrary.org/obo/ExO_0000002>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003009> (exposure to vaginal delivery)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:27475754") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003009> "An exposure to mode of delivery in which the exposure receptor was delivered vaginally.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003009> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003009> "exposure to vaginal delivery")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003009> <http://purl.obolibrary.org/obo/ECTO_0003008>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003010> (exposure to childhood emotional abuse)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:12615092") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003010> "An exposure to childhood abuse and neglect in which the exposure stressor is emotionally abusive treatment of the exposure receptor during childhood.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003010> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003010> "exposure to emotional abuse")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003010> "exposure to childhood emotional abuse")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003010> <http://purl.obolibrary.org/obo/ECTO_6000043>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003011> (exposure to childhood emotional neglect)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:12615092") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003011> "An exposure to childhood abuse and neglect in which the exposure stressor is failure of caretakers to meet the emotional needs of the exposure receptor during childhood.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003011> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003011> "exposure to emotional neglect")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003011> "exposure to childhood emotional neglect")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003011> <http://purl.obolibrary.org/obo/ECTO_6000043>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003012> (exposure to childhood physical neglect)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:12615092") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003012> "An exposure to childhood abuse and neglect in which the exposure stressor is failure of caretakers to meet the physical needs of the exposure receptor during childhood, such as food, shelter, safety and health care.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003012> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003012> "exposure to physical neglect")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003012> "exposure to childhood physical neglect")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003012> <http://purl.obolibrary.org/obo/ECTO_6000043>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003013> (exposure to high intensity light)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PECO:0007075") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003013> "An exposure to visible light at an intensity well above the standard growth or housing conditions of the exposure receptor, for plants typically 500 to 1000 foot-candles.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003013> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003013> "exposure to high intensity light")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003013> <http://purl.obolibrary.org/obo/ECTO_0000007>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003014> (exposure to herbal medicine preparation)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:24454289") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003014> "An exposure to a preparation of one or more herbal or other natural materials used as a traditional medicine, such as a decoction, pill, powder or granule formulation.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003014> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0003014> "Grouping class for named traditional medicine formulations (e.g. TCM decoctions, Kampo formulas).")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003014> "exposure to herbal medicine preparation")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003014> <http://purl.obolibrary.org/obo/ECTO_0000509>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_0003015> (exposure to Kampo medicine preparation)
+
+AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "MESH:D020835") Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:23464641") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003015> "An exposure to a herbal medicine preparation from Kampo, the Japanese system of traditional medicine derived from traditional Chinese medicine, in which fixed mixtures of crude herbal drugs are used.")
+AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003015> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003015> "exposure to Kampo medicine preparation")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003015> <http://purl.obolibrary.org/obo/ECTO_0003014>)
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_0003016> (occupational exposure)
 
@@ -170,17 +282,17 @@ AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0010001> "
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0010001> "exposure to qualitative environmental quality")
 SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0010001> <http://purl.obolibrary.org/obo/ECTO_0010000>)
 
-# Class: <http://purl.obolibrary.org/obo/ECTO_0001055> (exposure to decreased air temperature)
-
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0001055> <http://purl.obolibrary.org/obo/ECTO_0010001>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0001057> (exposure to decreased temperature)
-
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0001057> <http://purl.obolibrary.org/obo/ECTO_0010001>)
-
 # Class: <http://purl.obolibrary.org/obo/ECTO_0010010> (exposure to increased osmolarity)
 
 SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0010010> <http://purl.obolibrary.org/obo/ECTO_0010001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_2000052> (exposure to radioactivity)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_2000052> <http://purl.obolibrary.org/obo/ECTO_0000001>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_2000131> (exposure to cesarean section)
+
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_2000131> <http://purl.obolibrary.org/obo/ECTO_0003008>)
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_4000001> (exposure to increased temperature)
 
@@ -298,137 +410,23 @@ SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000038> <http://purl.obolibrary
 
 SubClassOf(<http://purl.obolibrary.org/obo/ECTO_4000039> <http://purl.obolibrary.org/obo/ECTO_0010001>)
 
-# Class: <http://purl.obolibrary.org/obo/ECTO_2000052> (exposure to radioactivity)
-
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_2000052> <http://purl.obolibrary.org/obo/ECTO_0000001>)
-
 # Class: <http://purl.obolibrary.org/obo/ECTO_6000000> (exposure to behavior)
 
 SubClassOf(<http://purl.obolibrary.org/obo/ECTO_6000000> <http://purl.obolibrary.org/obo/ECTO_0003023>)
+
+# Class: <http://purl.obolibrary.org/obo/ECTO_7000147> (exposure to plastic production compound)
+
+AnnotationAssertion(<http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_7000147> "A exposure event involving the interaction of an exposure receptor to a plastic production compound.")
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_7000147> "exposure to plastic production compound")
+SubClassOf(<http://purl.obolibrary.org/obo/ECTO_7000147> <http://purl.obolibrary.org/obo/ExO_0000002>)
 
 # Class: <http://purl.obolibrary.org/obo/ECTO_9000157> (exposure to photon)
 
 SubClassOf(<http://purl.obolibrary.org/obo/ECTO_9000157> <http://purl.obolibrary.org/obo/ECTO_0000001>)
 
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003000> (exposure to environmental enrichment)
 
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:11257907") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003000> "An exposure to a housing or husbandry condition in which the environment of the exposure receptor is enriched with additional stimuli, objects or social opportunities relative to standard conditions.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003000> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003000> "exposure to environmental enrichment")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003000> <http://purl.obolibrary.org/obo/ECTO_1000000>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003002> (exposure to Japanese diet)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33259625") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003002> "A dietary exposure in which the diet consumed follows the traditional Japanese dietary pattern, based on rice, fish, soybean products, vegetables, seaweed and green tea.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003002> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003002> "exposure to Washoku")
-AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0003002> "Requested for GWAS Catalog gene-environment interaction traits. An ONS Japanese diet class did not exist at creation time; if one is added this term should be migrated to the exposure_to_diet DOSDP pattern.")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003002> "exposure to Japanese diet")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003002> <http://purl.obolibrary.org/obo/ECTO_0003020>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003003> (exposure to season of birth)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33298226") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003003> "An exposure event in which the exposure stimulus is the set of environmental conditions associated with the season of the year during which the exposure receptor was born.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003003> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0003003> "Grouping class for season-of-birth exposures reported as gene-environment interaction factors (e.g. GWAS Catalog microbiome GxE traits). Season of birth is usually a proxy for conditions such as sunlight, vitamin D, infections and diet around birth; the seasons are as reported by the study and depend on the hemisphere.")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003003> "exposure to season of birth")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003003> <http://purl.obolibrary.org/obo/ExO_0000002>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003004> (exposure to birth in spring)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33298226") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003004> "A season of birth exposure in which the exposure receptor was born during spring.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003004> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003004> "exposure to birth in spring")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003004> <http://purl.obolibrary.org/obo/ECTO_0003003>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003005> (exposure to birth in summer)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33298226") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003005> "A season of birth exposure in which the exposure receptor was born during summer.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003005> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003005> "exposure to birth in summer")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003005> <http://purl.obolibrary.org/obo/ECTO_0003003>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003006> (exposure to birth in autumn)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33298226") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003006> "A season of birth exposure in which the exposure receptor was born during autumn.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003006> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003006> "exposure to birth in fall")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003006> "exposure to birth in autumn")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003006> <http://purl.obolibrary.org/obo/ECTO_0003003>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003007> (exposure to birth in winter)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:33298226") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003007> "A season of birth exposure in which the exposure receptor was born during winter.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003007> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003007> "exposure to birth in winter")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003007> <http://purl.obolibrary.org/obo/ECTO_0003003>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003008> (exposure to mode of delivery)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:27475754") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003008> "An exposure event in which the exposure stimulus is the way the exposure receptor was delivered at birth.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003008> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0003008> "Grouping class for delivery-mode exposures of the newborn, requested for early-life microbiome gene-environment interaction traits.")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003008> "exposure to mode of delivery")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003008> <http://purl.obolibrary.org/obo/ExO_0000002>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003009> (exposure to vaginal delivery)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:27475754") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003009> "An exposure to mode of delivery in which the exposure receptor was delivered vaginally.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003009> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003009> "exposure to vaginal delivery")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003009> <http://purl.obolibrary.org/obo/ECTO_0003008>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003010> (exposure to childhood emotional abuse)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:12615092") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003010> "An exposure to childhood abuse and neglect in which the exposure stressor is emotionally abusive treatment of the exposure receptor during childhood.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003010> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003010> "exposure to emotional abuse")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003010> "exposure to childhood emotional abuse")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003010> <http://purl.obolibrary.org/obo/ECTO_6000043>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003011> (exposure to childhood emotional neglect)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:12615092") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003011> "An exposure to childhood abuse and neglect in which the exposure stressor is failure of caretakers to meet the emotional needs of the exposure receptor during childhood.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003011> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003011> "exposure to emotional neglect")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003011> "exposure to childhood emotional neglect")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003011> <http://purl.obolibrary.org/obo/ECTO_6000043>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003012> (exposure to childhood physical neglect)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:12615092") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003012> "An exposure to childhood abuse and neglect in which the exposure stressor is failure of caretakers to meet the physical needs of the exposure receptor during childhood, such as food, shelter, safety and health care.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003012> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003012> "exposure to physical neglect")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003012> "exposure to childhood physical neglect")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003012> <http://purl.obolibrary.org/obo/ECTO_6000043>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003013> (exposure to high intensity light)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PECO:0007075") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003013> "An exposure to visible light at an intensity well above the standard growth or housing conditions of the exposure receptor, for plants typically 500 to 1000 foot-candles.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003013> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003013> "exposure to high intensity light")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003013> <http://purl.obolibrary.org/obo/ECTO_0000007>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003014> (exposure to herbal medicine preparation)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:24454289") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003014> "An exposure to a preparation of one or more herbal or other natural materials used as a traditional medicine, such as a decoction, pill, powder or granule formulation.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003014> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(rdfs:comment <http://purl.obolibrary.org/obo/ECTO_0003014> "Grouping class for named traditional medicine formulations (e.g. TCM decoctions, Kampo formulas).")
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003014> "exposure to herbal medicine preparation")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003014> <http://purl.obolibrary.org/obo/ECTO_0000509>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_0003015> (exposure to Kampo medicine preparation)
-
-AnnotationAssertion(Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "PMID:23464641") Annotation(<http://www.geneontology.org/formats/oboInOwl#hasDbXref> "MESH:D020835") <http://purl.obolibrary.org/obo/IAO_0000115> <http://purl.obolibrary.org/obo/ECTO_0003015> "An exposure to a herbal medicine preparation from Kampo, the Japanese system of traditional medicine derived from traditional Chinese medicine, in which fixed mixtures of crude herbal drugs are used.")
-AnnotationAssertion(<http://purl.org/dc/elements/1.1/creator> <http://purl.obolibrary.org/obo/ECTO_0003015> <https://ai4curation.github.io/aidocs/reference/clients/claude-code/>)
-AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/ECTO_0003015> "exposure to Kampo medicine preparation")
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_0003015> <http://purl.obolibrary.org/obo/ECTO_0003014>)
-
-# Class: <http://purl.obolibrary.org/obo/ECTO_2000131> (exposure to cesarean section)
-
-SubClassOf(<http://purl.obolibrary.org/obo/ECTO_2000131> <http://purl.obolibrary.org/obo/ECTO_0003008>)
-
-
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003001> "exposure to hypoxia")
+AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0070263> "exposure to breast feeding")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_9000048> "exposure to carbon tetrachloride")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_9000051> "exposure to nitrous oxide")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_9000060> "exposure to ethyl dibromide")
@@ -443,6 +441,4 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_9001302> "exposure to vinyl chloride")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_9001538> "exposure to PBB")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_9001538> "exposure to polybrominated biphenyl")
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0003001> "exposure to hypoxia")
-AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_0070263> "exposure to breast feeding")
 )
