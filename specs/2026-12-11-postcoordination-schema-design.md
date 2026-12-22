@@ -267,6 +267,20 @@ The occupational example is the same logic as `occupational_exposure_to_material
 
 Dietary exposure (ECTO:0003020) is not a value, because it is defined by the ingestion route.
 
+### Involvement
+
+Decided (2026-12-22): `involvement` stays an optional, single-valued enum (active ECTO:0003018, passive ECTO:0003017), with no default.
+
+What it says: active exposure is defined as the exposure in which the receptor "intentionally seeks out, selects, or self-administers the exposure stressor". It is not a quality of the stressor (the smoker and the bystander inhale the same nicotine) and not a modifier of the route (both inhale). It relates the exposed individual to the activity in `context`: the receptor is the agent of the behaviour that brings the exposure about. In OWL that would be `RO:0002427 some (BEHAVIOR and has_agent some <the receptor of this exposure>)`, which a class expression cannot state, so the two ECTO classes are primitive and the microschema adds them as they are.
+
+Options considered:
+
+- Drop the field and leave active and passive to the record, like prenatal and experimental. It is about the receptor, which the microschema leaves out. Cost: the 14 own-consumption pattern rows, which carry 'active exposure' since #302, would no longer round-trip as equivalent, and the exposure alone could not tell own smoking from second-hand smoke.
+- A boolean flag (`self_administered`). The same meaning and OWL as the enum, but tools read a missing boolean as false, so "not recorded" would turn into "passive".
+- Keep the enum (chosen). It keeps the 14 rows equivalent and the own and second-hand smoking examples apart.
+
+Leaving it out means not recorded, not "neither": every exposure is one or the other, and an expression without it is classified above both. For most stressors (lead in water, a cold snap) the question does not come up, so the field is mostly empty and matters for behaviours (smoking, drinking, drug use).
+
 ## Context implemented (2026-12-17)
 
 `behavior` is replaced by `context`, with the new IDs from #299. Round trip against `ecto-edit.owl` (all 4536 rows):
