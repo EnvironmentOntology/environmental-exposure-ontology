@@ -234,7 +234,7 @@ What it changes:
 - ECTO:0003022 "exposure via consumption behavior" is defined with RO:0002427 instead of the stimulus. The 25 classes are no longer under ECTO:0003023 "exposure to behavioral process".
 - A behaviour that is itself the exposure (violence, exercise, "exposure to tobacco smoking" ECTO:6000029) stays a stressor.
 
-The microschema changed before the ECTO patterns (#302), so that nobody starts using `behavior`. Against releases up to v2026-07-28, `roundtrip.py` reports their rows as `expected_behavior_as_stimulus`.
+The microschema changed before the ECTO patterns (#302), so that nobody starts using `behavior`. Against releases up to v2026-12-18, `roundtrip.py` reports their rows as `expected_behavior_as_stimulus`.
 
 ### Change
 
@@ -301,7 +301,7 @@ The three `consumption_of_addictive_substance` patterns have the substance as th
 
 `consumption_of_addictive_substance_by_role_route` keeps its `has_role` wrap (#289), which also keeps "heroin via maternal" under "opioid agent via maternal".
 
-Round trip against `ecto-edit.owl`: 4535 of 4536 rows equivalent, 1 role wrapping (ECTO:0300011), 0 unexpected. A cigarette smoker described in the microschema (nicotine, inhalation, active exposure, cigarette smoking) is equivalent to ECTO:0100003 "exposure to cigarette smoking".
+Round trip against `ecto-edit.owl`: 4533 of 4534 rows equivalent, 1 role wrapping (ECTO:0300011), 0 unexpected. A cigarette smoker described in the microschema (nicotine, inhalation, active exposure, cigarette smoking) is equivalent to ECTO:0100003 "exposure to cigarette smoking".
 
 "Exposure to hunting" (ECTO:6000030) is no longer under ECTO:0003022, because hunting is its stimulus and not its context.
 
