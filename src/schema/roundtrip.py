@@ -21,7 +21,8 @@ Usage (from the repository root):
 By default it reasons over the release (ecto.owl). To test pattern changes
 before a release, pass --ontology src/ontology/ecto-edit.owl (run
 `make patterns` first); every row is then compared, none is skipped as newer
-than the release.
+than the release, and only the role wrapping is accepted as a known
+difference.
 
 Needs uv (for linkml-owl) and docker (obolibrary/odkfull).
 """
@@ -57,7 +58,7 @@ ROLE_WRAPPED = {"consumption_of_addictive_substance_by_role_route"}
 OWN_CONSUMPTION = {"consumption_of_addictive_substance",
                    "consumption_of_addictive_substance_active_route"}
 # Patterns that had the behaviour as the stimulus, with the substance nested
-# in it, in releases up to v2026-07-28
+# in it, in releases up to v2026-12-18
 # (EnvironmentOntology/environmental-exposure-ontology#302, fixed in the
 # patterns since). Against those releases their rows are not equivalent;
 # against a later release they count as equivalent and this set can be removed.
@@ -276,13 +277,15 @@ def main():
                 outcome = "not_in_release"
             elif cls in eq.get(iri, ()):
                 outcome = "equivalent"
-            elif pattern in MEDIUM_RO_0002243:
-                outcome = "expected_medium_relation"
             elif pattern in ROLE_WRAPPED:
                 outcome = "expected_role_wrapping"
-            elif pattern in BEHAVIOR_AS_STIMULUS:
+            # The other known cases only apply to older releases; against the
+            # edit file these rows have to be equivalent.
+            elif released is not None and pattern in MEDIUM_RO_0002243:
+                outcome = "expected_medium_relation"
+            elif released is not None and pattern in BEHAVIOR_AS_STIMULUS:
                 outcome = "expected_behavior_as_stimulus"
-            elif pattern in OCCUPATIONAL_UNDEFINED:
+            elif released is not None and pattern in OCCUPATIONAL_UNDEFINED:
                 outcome = "expected_occupational_undefined"
             else:
                 outcome = "UNEXPECTED"
