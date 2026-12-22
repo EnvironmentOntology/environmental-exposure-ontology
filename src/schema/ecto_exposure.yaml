@@ -35,6 +35,7 @@ prefixes:
   NBO: http://purl.obolibrary.org/obo/NBO_
   NCBITaxon: http://purl.obolibrary.org/obo/NCBITaxon_
   NCIT: http://purl.obolibrary.org/obo/NCIT_
+  OMRSE: http://purl.obolibrary.org/obo/OMRSE_
   PATO: http://purl.obolibrary.org/obo/PATO_
   rdfs: http://www.w3.org/2000/01/rdf-schema#
   obo: http://purl.obolibrary.org/obo/
@@ -83,10 +84,13 @@ classes:
         range: EctoTerm
         inlined: true
         description: >-
-          Use when the exposure is to a change in the level of the stressor,
-          e.g. increased (PATO:0000470) or decreased (PATO:0001997) salt.
-          Leave it out when there is no change to speak of or it is not
-          known; most exposures have none. Needs a stressor.
+          Use when the change itself is what the exposure is to: a rise or a
+          drop, e.g. a sudden drop in air temperature (stressor air
+          temperature, change decreased, PATO:0001997) or a rise in
+          methane in air (change increased, PATO:0000470). Not for a level
+          that is high or low compared to normal (a high-salt diet is an
+          exposure to salt; record the amount on the record that uses the
+          exposure). Most exposures have no change. Needs a stressor.
         bindings:
           - binds_value_of: id
             range: EctoChangeEnum
@@ -121,11 +125,16 @@ classes:
         inlined_as_list: true
         description: >-
           How the exposure came about, as one or more terms: the kind of
-          exposure (occupational, passive, active, prenatal or experimental
-          exposure) and the consumption behaviour behind it, e.g. cigarette
-          smoking (NBO:0015007). The behaviour can be someone else's: for
-          second-hand smoke, give cigarette smoking and passive exposure; for
-          a person's own smoking, cigarette smoking and active exposure.
+          exposure (occupational, passive, active, prenatal, experimental, or
+          through a consumption behaviour), and the behaviour or activity
+          behind it, e.g. cigarette smoking (NBO:0015007), occupation activity
+          (OMRSE:00000285) or mining (ENVO:01001437). The behaviour can be
+          someone else's: for second-hand smoke, give cigarette smoking and
+          passive exposure; for a person's own smoking, cigarette smoking and
+          active exposure; for a miner inhaling dust at work, occupational
+          exposure and mining. Context is never what the exposure is to: when
+          the behaviour or job itself is the stressor (growing up with a parent
+          who smokes, the job itself), put it in stressor.
         bindings:
           - binds_value_of: id
             range: EctoContextEnum
@@ -214,8 +223,10 @@ enums:
 
   EctoContextEnum:
     description: >-
-      One of ECTO's kinds of exposure (the listed values), or a consumption
-      behaviour (NBO).
+      One of ECTO's kinds of exposure (the listed values), a behaviour (NBO),
+      an occupation activity (OMRSE) or a use of the environment such as
+      mining (ENVO). ECTO's "exposure to" classes are not context: they make
+      the behaviour the stressor.
     permissible_values:
       ECTO:0003016:
         title: occupational exposure
@@ -237,10 +248,16 @@ enums:
         title: experimental exposure
         meaning: ECTO:0003021
         description: Administered as part of an experiment or study.
+      ECTO:0003022:
+        title: exposure via consumption behavior
+        meaning: ECTO:0003022
+        description: Through a consumption behaviour, such as smoking or drinking.
     reachable_from:
       source_ontology: obo:ecto
       source_nodes:
-        - NBO:0001845  # consumption behavior
+        - NBO:0000313     # behavior
+        - OMRSE:00000285  # occupation activity
+        - ENVO:01001436   # planned environmental usage process (mining, land use)
       include_self: true
       relationship_types:
         - rdfs:subClassOf

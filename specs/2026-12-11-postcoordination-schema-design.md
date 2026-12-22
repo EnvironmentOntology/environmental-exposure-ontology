@@ -117,7 +117,7 @@ Value sets are dynamic enums (`reachable_from`, `rdfs:subClassOf`, roots include
 | `change` | `EctoChangeEnum` | PATO:0000001 |
 | `route` | `EctoRouteEnum` | ExO:0000055 |
 | `medium` | `EctoMediumEnum` | ENVO:00010483 |
-| `context` | `EctoContextEnum` | NBO:0001845, plus five listed ECTO classes: ECTO:0003016 to ECTO:0003019 and ECTO:0003021 |
+| `context` | `EctoContextEnum` | NBO:0000313, OMRSE:00000285, ENVO:01001436, plus six listed ECTO classes: ECTO:0003016 to ECTO:0003019, ECTO:0003021 and ECTO:0003022 |
 
 The stressor roots are wide (BFO level) because ECTO's fillers are spread across ENVO material, system, construction, product, layer and geographic feature, ENVO process and MAXO, PATO and ENVO qualities. Narrower roots would reject fillers ECTO already uses. The five ECTO classes are listed instead of reached from the ontology, so that their subclasses ("occupational fume exposure") are not valid contexts, and because no release has them yet.
 
@@ -176,8 +176,8 @@ ECTO's general model of an exposure has a stressor, a route and a medium (after 
 | Gap | Proposal | Needs from ECTO |
 |---|---|---|
 | `behavior` | Done: dropped. A consumption behaviour is a value of the new `context` field. | Done: the `consumption_of_addictive_substance` patterns (#302) |
-| `change` | Keep the field, as an optional qualifier of the stressor | A decision on #294 |
-| Occupational, passive, active, prenatal and experimental exposures | Done: values of the new `context` field | New IDs for these classes (#299), and a decision on #296 |
+| `change` | Keep the field: the change itself is the stressor | Decided (2026-12-22): only classes where the change is the stressor stay; the others are fixed in a follow-up issue |
+| Occupational, passive, active, prenatal and experimental exposures | Done: values of the new `context` field | Done: new IDs (#299); occupational exposure defined with OMRSE:00000285 (#296) |
 | Several stressors at once | Keep one stressor. Use the product or mixture as the stressor, or record one exposure per stressor | Components of products (#269) |
 | Receptor, outcome, concentration, duration, frequency | Leave out. They belong on the record that uses the exposure | Nothing |
 
@@ -236,14 +236,18 @@ The microschema changed before the ECTO patterns (#302), so that nobody starts u
 
 ### Change
 
-`change` cannot become a route, and there is no single term for "increased salt" to use as the stressor. It is used by 63 ECTO terms. Proposed definition, for #294: the level of the stressor in the environment or medium, relative to what is usual there, never the level in the organism.
+`change` cannot become a route, and there is no single term for "a rise in methane in air" to use as the stressor. It is used by 61 ECTO pattern terms.
+
+Decided (2026-12-22), replacing the question in #294 of what the change is relative to: ECTO keeps only the classes where the change itself is the stressor, such as a sudden drop in temperature or a rise in PM2.5. The stressor is the change event, so the reference level does not matter. Classes that describe a level instead (the nutrient classes, "in food" or not) or a state ("freezing water") do not fit and are fixed in a follow-up issue, which also settles how the change is modelled (the current degree terms are PATO "increased/decreased amount", which compare to normal). The field stays: it is the only way to tell "exposure to PM2.5" from "exposure to a rise in PM2.5". Its description says the change is the stressor; `EctoChangeEnum` (any PATO quality) is narrowed once the model is settled.
 
 ### Context
 
 An optional, multivalued field for how the exposure came about. It has two kinds of values:
 
-- ECTO's own grouping classes: occupational, passive, active, prenatal and experimental exposure (ECTO:0003016 to ECTO:0003019 and ECTO:0003021). In the OWL layer each value is one more conjunct.
-- Consumption behaviours (NBO:0001845 and its subclasses). In the OWL layer each value is `RO:0002427 some BEHAVIOR`.
+- ECTO's own classes for how an exposure came about: occupational, passive, active, prenatal, experimental exposure and exposure via consumption behavior (ECTO:0003016 to ECTO:0003019, ECTO:0003021, ECTO:0003022). In the OWL layer each value is one more conjunct.
+- The behaviour or activity itself: behaviours (NBO:0000313 and below), occupation activity (OMRSE:00000285) and uses of the environment such as mining (ENVO:01001436 and below). In the OWL layer each value is `RO:0002427 some ACTIVITY`.
+
+The two kinds say the same thing at different levels: ECTO:0003016 is defined as `'exposure event' and RO:0002427 some 'occupation activity'`, ECTO:0003022 as `'exposure event' and RO:0002427 some 'consumption behavior'`. ECTO's "exposure to" classes (ECTO:0001591 exposure to occupation, exposure to a behaviour) are not values, because they make the behaviour or the job the stressor.
 
 The OWL template tells the two kinds apart by the prefix (ECTO or not).
 
@@ -254,7 +258,7 @@ exposure:
     - {id: ECTO:0003016, label: occupational exposure}
 ```
 
-The occupational example is the same logic as `occupational_exposure_to_material`, so its 3 rows, which the round trip had to skip before, are expressible. This is option 2 of #296.
+The occupational example is the same logic as `occupational_exposure_to_material`, so its 3 rows, which the round trip had to skip before, are expressible. #296: occupational exposure is defined with RO:0002427 some OMRSE:00000285 'occupation activity', a process; NCIT:C25193 'Occupation' is a conceptual entity and does not fit the relation. OMRSE was excluded from the imports and is now an import.
 
 Dietary exposure (ECTO:0003020) is not a value, because it is defined by the ingestion route.
 

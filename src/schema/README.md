@@ -46,25 +46,30 @@ The full example is in `examples/patient_record/`.
 | `stressor` | what the exposure is to | lead (CHEBI:33585), Escherichia coli (NCBITaxon:562), dust (ENVO:00002008), radiotherapy (MAXO) |
 | `route` | how it got in | ingestion (ExO:0000056), inhalation (ExO:0000057), injection (ExO:0000060), maternal (ExO:0000159) |
 | `medium` | what contains the stressor when it reaches the exposed individual | liquid water (ENVO:00002006), water vapour (ENVO:01000266), air (ENVO:00002005), a food (FOODON) |
-| `change` | a change in level of the stressor | increased amount (PATO:0000470), decreased amount (PATO:0001997) |
-| `context` | how the exposure came about, a list | occupational exposure (ECTO:0003016), passive exposure (ECTO:0003017), cigarette smoking behavior (NBO:0015007) |
+| `change` | the stressor is a rise or a drop | increased amount (PATO:0000470), decreased amount (PATO:0001997) |
+| `context` | how the exposure came about, a list | occupational exposure (ECTO:0003016), passive exposure (ECTO:0003017), cigarette smoking behavior (NBO:0015007), mining (ENVO:01001437) |
 
 Every field is a term (`context` a list of terms): `id` (required) and `label` (optional). Give at least a `stressor` or a `route`. `change` needs a `stressor`. Any other combination is allowed.
 
 `stressor`, `route` and `medium` are the parts in ECTO's general model of an exposure, which follows the Exposure Ontology (ExO). `change` and `context` are not in that model. The microschema has them for ECTO terms that say more than stressor, route and medium:
 
-- `change`: `exposure_to_change` and `exposure_to_change_medium`, e.g. "exposure to increased salt". What the change is relative to is not defined ([#294](https://github.com/EnvironmentOntology/environmental-exposure-ontology/issues/294)).
-- `context`: terms such as "occupational fume exposure" and "exposure to cigarette smoking". The values are five kinds of exposure (occupational ECTO:0003016, passive ECTO:0003017, active ECTO:0003018, prenatal ECTO:0003019, experimental ECTO:0003021) and the consumption behaviours in NBO, such as smoking and drinking. The modelling was agreed in [#302](https://github.com/EnvironmentOntology/environmental-exposure-ontology/issues/302).
+- `change`: `exposure_to_change` and `exposure_to_change_medium`, e.g. "exposure to decreased air temperature". The change itself is the stressor (a sudden drop in temperature, a rise in methane in air). The classes that describe a level instead, such as the nutrient classes, are being fixed, and the allowed values will be narrowed with them.
+- `context`: terms such as "occupational fume exposure" and "exposure to cigarette smoking". The values are:
+  - six kinds of exposure: occupational ECTO:0003016, passive ECTO:0003017, active ECTO:0003018, prenatal ECTO:0003019, experimental ECTO:0003021, via consumption behavior ECTO:0003022. They go into the expression as they are.
+  - a behaviour (NBO, e.g. smoking, drinking), an occupation activity (OMRSE:00000285), or a use of the environment such as mining (ENVO:01001437). They become 'causally downstream of or within' (RO:0002427) some term.
+
+  ECTO's "exposure to" classes are not allowed: "exposure to cigarette smoking behavior" or "exposure to occupation" (ECTO:0001591) make the behaviour or the job the stressor. The modelling was agreed in [#302](https://github.com/EnvironmentOntology/environmental-exposure-ontology/issues/302) and [#296](https://github.com/EnvironmentOntology/environmental-exposure-ontology/issues/296).
 
 ## Choosing terms
 
 - **Stressor:** use the most specific term you know. If lead(2+) (CHEBI:49807) is what was measured, use it; it is grouped under lead molecular entity (CHEBI:33585) and so under "exposure to lead". A general term is fine when that is all you know: for Escherichia coli, the organism is enough, even if the actual stressor is one of its toxins.
 - **Medium:** record only the last medium, the one that contains the stressor when it reaches the individual. Lead in water that is vaporised and inhaled is medium water vapour, route inhalation (see `examples/patient_record/lead_in_water_vapour.yaml`). Lead in water used to cook a food, or lead in ground cinnamon, is medium the food, route ingestion. Earlier steps (the water the food was cooked in) are not recorded.
-- **Change:** leave it out unless the exposure is specifically to a raised or lowered level of the stressor. Most exposures have no change to speak of (lead has no safe level), or it is not known.
+- **Change:** use it only when the rise or drop itself is what the exposure is to, such as a sudden drop in air temperature. A level that is high or low compared to normal is not a change: a high-salt diet is an exposure to salt, with the amount recorded on the record that uses the exposure. Most exposures have no change.
 - **Behaviours:** if you can name the substance, the substance is the stressor and the behaviour is the context.
   - A person smokes: stressor nicotine, route inhalation, context active exposure and cigarette smoking behavior.
   - Someone smokes next to them: the same with passive exposure (see `examples/patient_record/second_hand_smoke.yaml`).
   - A child grows up with a parent who smokes, and the exposure is to the behaviour itself, with or without the smoke: the stressor is the behaviour, no context.
+- **Work:** the same as for behaviours. A miner inhales dust at work: stressor dust, route inhalation, context occupational exposure and mining (see `examples/patient_record/miner_dust.yaml`). Occupational exposure alone is enough when the kind of work is not known or not in ECTO. When the job itself is the stressor (exposure to occupation, ECTO:0001591), it goes in `stressor`.
 - **Time:** when the exposure happened and for how long (acute or chronic, onset, duration) are not part of the exposure. Put them on the record that uses it, next to the `exposure` slot.
 
 Terms must be in the ECTO release (see Validating). Some terms you may want are not there yet, for example lead arsenate (CHEBI:81881) or a dermal route.
@@ -87,7 +92,7 @@ Use linkml-term-validator 0.4.5 or later. Version 0.4.1 ignores `-a` and rejects
 
 If you load data with the Python classes LinkML generates (`gen-python`), use linkml-runtime 1.11 or later. Version 1.10 fails on a `context` term without a `label`.
 
-When the microschema is imported, run the same commands with your own schema and class (e.g. `-s patient_record.yaml -C PatientExposureRecord`). The term check rejects terms ECTO does not know, terms of the wrong kind (a chemical given as a route) and warns on wrong labels. The labels of the five kinds of exposure are only checked from the first ECTO release after v2026-07-28, which is the first one to have them.
+When the microschema is imported, run the same commands with your own schema and class (e.g. `-s patient_record.yaml -C PatientExposureRecord`). The term check rejects terms ECTO does not know, terms of the wrong kind (a chemical given as a route) and warns on wrong labels. Occupation activity (OMRSE:00000285) is only in ECTO from the first release after v2026-12-18.
 
 ## For ECTO maintainers
 
