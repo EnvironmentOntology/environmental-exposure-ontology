@@ -12,12 +12,12 @@
      xmlns:terms="http://purl.org/dc/terms/"
      xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">
     <owl:Ontology rdf:about="http://purl.obolibrary.org/obo/ecto/ecto-full.owl">
-        <owl:versionIRI rdf:resource="http://purl.obolibrary.org/obo/ecto/releases/2026-12-18/ecto-full.owl"/>
+        <owl:versionIRI rdf:resource="http://purl.obolibrary.org/obo/ecto/releases/2026-12-23/ecto-full.owl"/>
         <obo:IAO_0000700 rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
         <dc:description>ECTO describes exposures to experimental treatments of plants and model organisms (e.g. exposures to modification of diet, lighting levels, temperature); exposures of humans or any other organisms to stressors through a variety of routes, for purposes of public health, environmental monitoring etc, stimuli, natural and experimental, any kind of environmental condition or change in condition that can be experienced by an organism or population of organisms on earth. The scope is very general and can include for example plant treatment regimens, as well as human clinical exposures (although these may better be handled by a more specialized ontology).</dc:description>
         <dc:title>Environment Exposure Ontology</dc:title>
         <terms:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"/>
-        <owl:versionInfo>2026-12-18</owl:versionInfo>
+        <owl:versionInfo>2026-12-23</owl:versionInfo>
     </owl:Ontology>
     
 
@@ -112,7 +112,9 @@
 
     <!-- http://www.geneontology.org/formats/oboInOwl#consider -->
 
-    <owl:AnnotationProperty rdf:about="http://www.geneontology.org/formats/oboInOwl#consider"/>
+    <owl:AnnotationProperty rdf:about="http://www.geneontology.org/formats/oboInOwl#consider">
+        <rdfs:label>consider</rdfs:label>
+    </owl:AnnotationProperty>
     
 
 
@@ -163940,7 +163942,24 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
     <!-- http://purl.obolibrary.org/obo/ECTO_0003016 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/ECTO_0003016">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/OMRSE_00000285"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/OMRSE_00000285"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <obo:IAO_0000115>An exposure event that occurs as a result of, or in the course of, an individual&apos;s occupation or work activities.</obo:IAO_0000115>
         <dc:creator rdf:resource="https://ai4curation.github.io/aidocs/reference/clients/claude-code/"/>
         <rdfs:label>occupational exposure</rdfs:label>
@@ -164033,20 +164052,20 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
                         <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001845"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003023"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
                 <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001845"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event in which the exposure stimulus is a consumption behaviour, i.e. the intake of a substance into the body, such as smoking, drinking, or other ingestion of an addictive or non-addictive substance.</obo:IAO_0000115>
+        <obo:IAO_0000115>An exposure event that comes about through a consumption behaviour, i.e. the intake of a substance into the body, such as smoking, drinking, or other ingestion of an addictive or non-addictive substance. The consumption behaviour can be that of the exposure receptor or of another individual, as in second-hand smoke or maternal consumption.</obo:IAO_0000115>
         <dc:creator rdf:resource="https://ai4curation.github.io/aidocs/reference/clients/claude-code/"/>
         <oboInOwl:hasExactSynonym>exposure via consumption behaviour</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure via consumption behavior</rdfs:label>
@@ -173710,42 +173729,29 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000250"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine consumption of an addictive substance</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to nicotine that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to nicotine addictive consumption</rdfs:label>
     </owl:Class>
@@ -173758,42 +173764,29 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_16236"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_16236"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000027"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_16236"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving ethanol consumption of an addictive substance</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to ethanol that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>ethanol consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to drinking alcohol</rdfs:label>
     </owl:Class>
@@ -173806,42 +173799,29 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015005"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015005"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000250"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015005"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015005"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine smoking behavior</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to nicotine that comes about through smoking behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine smoking behavior exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to smoking nicotine</rdfs:label>
     </owl:Class>
@@ -173854,43 +173834,33 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002242"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/ExO_0000057"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015007"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015007"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100002"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0900393"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015007"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015007"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine cigarette smoking behavior</obo:IAO_0000115>
-        <oboInOwl:hasExactSynonym>nicotine cigarette smoking behavior exposure</oboInOwl:hasExactSynonym>
+        <obo:IAO_0000115>An active exposure to nicotine via inhalation route that comes about through cigarette smoking behavior.</obo:IAO_0000115>
+        <oboInOwl:hasExactSynonym>nicotine cigarette smoking behavior exposure via inhalation route</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cigarette smoking</rdfs:label>
     </owl:Class>
     
@@ -173902,43 +173872,33 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002242"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/ExO_0000057"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015008"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015008"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100002"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0900393"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015008"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015008"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine cigar smoking behavior</obo:IAO_0000115>
-        <oboInOwl:hasExactSynonym>nicotine cigar smoking behavior exposure</oboInOwl:hasExactSynonym>
+        <obo:IAO_0000115>An active exposure to nicotine via inhalation route that comes about through cigar smoking behavior.</obo:IAO_0000115>
+        <oboInOwl:hasExactSynonym>nicotine cigar smoking behavior exposure via inhalation route</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cigar smoking</rdfs:label>
     </owl:Class>
     
@@ -173950,42 +173910,35 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_3483"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_3483"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_3000000"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_3483"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_3483"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving Cannabis sativa consumption of an addictive substance</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An active exposure to Cannabis sativa that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>Cannabis sativa consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cannabis</rdfs:label>
     </owl:Class>
@@ -173998,42 +173951,35 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000200"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving morphinane alkaloid consumption of an addictive substance</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An active exposure to morphinane alkaloid that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>morphinane alkaloid consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to morphiane alkaloid</rdfs:label>
     </owl:Class>
@@ -174046,42 +173992,29 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27958"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27958"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000265"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27958"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving cocaine consumption of an addictive substance</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to cocaine that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>cocaine consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cocaine addictive consumption</rdfs:label>
     </owl:Class>
@@ -174094,42 +174027,29 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_6809"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_6809"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000769"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_6809"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving methamphetamine consumption of an addictive substance</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to methamphetamine that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>methamphetamine consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to methamphetamine addictive consumption</rdfs:label>
     </owl:Class>
@@ -174142,42 +174062,22 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27808"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27808"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100006"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27808"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving heroin consumption of an addictive substance</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001386"/>
+        <obo:IAO_0000115>An active exposure to heroin that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>heroin consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to heroin addictive consumption</rdfs:label>
     </owl:Class>
@@ -174190,20 +174090,15 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015006"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015006"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -174211,21 +174106,11 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100002"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015006"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015006"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine pipe smoking behavior</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to nicotine that comes about through pipe smoking behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine pipe smoking behavior exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to tobacco pipe smoking</rdfs:label>
     </owl:Class>
@@ -174238,20 +174123,15 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0045001"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0045001"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -174259,21 +174139,11 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100013"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0045001"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0045001"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine tobacco chewing behavior</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to nicotine that comes about through tobacco chewing behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine tobacco chewing behavior exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to tobacco chewing</rdfs:label>
     </owl:Class>
@@ -174286,43 +174156,34 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002242"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/ExO_0000057"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015009"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015009"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0900393"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015009"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015009"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine snuffing behavior</obo:IAO_0000115>
-        <oboInOwl:hasExactSynonym>nicotine snuffing behavior exposure</oboInOwl:hasExactSynonym>
+        <obo:IAO_0000115>An active exposure to nicotine via inhalation route that comes about through snuffing behavior.</obo:IAO_0000115>
+        <oboInOwl:hasExactSynonym>nicotine snuffing behavior exposure via inhalation route</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to snuffing</rdfs:label>
     </owl:Class>
     
@@ -174334,42 +174195,29 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0045000"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0045000"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000250"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0045000"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0045000"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine tobacco consumption</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to nicotine that comes about through tobacco consumption.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine tobacco consumption exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to tobacco</rdfs:label>
     </owl:Class>
@@ -174643,24 +174491,25 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100000"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving nicotine consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000250"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to nicotine via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to nicotine via maternal</rdfs:label>
     </owl:Class>
@@ -174680,24 +174529,25 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_16236"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_16236"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100001"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving ethanol consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000027"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to ethanol via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>ethanol consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to drinking alcohol via maternal</rdfs:label>
     </owl:Class>
@@ -174717,24 +174567,25 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015005"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015005"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100002"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving nicotine smoking behavior via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000250"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015005"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to nicotine via maternal that comes about through smoking behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine smoking behavior exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to smoking nicotine via maternal</rdfs:label>
     </owl:Class>
@@ -174754,24 +174605,23 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015007"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015007"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100003"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0300002"/>
-        <obo:IAO_0000115>An exposure event involving nicotine cigarette smoking behavior via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015007"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to nicotine via maternal that comes about through cigarette smoking behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine cigarette smoking behavior exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cigarette smoking via maternal</rdfs:label>
     </owl:Class>
@@ -174791,24 +174641,23 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015008"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015008"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100004"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0300002"/>
-        <obo:IAO_0000115>An exposure event involving nicotine cigar smoking behavior via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015008"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to nicotine via maternal that comes about through cigar smoking behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine cigar smoking behavior exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cigar smoking via maternal</rdfs:label>
     </owl:Class>
@@ -174828,24 +174677,31 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100006"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving morphinane alkaloid consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000200"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to morphinane alkaloid via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>morphinane alkaloid consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to morphiane alkaloid via maternal</rdfs:label>
     </owl:Class>
@@ -174865,24 +174721,25 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27958"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27958"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100007"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving cocaine consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000265"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to cocaine via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>cocaine consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cocaine via maternal</rdfs:label>
     </owl:Class>
@@ -174902,24 +174759,25 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_6809"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_6809"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100008"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving methamphetamine consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000769"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to methamphetamine via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>methamphetamine consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to methamphetamine via maternal</rdfs:label>
     </owl:Class>
@@ -174939,25 +174797,19 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27808"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27808"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100009"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0300006"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0300011"/>
-        <obo:IAO_0000115>An exposure event involving heroin consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001386"/>
+        <obo:IAO_0000115>An exposure to heroin via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>heroin consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to heroin via maternal</rdfs:label>
     </owl:Class>
@@ -174977,40 +174829,32 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_67194"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_67194"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000135"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000371"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_67194"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_67194"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving cannabinoid consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to cannabinoid via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>cannabinoid consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cannabinoid via maternal</rdfs:label>
     </owl:Class>
@@ -175031,21 +174875,15 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
                         <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom>
-                                            <owl:Restriction>
-                                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
-                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_60598"/>
-                                            </owl:Restriction>
-                                        </owl:someValuesFrom>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
+                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_60598"/>
+                            </owl:Restriction>
                         </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -175056,24 +174894,20 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
                 <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_60598"/>
-                                    </owl:Restriction>
-                                </owl:someValuesFrom>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_60598"/>
+                    </owl:Restriction>
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving opioid agent consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to opioid agent via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>opioid agent consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to opioid agent via maternal</rdfs:label>
     </owl:Class>
@@ -194249,27 +194083,10 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
     <!-- http://purl.obolibrary.org/obo/ECTO_2000053 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/ECTO_2000053">
-        <owl:equivalentClass>
-            <owl:Class>
-                <owl:intersectionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
-                    <owl:Restriction>
-                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCIT_C27851"/>
-                    </owl:Restriction>
-                </owl:intersectionOf>
-            </owl:Class>
-        </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCIT_C27851"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure to Human Papillomavirus Infection.</obo:IAO_0000115>
-        <oboInOwl:hasExactSynonym>Human Papillomavirus Infection exposure</oboInOwl:hasExactSynonym>
-        <rdfs:label>exposure to Human Papillomavirus Infection</rdfs:label>
+        <obo:IAO_0100001 rdf:resource="http://purl.obolibrary.org/obo/ECTO_3000212"/>
+        <rdfs:comment>Defined with NCIT:C27851 Human Papillomavirus Infection, a disease, not a medical action. The exposure is to the virus.</rdfs:comment>
+        <rdfs:label>obsolete exposure to Human Papillomavirus Infection</rdfs:label>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
     </owl:Class>
     
 
@@ -207718,7 +207535,7 @@ A chemical with no chiral centers can not have an enantiomer. A chemical with mu
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003023"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -416136,14 +415953,6 @@ agents that reduce the symptoms associated with IBD.</owl:annotatedTarget>
     
 
 
-    <!-- http://purl.obolibrary.org/obo/NCIT_C27851 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C27851">
-        <rdfs:label>Human Papillomavirus Infection</rdfs:label>
-    </owl:Class>
-    
-
-
     <!-- http://purl.obolibrary.org/obo/NCIT_C38040 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C38040">
@@ -416292,14 +416101,123 @@ agents that reduce the symptoms associated with IBD.</owl:annotatedTarget>
     
 
 
-    <!-- http://purl.obolibrary.org/obo/ONS_0000094 -->
+    <!-- http://purl.obolibrary.org/obo/OGMS_0000097 -->
 
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/ONS_0000094">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ONS_1000008"/>
-        <obo:IAO_0000115 xml:lang="en">A descriptive diet pertaining to an individual organism.</obo:IAO_0000115>
-        <obo:IAO_0100001 rdf:resource="http://purl.obolibrary.org/obo/ONS_0000080"/>
-        <oboInOwl:hasExactSynonym xml:lang="en">eating pattern</oboInOwl:hasExactSynonym>
-        <rdfs:label xml:lang="en">obsolete: individual dietary pattern</rdfs:label>
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OGMS_0000097"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OMRSE_00000010 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OMRSE_00000010">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OMRSE_00002072"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000054"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/OGMS_0000097"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">A role in human social processes that is realized by health care processes such as seeking or providing treatment for disease and injury, diagnosing disease and injury, or undergoing diagnosis.</obo:IAO_0000115>
+        <oboInOwl:hasExactSynonym xml:lang="en">healthcare role</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">health care role</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OMRSE_00000011 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OMRSE_00000011">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OMRSE_00000010"/>
+        <obo:IAO_0000115 xml:lang="en">A health care role borne by an organism and that is realized by presenting to a health care provider in a clinical encounter.</obo:IAO_0000115>
+        <rdfs:comment xml:lang="en">In order to avoid the presumption of the formal structures and institutions of Western civilization, bearing a patient role does not entail that the organism presents at an official place of business, with an organization formally and legally registered with various gov&apos;t entities, with a person endowed by the gov&apos;t with certain certifications.</rdfs:comment>
+        <rdfs:label xml:lang="en">patient role</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OMRSE_00000030 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OMRSE_00000030">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/OMRSE_00000011"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000052"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_9606"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/OMRSE_00000011"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000052"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_9606"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">A patient role that inheres in a human being.</obo:IAO_0000115>
+        <rdfs:label xml:lang="en">human patient role</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OMRSE_00000172 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OMRSE_00000172">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000034"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000054"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/OGMS_0000097"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000034"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000054"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/OGMS_0000097"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <oboInOwl:hasExactSynonym xml:lang="en">healthcare function</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">health care function</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OMRSE_00000285 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OMRSE_00000285">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+        <obo:IAO_0000115 xml:lang="en">A process in which an occupation holder participates that realizes either an occupation disposition or job role.</obo:IAO_0000115>
+        <rdfs:label xml:lang="en">occupation activity</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OMRSE_00002072 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OMRSE_00002072">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000023"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000052"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000052"/>
+                <owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/BFO_0000040"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">A role that inheres in some entity that is realized in a social act.</obo:IAO_0000115>
+        <rdfs:comment xml:lang="en">Previous definition: A role played by an entity in human social processes.</rdfs:comment>
+        <rdfs:label xml:lang="en">role in human social processes</rdfs:label>
     </owl:Class>
     
 
@@ -416332,17 +416250,6 @@ agents that reduce the symptoms associated with IBD.</owl:annotatedTarget>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ONS_1000001"/>
         <obo:IAO_0000115 xml:lang="en">A diet defined by the nutritional presence or absence of types of food bioactive compounds.</obo:IAO_0000115>
         <rdfs:label xml:lang="en">diet by nutritional composition</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/ONS_1000008 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/ONS_1000008">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ONS_1000001"/>
-        <obo:IAO_0000115 xml:lang="en">A diet which represents food types or items consumed in the regular course of eating and drinking by an individual or population over some duration of time.</obo:IAO_0000115>
-        <rdfs:comment xml:lang="en">The food entities in a descriptive diet may be characterized by kind of diet as well as other (food survey or log) parameters such as quantity, time, frequency or duration of aggregate consumption, meal type and/or setting.</rdfs:comment>
-        <rdfs:label xml:lang="en">descriptive diet</rdfs:label>
     </owl:Class>
     
 
@@ -416443,11 +416350,24 @@ agents that reduce the symptoms associated with IBD.</owl:annotatedTarget>
     <!-- http://purl.obolibrary.org/obo/OPMI_0000417 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/OPMI_0000417">
+        <owl:equivalentClass>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/OMRSE_00000030"/>
+            </owl:Restriction>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000004"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_9606"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/OPMI_0000481"/>
                 <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/OPMI_0000470"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/OMRSE_00000030"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <obo:IAO_0000115>a human who is a recipient of a health care service performed by healthcare professionals.</obo:IAO_0000115>
@@ -416597,50 +416517,6 @@ agents that reduce the symptoms associated with IBD.</owl:annotatedTarget>
         <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000115"/>
         <owl:annotatedTarget>A quality of a single process inhering in a bearer by virtue of the bearer&apos;s occurrence.</owl:annotatedTarget>
         <oboInOwl:hasDbXref>PATOC:GVG</oboInOwl:hasDbXref>
-    </owl:Axiom>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/PATO_0000068 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/PATO_0000068">
-        <obo:IAO_0000115>A quality of an entity that is descriptive or observational, typically not represented numerically.</obo:IAO_0000115>
-        <obo:IAO_0000115>OBSOLETE. A quality of an entity that is descriptive or observational, typically not represented numerically.</obo:IAO_0000115>
-        <oboInOwl:id>PATO:0000068</oboInOwl:id>
-        <rdfs:comment>Obsoleted in https://github.com/pato-ontology/pato/issues/602. The qualitative/quantitative dichotomy has no role in the new upper model. Children have been reclassified: intensity, magnitude, secondary -&gt; modifier characteristic; conspicuousness -&gt; physical object characteristic; normal -&gt; comparative modifier characteristic; deviation (from_normal) -&gt; obsoleted (replaced_by abnormal).</rdfs:comment>
-        <rdfs:label>obsolete qualitative</rdfs:label>
-    </owl:Class>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/PATO_0000068"/>
-        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000115"/>
-        <owl:annotatedTarget>OBSOLETE. A quality of an entity that is descriptive or observational, typically not represented numerically.</owl:annotatedTarget>
-        <oboInOwl:hasDbXref>https://libguides.macalester.edu/c.php?g=527786&amp;p=3608639</oboInOwl:hasDbXref>
-        <oboInOwl:hasDbXref>https://www.ncbi.nlm.nih.gov/books/NBK470395/</oboInOwl:hasDbXref>
-    </owl:Axiom>
-    
-
-
-    <!-- http://purl.obolibrary.org/obo/PATO_0000069 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/PATO_0000069">
-        <obo:IAO_0000115>OBSOLETE. A quality inhering in a bearer by virtue of the whether the bearer differs from normal or average.</obo:IAO_0000115>
-        <obo:IAO_0100001 rdf:resource="http://purl.obolibrary.org/obo/PATO_0000460"/>
-        <oboInOwl:hasExactSynonym>deviation (from_normal)</oboInOwl:hasExactSynonym>
-        <oboInOwl:id>PATO:0000069</oboInOwl:id>
-        <rdfs:comment>Obsoleted in https://github.com/pato-ontology/pato/issues/602. Functionally identical to PATO:0000460 abnormal; replaced_by abnormal. Prior label kept as exact synonym on abnormal.</rdfs:comment>
-        <rdfs:label>obsolete deviation (from_normal)</rdfs:label>
-    </owl:Class>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/PATO_0000069"/>
-        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000115"/>
-        <owl:annotatedTarget>OBSOLETE. A quality inhering in a bearer by virtue of the whether the bearer differs from normal or average.</owl:annotatedTarget>
-        <oboInOwl:hasDbXref>PATOC:GVG</oboInOwl:hasDbXref>
-    </owl:Axiom>
-    <owl:Axiom>
-        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/PATO_0000069"/>
-        <owl:annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasExactSynonym"/>
-        <owl:annotatedTarget>deviation (from_normal)</owl:annotatedTarget>
-        <oboInOwl:hasDbXref>OBO:legacy</oboInOwl:hasDbXref>
     </owl:Axiom>
     
 

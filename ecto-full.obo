@@ -1,5 +1,5 @@
 format-version: 1.2
-data-version: ecto/releases/2026-12-18/ecto-full.owl
+data-version: ecto/releases/2026-12-23/ecto-full.owl
 subsetdef: mrex "medically relevant exposure"
 idspace: dc http://purl.org/dc/elements/1.1/ 
 idspace: oboInOwl http://www.geneontology.org/formats/oboInOwl# 
@@ -8,7 +8,7 @@ ontology: ecto/ecto-full
 property_value: dc:description "ECTO describes exposures to experimental treatments of plants and model organisms (e.g. exposures to modification of diet, lighting levels, temperature); exposures of humans or any other organisms to stressors through a variety of routes, for purposes of public health, environmental monitoring etc, stimuli, natural and experimental, any kind of environmental condition or change in condition that can be experienced by an organism or population of organisms on earth. The scope is very general and can include for example plant treatment regimens, as well as human clinical exposures (although these may better be handled by a more specialized ontology)." xsd:string
 property_value: dc:title "Environment Exposure Ontology" xsd:string
 property_value: IAO:0000700 ExO:0000002
-property_value: owl:versionInfo "2026-12-18" xsd:string
+property_value: owl:versionInfo "2026-12-23" xsd:string
 property_value: terms:license https://creativecommons.org/publicdomain/zero/1.0/
 
 [Term]
@@ -61153,6 +61153,9 @@ id: ECTO:0003016
 name: occupational exposure
 def: "An exposure event that occurs as a result of, or in the course of, an individual's occupation or work activities." []
 is_a: ExO:0000002 ! exposure event
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002427 OMRSE:00000285 ! causally downstream of or within occupation activity
+relationship: RO:0002427 OMRSE:00000285 ! causally downstream of or within occupation activity
 property_value: dc:creator https://ai4curation.github.io/aidocs/reference/clients/claude-code/
 
 [Term]
@@ -61198,12 +61201,12 @@ property_value: dc:creator https://ai4curation.github.io/aidocs/reference/client
 [Term]
 id: ECTO:0003022
 name: exposure via consumption behavior
-def: "An exposure event in which the exposure stimulus is a consumption behaviour, i.e. the intake of a substance into the body, such as smoking, drinking, or other ingestion of an addictive or non-addictive substance." []
+def: "An exposure event that comes about through a consumption behaviour, i.e. the intake of a substance into the body, such as smoking, drinking, or other ingestion of an addictive or non-addictive substance. The consumption behaviour can be that of the exposure receptor or of another individual, as in second-hand smoke or maternal consumption." []
 synonym: "exposure via consumption behaviour" EXACT []
-is_a: ECTO:0003023 ! exposure to behavioral process
+is_a: ExO:0000002 ! exposure event
 intersection_of: ExO:0000002 ! exposure event
-intersection_of: RO:0002309 NBO:0001845 ! has exposure stimulus consumption behavior
-relationship: RO:0002309 NBO:0001845 ! has exposure stimulus consumption behavior
+intersection_of: RO:0002427 NBO:0001845 ! causally downstream of or within consumption behavior
+relationship: RO:0002427 NBO:0001845 ! causally downstream of or within consumption behavior
 property_value: dc:creator https://ai4curation.github.io/aidocs/reference/clients/claude-code/
 
 [Term]
@@ -64564,100 +64567,195 @@ relationship: RO:0016004 FOODON:00001002 ! has exposure medium food product
 [Term]
 id: ECTO:0100000
 name: exposure to nicotine addictive consumption
-def: "An exposure event involving nicotine consumption of an addictive substance" []
+def: "An active exposure to nicotine that comes about through consumption of an addictive substance." []
 synonym: "nicotine consumption of an addictive substance exposure" EXACT []
+is_a: ECTO:0003018 ! active exposure
 is_a: ECTO:0003022 ! exposure via consumption behavior
+is_a: ECTO:9000250 ! exposure to nicotine
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0100001
 name: exposure to drinking alcohol
-def: "An exposure event involving ethanol consumption of an addictive substance" []
+def: "An active exposure to ethanol that comes about through consumption of an addictive substance." []
 synonym: "ethanol consumption of an addictive substance exposure" EXACT []
+is_a: ECTO:0003018 ! active exposure
 is_a: ECTO:0003022 ! exposure via consumption behavior
+is_a: ECTO:9000027 ! exposure to ethanol
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 CHEBI:16236 ! has exposure stimulus ethanol
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0100002
 name: exposure to smoking nicotine
-def: "An exposure event involving nicotine smoking behavior" []
+def: "An active exposure to nicotine that comes about through smoking behavior." []
 synonym: "nicotine smoking behavior exposure" EXACT []
+is_a: ECTO:0003018 ! active exposure
 is_a: ECTO:0003022 ! exposure via consumption behavior
+is_a: ECTO:9000250 ! exposure to nicotine
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0015005 ! causally downstream of or within smoking behavior
+relationship: RO:0002427 NBO:0015005 ! causally downstream of or within smoking behavior
 
 [Term]
 id: ECTO:0100003
 name: exposure to cigarette smoking
-def: "An exposure event involving nicotine cigarette smoking behavior" []
-synonym: "nicotine cigarette smoking behavior exposure" EXACT []
+def: "An active exposure to nicotine via inhalation route that comes about through cigarette smoking behavior." []
+synonym: "nicotine cigarette smoking behavior exposure via inhalation route" EXACT []
 is_a: ECTO:0100002 ! exposure to smoking nicotine
+is_a: ECTO:0900393 ! exposure to nicotine via inhalation
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000057 ! has exposure route inhalation route
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0015007 ! causally downstream of or within cigarette smoking behavior
+relationship: RO:0002427 NBO:0015007 ! causally downstream of or within cigarette smoking behavior
 
 [Term]
 id: ECTO:0100004
 name: exposure to cigar smoking
-def: "An exposure event involving nicotine cigar smoking behavior" []
-synonym: "nicotine cigar smoking behavior exposure" EXACT []
+def: "An active exposure to nicotine via inhalation route that comes about through cigar smoking behavior." []
+synonym: "nicotine cigar smoking behavior exposure via inhalation route" EXACT []
 is_a: ECTO:0100002 ! exposure to smoking nicotine
+is_a: ECTO:0900393 ! exposure to nicotine via inhalation
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000057 ! has exposure route inhalation route
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0015008 ! causally downstream of or within cigar smoking behavior
+relationship: RO:0002427 NBO:0015008 ! causally downstream of or within cigar smoking behavior
 
 [Term]
 id: ECTO:0100005
 name: exposure to cannabis
-def: "An exposure event involving Cannabis sativa consumption of an addictive substance" []
+def: "An active exposure to Cannabis sativa that comes about through consumption of an addictive substance." []
 synonym: "Cannabis sativa consumption of an addictive substance exposure" EXACT []
+is_a: ECTO:0003018 ! active exposure
 is_a: ECTO:0003022 ! exposure via consumption behavior
+is_a: ECTO:3000000 ! exposure to organism
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 NCBITaxon:3483 ! has exposure stimulus Cannabis sativa
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002309 NCBITaxon:3483 ! has exposure stimulus Cannabis sativa
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0100006
 name: exposure to morphiane alkaloid
-def: "An exposure event involving morphinane alkaloid consumption of an addictive substance" []
+def: "An active exposure to morphinane alkaloid that comes about through consumption of an addictive substance." []
 synonym: "morphinane alkaloid consumption of an addictive substance exposure" EXACT []
+is_a: ECTO:0003018 ! active exposure
 is_a: ECTO:0003022 ! exposure via consumption behavior
+is_a: ECTO:9000200 ! exposure to isoquinoline alkaloid
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 CHEBI:25418 ! has exposure stimulus morphinane alkaloid
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002309 CHEBI:25418 ! has exposure stimulus morphinane alkaloid
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0100007
 name: exposure to cocaine addictive consumption
-def: "An exposure event involving cocaine consumption of an addictive substance" []
+def: "An active exposure to cocaine that comes about through consumption of an addictive substance." []
 synonym: "cocaine consumption of an addictive substance exposure" EXACT []
+is_a: ECTO:0003018 ! active exposure
 is_a: ECTO:0003022 ! exposure via consumption behavior
+is_a: ECTO:9000265 ! exposure to cocaine
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 CHEBI:27958 ! has exposure stimulus cocaine
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0100008
 name: exposure to methamphetamine addictive consumption
-def: "An exposure event involving methamphetamine consumption of an addictive substance" []
+def: "An active exposure to methamphetamine that comes about through consumption of an addictive substance." []
 synonym: "methamphetamine consumption of an addictive substance exposure" EXACT []
+is_a: ECTO:0003018 ! active exposure
 is_a: ECTO:0003022 ! exposure via consumption behavior
+is_a: ECTO:9000769 ! exposure to methamphetamine
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 CHEBI:6809 ! has exposure stimulus methamphetamine
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0100009
 name: exposure to heroin addictive consumption
-def: "An exposure event involving heroin consumption of an addictive substance" []
+def: "An active exposure to heroin that comes about through consumption of an addictive substance." []
 synonym: "heroin consumption of an addictive substance exposure" EXACT []
 is_a: ECTO:0100006 ! exposure to morphiane alkaloid
+is_a: ECTO:9001386 ! exposure to heroin
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 CHEBI:27808 ! has exposure stimulus heroin
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0100010
 name: exposure to tobacco pipe smoking
-def: "An exposure event involving nicotine pipe smoking behavior" []
+def: "An active exposure to nicotine that comes about through pipe smoking behavior." []
 synonym: "nicotine pipe smoking behavior exposure" EXACT []
 is_a: ECTO:0100002 ! exposure to smoking nicotine
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0015006 ! causally downstream of or within pipe smoking behavior
+relationship: RO:0002427 NBO:0015006 ! causally downstream of or within pipe smoking behavior
 
 [Term]
 id: ECTO:0100011
 name: exposure to tobacco chewing
-def: "An exposure event involving nicotine tobacco chewing behavior" []
+def: "An active exposure to nicotine that comes about through tobacco chewing behavior." []
 synonym: "nicotine tobacco chewing behavior exposure" EXACT []
 is_a: ECTO:0100013 ! exposure to tobacco
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0045001 ! causally downstream of or within tobacco chewing behavior
+relationship: RO:0002427 NBO:0045001 ! causally downstream of or within tobacco chewing behavior
 
 [Term]
 id: ECTO:0100012
 name: exposure to snuffing
-def: "An exposure event involving nicotine snuffing behavior" []
-synonym: "nicotine snuffing behavior exposure" EXACT []
+def: "An active exposure to nicotine via inhalation route that comes about through snuffing behavior." []
+synonym: "nicotine snuffing behavior exposure via inhalation route" EXACT []
+is_a: ECTO:0003018 ! active exposure
 is_a: ECTO:0003022 ! exposure via consumption behavior
+is_a: ECTO:0900393 ! exposure to nicotine via inhalation
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000057 ! has exposure route inhalation route
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0015009 ! causally downstream of or within snuffing behavior
+relationship: RO:0002427 NBO:0015009 ! causally downstream of or within snuffing behavior
 
 [Term]
 id: ECTO:0100013
 name: exposure to tobacco
-def: "An exposure event involving nicotine tobacco consumption" []
+def: "An active exposure to nicotine that comes about through tobacco consumption." []
 synonym: "nicotine tobacco consumption exposure" EXACT []
+is_a: ECTO:0003018 ! active exposure
 is_a: ECTO:0003022 ! exposure via consumption behavior
+is_a: ECTO:9000250 ! exposure to nicotine
+intersection_of: ECTO:0003018 ! active exposure
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0045000 ! causally downstream of or within tobacco consumption
+relationship: RO:0002427 NBO:0045000 ! causally downstream of or within tobacco consumption
 
 [Term]
 id: ECTO:0110001
@@ -64757,91 +64855,149 @@ intersection_of: RO:0002309 MAXO:0000058 ! has exposure stimulus pharmacotherapy
 [Term]
 id: ECTO:0300000
 name: exposure to nicotine via maternal
-def: "An exposure event involving nicotine consumption of an addictive substance via maternal" []
+def: "An exposure to nicotine via maternal that comes about through consumption of an addictive substance." []
 synonym: "nicotine consumption of an addictive substance exposure via maternal" EXACT []
-is_a: ECTO:0100000 ! exposure to nicotine addictive consumption
+is_a: ECTO:0003022 ! exposure via consumption behavior
 is_a: ECTO:0110005 ! exposure via maternal route
+is_a: ECTO:9000250 ! exposure to nicotine
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000159 ! has exposure route maternal
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0300001
 name: exposure to drinking alcohol via maternal
-def: "An exposure event involving ethanol consumption of an addictive substance via maternal" []
+def: "An exposure to ethanol via maternal that comes about through consumption of an addictive substance." []
 synonym: "ethanol consumption of an addictive substance exposure via maternal" EXACT []
-is_a: ECTO:0100001 ! exposure to drinking alcohol
+is_a: ECTO:0003022 ! exposure via consumption behavior
 is_a: ECTO:0110005 ! exposure via maternal route
+is_a: ECTO:9000027 ! exposure to ethanol
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000159 ! has exposure route maternal
+intersection_of: RO:0002309 CHEBI:16236 ! has exposure stimulus ethanol
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0300002
 name: exposure to smoking nicotine via maternal
-def: "An exposure event involving nicotine smoking behavior via maternal" []
+def: "An exposure to nicotine via maternal that comes about through smoking behavior." []
 synonym: "nicotine smoking behavior exposure via maternal" EXACT []
-is_a: ECTO:0100002 ! exposure to smoking nicotine
+is_a: ECTO:0003022 ! exposure via consumption behavior
 is_a: ECTO:0110005 ! exposure via maternal route
+is_a: ECTO:9000250 ! exposure to nicotine
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000159 ! has exposure route maternal
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0015005 ! causally downstream of or within smoking behavior
+relationship: RO:0002427 NBO:0015005 ! causally downstream of or within smoking behavior
 
 [Term]
 id: ECTO:0300003
 name: exposure to cigarette smoking via maternal
-def: "An exposure event involving nicotine cigarette smoking behavior via maternal" []
+def: "An exposure to nicotine via maternal that comes about through cigarette smoking behavior." []
 synonym: "nicotine cigarette smoking behavior exposure via maternal" EXACT []
-is_a: ECTO:0100003 ! exposure to cigarette smoking
 is_a: ECTO:0300002 ! exposure to smoking nicotine via maternal
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000159 ! has exposure route maternal
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0015007 ! causally downstream of or within cigarette smoking behavior
+relationship: RO:0002427 NBO:0015007 ! causally downstream of or within cigarette smoking behavior
 
 [Term]
 id: ECTO:0300004
 name: exposure to cigar smoking via maternal
-def: "An exposure event involving nicotine cigar smoking behavior via maternal" []
+def: "An exposure to nicotine via maternal that comes about through cigar smoking behavior." []
 synonym: "nicotine cigar smoking behavior exposure via maternal" EXACT []
-is_a: ECTO:0100004 ! exposure to cigar smoking
 is_a: ECTO:0300002 ! exposure to smoking nicotine via maternal
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000159 ! has exposure route maternal
+intersection_of: RO:0002309 CHEBI:18723 ! has exposure stimulus nicotine
+intersection_of: RO:0002427 NBO:0015008 ! causally downstream of or within cigar smoking behavior
+relationship: RO:0002427 NBO:0015008 ! causally downstream of or within cigar smoking behavior
 
 [Term]
 id: ECTO:0300006
 name: exposure to morphiane alkaloid via maternal
-def: "An exposure event involving morphinane alkaloid consumption of an addictive substance via maternal" []
+def: "An exposure to morphinane alkaloid via maternal that comes about through consumption of an addictive substance." []
 synonym: "morphinane alkaloid consumption of an addictive substance exposure via maternal" EXACT []
-is_a: ECTO:0100006 ! exposure to morphiane alkaloid
+is_a: ECTO:0003022 ! exposure via consumption behavior
 is_a: ECTO:0110005 ! exposure via maternal route
+is_a: ECTO:9000200 ! exposure to isoquinoline alkaloid
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000159 ! has exposure route maternal
+intersection_of: RO:0002309 CHEBI:25418 ! has exposure stimulus morphinane alkaloid
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002309 CHEBI:25418 ! has exposure stimulus morphinane alkaloid
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0300007
 name: exposure to cocaine via maternal
-def: "An exposure event involving cocaine consumption of an addictive substance via maternal" []
+def: "An exposure to cocaine via maternal that comes about through consumption of an addictive substance." []
 synonym: "cocaine consumption of an addictive substance exposure via maternal" EXACT []
-is_a: ECTO:0100007 ! exposure to cocaine addictive consumption
+is_a: ECTO:0003022 ! exposure via consumption behavior
 is_a: ECTO:0110005 ! exposure via maternal route
+is_a: ECTO:9000265 ! exposure to cocaine
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000159 ! has exposure route maternal
+intersection_of: RO:0002309 CHEBI:27958 ! has exposure stimulus cocaine
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0300008
 name: exposure to methamphetamine via maternal
-def: "An exposure event involving methamphetamine consumption of an addictive substance via maternal" []
+def: "An exposure to methamphetamine via maternal that comes about through consumption of an addictive substance." []
 synonym: "methamphetamine consumption of an addictive substance exposure via maternal" EXACT []
-is_a: ECTO:0100008 ! exposure to methamphetamine addictive consumption
+is_a: ECTO:0003022 ! exposure via consumption behavior
 is_a: ECTO:0110005 ! exposure via maternal route
+is_a: ECTO:9000769 ! exposure to methamphetamine
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000159 ! has exposure route maternal
+intersection_of: RO:0002309 CHEBI:6809 ! has exposure stimulus methamphetamine
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0300009
 name: exposure to heroin via maternal
-def: "An exposure event involving heroin consumption of an addictive substance via maternal" []
+def: "An exposure to heroin via maternal that comes about through consumption of an addictive substance." []
 synonym: "heroin consumption of an addictive substance exposure via maternal" EXACT []
-is_a: ECTO:0100009 ! exposure to heroin addictive consumption
 is_a: ECTO:0300006 ! exposure to morphiane alkaloid via maternal
 is_a: ECTO:0300011 ! exposure to opioid agent via maternal
+is_a: ECTO:9001386 ! exposure to heroin
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000159 ! has exposure route maternal
+intersection_of: RO:0002309 CHEBI:27808 ! has exposure stimulus heroin
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0300010
 name: exposure to cannabinoid via maternal
-def: "An exposure event involving cannabinoid consumption of an addictive substance via maternal" []
+def: "An exposure to cannabinoid via maternal that comes about through consumption of an addictive substance." []
 synonym: "cannabinoid consumption of an addictive substance exposure via maternal" EXACT []
+is_a: ECTO:0000135 ! exposure to organic compound
+is_a: ECTO:0000371 ! exposure to oxygen molecular entity
 is_a: ECTO:0003022 ! exposure via consumption behavior
 is_a: ECTO:0110005 ! exposure via maternal route
+intersection_of: ExO:0000002 ! exposure event
+intersection_of: RO:0002242 ExO:0000159 ! has exposure route maternal
+intersection_of: RO:0002309 CHEBI:67194 ! has exposure stimulus cannabinoid
+intersection_of: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
+relationship: RO:0002309 CHEBI:67194 ! has exposure stimulus cannabinoid
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0300011
 name: exposure to opioid agent via maternal
-def: "An exposure event involving opioid agent consumption of an addictive substance via maternal" []
+def: "An exposure to opioid agent via maternal that comes about through consumption of an addictive substance." []
 synonym: "opioid agent consumption of an addictive substance exposure via maternal" EXACT []
 is_a: ECTO:0003022 ! exposure via consumption behavior
 is_a: ECTO:0110005 ! exposure via maternal route
+relationship: RO:0002427 NBO:0001884 ! causally downstream of or within consumption of an addictive substance
 
 [Term]
 id: ECTO:0400000
@@ -72269,13 +72425,10 @@ relationship: RO:0002309 NCIT:C17054 ! has exposure stimulus Radioactivity
 
 [Term]
 id: ECTO:2000053
-name: exposure to Human Papillomavirus Infection
-def: "An exposure to Human Papillomavirus Infection." []
-synonym: "Human Papillomavirus Infection exposure" EXACT []
-is_a: ExO:0000002 ! exposure event
-intersection_of: ExO:0000002 ! exposure event
-intersection_of: RO:0002309 NCIT:C27851 ! has exposure stimulus Human Papillomavirus Infection
-relationship: RO:0002309 NCIT:C27851 ! has exposure stimulus Human Papillomavirus Infection
+name: obsolete exposure to Human Papillomavirus Infection
+comment: Defined with NCIT:C27851 Human Papillomavirus Infection, a disease, not a medical action. The exposure is to the virus.
+is_obsolete: true
+replaced_by: ECTO:3000212
 
 [Term]
 id: ECTO:2000054
@@ -76746,7 +76899,7 @@ id: ECTO:6000030
 name: exposure to hunting
 def: "An exposure event involving hunting behavior" []
 synonym: "hunting behavior exposure" EXACT []
-is_a: ECTO:0003022 ! exposure via consumption behavior
+is_a: ECTO:0003023 ! exposure to behavioral process
 intersection_of: ExO:0000002 ! exposure event
 intersection_of: RO:0002309 NBO:0009003 ! has exposure stimulus hunting behavior
 relationship: RO:0002309 NBO:0009003 ! has exposure stimulus hunting behavior
@@ -154435,10 +154588,6 @@ id: NCIT:C25193
 name: Occupation
 
 [Term]
-id: NCIT:C27851
-name: Human Papillomavirus Infection
-
-[Term]
 id: NCIT:C38040
 name: Bronchography
 is_a: NCIT:C38101 ! X-Ray Imaging
@@ -154517,12 +154666,52 @@ name: Total Body Radiography
 is_a: NCIT:C38101 ! X-Ray Imaging
 
 [Term]
-id: ONS:0000094
-name: obsolete: individual dietary pattern
-def: "A descriptive diet pertaining to an individual organism." []
-synonym: "eating pattern" EXACT []
-is_a: ONS:1000008 ! descriptive diet
-replaced_by: ONS:0000080
+id: OMRSE:00000010
+name: health care role
+def: "A role in human social processes that is realized by health care processes such as seeking or providing treatment for disease and injury, diagnosing disease and injury, or undergoing diagnosis." []
+synonym: "healthcare role" EXACT []
+is_a: OMRSE:00002072 ! role in human social processes
+relationship: BFO:0000054 OGMS:0000097 ! realized in
+
+[Term]
+id: OMRSE:00000011
+name: patient role
+def: "A health care role borne by an organism and that is realized by presenting to a health care provider in a clinical encounter." []
+comment: In order to avoid the presumption of the formal structures and institutions of Western civilization, bearing a patient role does not entail that the organism presents at an official place of business, with an organization formally and legally registered with various gov't entities, with a person endowed by the gov't with certain certifications.
+is_a: OMRSE:00000010 ! health care role
+
+[Term]
+id: OMRSE:00000030
+name: human patient role
+def: "A patient role that inheres in a human being." []
+is_a: OMRSE:00000011 ! patient role
+intersection_of: OMRSE:00000011 ! patient role
+intersection_of: RO:0000052 NCBITaxon:9606 ! characteristic of Homo sapiens
+relationship: RO:0000052 NCBITaxon:9606 ! characteristic of Homo sapiens
+
+[Term]
+id: OMRSE:00000172
+name: health care function
+synonym: "healthcare function" EXACT []
+is_a: BFO:0000034 ! function
+intersection_of: BFO:0000034 ! function
+intersection_of: BFO:0000054 OGMS:0000097 ! realized in
+relationship: BFO:0000054 OGMS:0000097 ! realized in
+
+[Term]
+id: OMRSE:00000285
+name: occupation activity
+def: "A process in which an occupation holder participates that realizes either an occupation disposition or job role." []
+is_a: BFO:0000015 ! process
+
+[Term]
+id: OMRSE:00002072
+name: role in human social processes
+def: "A role that inheres in some entity that is realized in a social act." []
+comment: Previous definition: A role played by an entity in human social processes.
+is_a: BFO:0000023 ! role
+relationship: RO:0000052 BFO:0000040 ! characteristic of material entity
+relationship: RO:0000052 BFO:0000040 {all_only="true"} ! characteristic of material entity
 
 [Term]
 id: ONS:1000001
@@ -154542,13 +154731,6 @@ is_a: ONS:1000001 ! diet
 id: ONS:1000005
 name: diet by nutritional composition
 def: "A diet defined by the nutritional presence or absence of types of food bioactive compounds." []
-is_a: ONS:1000001 ! diet
-
-[Term]
-id: ONS:1000008
-name: descriptive diet
-def: "A diet which represents food types or items consumed in the regular course of eating and drinking by an individual or population over some duration of time." []
-comment: The food entities in a descriptive diet may be characterized by kind of diet as well as other (food survey or log) parameters such as quantity, time, frequency or duration of aggregate consumption, meal type and/or setting.
 is_a: ONS:1000001 ! diet
 
 [Term]
@@ -154594,8 +154776,10 @@ relationship: IAO:0000136 NCBITaxon:9606 ! Homo sapiens
 id: OPMI:0000417
 name: patient
 def: "a human who is a recipient of a health care service performed by healthcare professionals." []
+is_a: BFO:0000004 ! independent continuant
 is_a: NCBITaxon:9606 ! Homo sapiens
 relationship: OPMI:0000481 OPMI:0000470 ! has identifier person ID
+relationship: RO:0000087 OMRSE:00000030 ! has role human patient role
 property_value: dc:creator "Hong Yu, Oliver He" xsd:string
 
 [Term]
@@ -154654,20 +154838,6 @@ name: occurrence
 def: "A quality of a single process inhering in a bearer by virtue of the bearer's occurrence." [PATOC:GVG]
 synonym: "incidence" EXACT []
 is_a: PATO:0002323 ! temporal distribution quality
-
-[Term]
-id: PATO:0000068
-name: obsolete qualitative
-def: "A quality of an entity that is descriptive or observational, typically not represented numerically." []
-comment: Obsoleted in https://github.com/pato-ontology/pato/issues/602. The qualitative/quantitative dichotomy has no role in the new upper model. Children have been reclassified: intensity, magnitude, secondary -> modifier characteristic; conspicuousness -> physical object characteristic; normal -> comparative modifier characteristic; deviation (from_normal) -> obsoleted (replaced_by abnormal).
-
-[Term]
-id: PATO:0000069
-name: obsolete deviation (from_normal)
-def: "OBSOLETE. A quality inhering in a bearer by virtue of the whether the bearer differs from normal or average." [PATOC:GVG]
-comment: Obsoleted in https://github.com/pato-ontology/pato/issues/602. Functionally identical to PATO:0000460 abnormal; replaced_by abnormal. Prior label kept as exact synonym on abnormal.
-synonym: "deviation (from_normal)" EXACT [OBO:legacy]
-replaced_by: PATO:0000460
 
 [Term]
 id: PATO:0000070
