@@ -72,26 +72,19 @@ $(ONT)-incl-mappings.obo: $(ONT)-incl-mappings.owl
 # UBERON developmental subtree unsatisfiable. 
 # Track: https://github.com/FoodOntology/foodon/issues/369
 
-# Self-contained (no dependency on ODK-generated download targets, whose names vary by
-# template version): download full FoodOn, make the FOODON base, then strip the axiom.
-# The phony prerequisite forces a re-download whenever the mirrors are refreshed (MIR=true).
+# ODK's download-mirror-foodon downloads full FoodOn into
+# $(TMPDIR)/download-mirror-foodon.owl (only when it changed since the last
+# mirror); this rule makes the FOODON base from it, then strips the axiom.
 ifeq ($(MIR),true)
 
-## ONTOLOGY: uberon
-.PHONY: mirror-foodon
-
 # Also added the "false" --base-iri $(OBOBASE)/PO  in there to get the bridge to uberon
-.PRECIOUS: $(MIRRORDIR)/foodon.owl
-mirror-foodon: | $(TMPDIR)
-	curl -L $(OBOBASE)/foodon.owl --create-dirs -o $(TMPDIR)/foodon-download.owl --retry 4 --max-time 600 && \
-	$(ROBOT) remove -i $(TMPDIR)/foodon-download.owl \
-	                --base-iri $(OBOBASE)/FOODON --base-iri $(OBOBASE)/PO --axioms external --preserve-structure false --trim false \
-	         remove --term http://purl.obolibrary.org/obo/FOODON_02010002 --axioms equivalent \
-	         convert --format ofn -o $(TMPDIR)/$@.owl
-
-$(MIRRORDIR)/foodon.owl: mirror-foodon | $(MIRRORDIR)
-	if [ -f $(TMPDIR)/mirror-foodon.owl ]; then if cmp -s $(TMPDIR)/mirror-foodon.owl $@ ; then echo "Mirror identical, ignoring."; else echo "Mirrors different, updating." &&\
-		cp $(TMPDIR)/mirror-foodon.owl $@; fi; fi
+$(MIRRORDIR)/foodon.owl: download-mirror-foodon
+	@if [ -f $(TMPDIR)/download-mirror-foodon.owl ]; then \
+	        $(ROBOT) remove -i $(TMPDIR)/download-mirror-foodon.owl \
+	                        --base-iri $(OBOBASE)/FOODON --base-iri $(OBOBASE)/PO --axioms external --preserve-structure false --trim false \
+	                 remove --term http://purl.obolibrary.org/obo/FOODON_02010002 --axioms equivalent \
+	                 convert --format ofn -o $@ ; \
+	fi
 
 endif # MIR=true
 
