@@ -72,7 +72,7 @@ Every field is a term (`context` a list of terms): `id` (required) and `label` (
 - **Work:** the same as for behaviours. A miner inhales dust at work: stressor dust, route inhalation, context occupation activity and mining (see `examples/patient_record/miner_dust.yaml`). Occupation activity alone is enough when the kind of work is not known or not in ECTO. Give it even with the kind of work: in ENVO mining is not an occupation, so mining alone is not an occupational exposure. When the job itself is the stressor (exposure to occupation, ECTO:0001591), it goes in `stressor`.
 - **Time:** when the exposure happened and for how long (acute or chronic, onset, duration) are not part of the exposure. Put them on the record that uses it, next to the `exposure` slot.
 
-Terms must be in the ECTO release (see Validating). Some terms you may want are not there yet, for example lead arsenate (CHEBI:81881) or a dermal route.
+Terms must be in the ECTO release (see Validating and Terms ECTO does not have yet).
 
 ## Validating
 
@@ -93,6 +93,12 @@ Use linkml-term-validator 0.4.5 or later. Version 0.4.1 ignores `-a` and rejects
 If you load data with the Python classes LinkML generates (`gen-python`), use linkml-runtime 1.11 or later. Version 1.10 fails on a `context` term without a `label`.
 
 When the microschema is imported, run the same commands with your own schema and class (e.g. `-s patient_record.yaml -C PatientExposureRecord`). The term check rejects terms ECTO does not know, terms of the wrong kind (a chemical given as a route) and warns on wrong labels. Occupation activity (OMRSE:00000285) is only in ECTO from the first release after v2026-12-18.
+
+## Terms ECTO does not have yet
+
+To have a missing term added, open an issue on the [ECTO tracker](https://github.com/EnvironmentOntology/environmental-exposure-ontology/issues) with the term's CURIE and the field you need it for. It is in the first release after ECTO refreshes its imports.
+
+CHEBI, NCIT and NCBITaxon terms come from slims (the [uPheno CHEBI slim](https://github.com/obophenotype/chebi_obo_slim), the NCIT OBO slim and NCBITaxon taxslim). A term missing from the slim has to be added there before ECTO can import it, for example lead arsenate (CHEBI:81881).
 
 ## For ECTO maintainers
 
