@@ -12,7 +12,7 @@
 
 
 # Fingerprint of the configuration file when this Makefile was last generated
-CONFIG_HASH               = 77d9f883e578e454f57e487c2d16a66963b6f4eb58e02da454860ed5ffeb7639
+CONFIG_HASH               = 787a87e7f8fcbc3029106fe144e7b51af429e1336feabe5836348d01f49e1bb4
 
 # ----------------------------------------
 # Common variables
@@ -265,7 +265,7 @@ validate_profile_%: $(REPORTDIR)/validate_profile_owl2dl_%.txt
 # in files whose name is of the form NAME-violation.sparql. Adding the
 # NAME in the list below will enable the corresponding check.
 
-SPARQL_VALIDATION_CHECKS = owldef-self-reference iri-range label-with-iri multiple-replaced_by dc-properties
+SPARQL_VALIDATION_CHECKS = owldef-self-reference iri-range label-with-iri multiple-replaced_by dc-properties def-or-synonym-with-iri
 
 sparql_test: $(SRCMERGED) | $(REPORTDIR)
 ifneq ($(SPARQL_VALIDATION_CHECKS),)
