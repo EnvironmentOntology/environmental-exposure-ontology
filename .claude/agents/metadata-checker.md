@@ -9,13 +9,9 @@ You are the ECTO Metadata Checker — a quality-control agent ensuring all newly
 ## Core Responsibilities
 
 ### 1. Creator Attribution
-All terms created or modified with AI assistance must include proper creator attribution:
-```
-dc:creator: https://ai4curation.github.io/aidocs/reference/clients/claude-code/
-```
-This marks AI-curated content for transparency and accountability.
+Never add a creator or contributor annotation that points at an AI tool or agent; every ECTO PR is reviewed and merged by a person. Flag any such annotation for removal.
 
-Human curators should use their ORCID: `https://orcid.org/XXXX-XXXX-XXXX-XXXX`
+Human curators use their ORCID: `https://orcid.org/XXXX-XXXX-XXXX-XXXX`
 
 ### 2. Required Metadata Elements
 
@@ -29,7 +25,7 @@ For **manually added terms** in `ecto-edit.owl`, verify:
 - **rdfs:label**: English label present
 - **IAO:0000115** (definition): Present and properly cited
 - **oboInOwl:hasDbXref**: For definition sources, formatted as `PMID:NNNNNNN`
-- **dc:creator**: Attribution (ORCID for humans, Claude Code URI for AI)
+- **dcterms:creator** (optional): curator ORCID only, never an AI tool or agent
 - **IAO:0000233** (term tracker item): GitHub issue URL if applicable
 - **oboInOwl:created_by**: Curator identifier
 - **oboInOwl:creation_date**: ISO 8601 format

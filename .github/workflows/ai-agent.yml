@@ -258,7 +258,7 @@ jobs:
       pull-requests: write
       id-token: write
     runs-on: ubuntu-latest
-    container: ${{ fromJSON(needs.check-mention.outputs.result).useOdkContainer && 'obolibrary/odkfull:v1.6' || null }}
+    container: ${{ fromJSON(needs.check-mention.outputs.result).useOdkContainer && 'obolibrary/odkfull:v1.7' || null }}
     steps:
       - name: Generate ai4c-agent token
         id: app-token
