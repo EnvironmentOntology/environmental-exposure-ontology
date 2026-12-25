@@ -11,13 +11,13 @@
      xmlns:terms="http://purl.org/dc/terms/"
      xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">
     <owl:Ontology rdf:about="http://purl.obolibrary.org/obo/ecto/ecto-base.owl">
-        <owl:versionIRI rdf:resource="http://purl.obolibrary.org/obo/ecto/releases/2026-12-18/ecto-base.owl"/>
+        <owl:versionIRI rdf:resource="http://purl.obolibrary.org/obo/ecto/releases/2026-12-23/ecto-base.owl"/>
         <obo:IAO_0000700 rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
         <dc:description>ECTO describes exposures to experimental treatments of plants and model organisms (e.g. exposures to modification of diet, lighting levels, temperature); exposures of humans or any other organisms to stressors through a variety of routes, for purposes of public health, environmental monitoring etc, stimuli, natural and experimental, any kind of environmental condition or change in condition that can be experienced by an organism or population of organisms on earth. The scope is very general and can include for example plant treatment regimens, as well as human clinical exposures (although these may better be handled by a more specialized ontology).</dc:description>
         <dc:title>Environment Exposure Ontology</dc:title>
         <dc:type rdf:resource="http://purl.obolibrary.org/obo/IAO_8000001"/>
         <terms:license rdf:resource="https://creativecommons.org/publicdomain/zero/1.0/"/>
-        <owl:versionInfo>2026-12-18</owl:versionInfo>
+        <owl:versionInfo>2026-12-23</owl:versionInfo>
     </owl:Ontology>
     
 
@@ -122,12 +122,6 @@
     
 
 
-    <!-- http://purl.obolibrary.org/obo/RO_0002233 -->
-
-    <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/RO_0002233"/>
-    
-
-
     <!-- http://purl.obolibrary.org/obo/RO_0002242 -->
 
     <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/RO_0002242"/>
@@ -137,6 +131,12 @@
     <!-- http://purl.obolibrary.org/obo/RO_0002309 -->
 
     <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/RO_0002309"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/RO_0002427 -->
+
+    <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/RO_0002427"/>
     
 
 
@@ -19254,7 +19254,24 @@
     <!-- http://purl.obolibrary.org/obo/ECTO_0003016 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/ECTO_0003016">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/OMRSE_00000285"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/OMRSE_00000285"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <obo:IAO_0000115>An exposure event that occurs as a result of, or in the course of, an individual&apos;s occupation or work activities.</obo:IAO_0000115>
         <dc:creator rdf:resource="https://ai4curation.github.io/aidocs/reference/clients/claude-code/"/>
         <rdfs:label>occupational exposure</rdfs:label>
@@ -19347,20 +19364,20 @@
                 <owl:intersectionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
-                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
                         <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001845"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003023"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
                 <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001845"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event in which the exposure stimulus is a consumption behaviour, i.e. the intake of a substance into the body, such as smoking, drinking, or other ingestion of an addictive or non-addictive substance.</obo:IAO_0000115>
+        <obo:IAO_0000115>An exposure event that comes about through a consumption behaviour, i.e. the intake of a substance into the body, such as smoking, drinking, or other ingestion of an addictive or non-addictive substance. The consumption behaviour can be that of the exposure receptor or of another individual, as in second-hand smoke or maternal consumption.</obo:IAO_0000115>
         <dc:creator rdf:resource="https://ai4curation.github.io/aidocs/reference/clients/claude-code/"/>
         <oboInOwl:hasExactSynonym>exposure via consumption behaviour</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure via consumption behavior</rdfs:label>
@@ -29024,42 +29041,29 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000250"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine consumption of an addictive substance</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to nicotine that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to nicotine addictive consumption</rdfs:label>
     </owl:Class>
@@ -29072,42 +29076,29 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_16236"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_16236"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000027"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_16236"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving ethanol consumption of an addictive substance</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to ethanol that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>ethanol consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to drinking alcohol</rdfs:label>
     </owl:Class>
@@ -29120,42 +29111,29 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015005"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015005"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000250"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015005"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015005"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine smoking behavior</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to nicotine that comes about through smoking behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine smoking behavior exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to smoking nicotine</rdfs:label>
     </owl:Class>
@@ -29168,43 +29146,33 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002242"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/ExO_0000057"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015007"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015007"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100002"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0900393"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015007"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015007"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine cigarette smoking behavior</obo:IAO_0000115>
-        <oboInOwl:hasExactSynonym>nicotine cigarette smoking behavior exposure</oboInOwl:hasExactSynonym>
+        <obo:IAO_0000115>An active exposure to nicotine via inhalation route that comes about through cigarette smoking behavior.</obo:IAO_0000115>
+        <oboInOwl:hasExactSynonym>nicotine cigarette smoking behavior exposure via inhalation route</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cigarette smoking</rdfs:label>
     </owl:Class>
     
@@ -29216,43 +29184,33 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002242"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/ExO_0000057"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015008"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015008"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100002"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0900393"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015008"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015008"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine cigar smoking behavior</obo:IAO_0000115>
-        <oboInOwl:hasExactSynonym>nicotine cigar smoking behavior exposure</oboInOwl:hasExactSynonym>
+        <obo:IAO_0000115>An active exposure to nicotine via inhalation route that comes about through cigar smoking behavior.</obo:IAO_0000115>
+        <oboInOwl:hasExactSynonym>nicotine cigar smoking behavior exposure via inhalation route</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cigar smoking</rdfs:label>
     </owl:Class>
     
@@ -29264,42 +29222,35 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_3483"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_3483"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_3000000"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_3483"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_3483"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving Cannabis sativa consumption of an addictive substance</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An active exposure to Cannabis sativa that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>Cannabis sativa consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cannabis</rdfs:label>
     </owl:Class>
@@ -29312,42 +29263,35 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000200"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving morphinane alkaloid consumption of an addictive substance</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An active exposure to morphinane alkaloid that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>morphinane alkaloid consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to morphiane alkaloid</rdfs:label>
     </owl:Class>
@@ -29360,42 +29304,29 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27958"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27958"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000265"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27958"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving cocaine consumption of an addictive substance</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to cocaine that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>cocaine consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cocaine addictive consumption</rdfs:label>
     </owl:Class>
@@ -29408,42 +29339,29 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_6809"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_6809"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000769"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_6809"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving methamphetamine consumption of an addictive substance</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to methamphetamine that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>methamphetamine consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to methamphetamine addictive consumption</rdfs:label>
     </owl:Class>
@@ -29456,42 +29374,22 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27808"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27808"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100006"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27808"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving heroin consumption of an addictive substance</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001386"/>
+        <obo:IAO_0000115>An active exposure to heroin that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>heroin consumption of an addictive substance exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to heroin addictive consumption</rdfs:label>
     </owl:Class>
@@ -29504,20 +29402,15 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015006"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015006"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -29525,21 +29418,11 @@
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100002"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015006"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015006"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine pipe smoking behavior</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to nicotine that comes about through pipe smoking behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine pipe smoking behavior exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to tobacco pipe smoking</rdfs:label>
     </owl:Class>
@@ -29552,20 +29435,15 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0045001"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0045001"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -29573,21 +29451,11 @@
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100013"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0045001"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0045001"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine tobacco chewing behavior</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to nicotine that comes about through tobacco chewing behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine tobacco chewing behavior exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to tobacco chewing</rdfs:label>
     </owl:Class>
@@ -29600,43 +29468,34 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002242"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/ExO_0000057"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015009"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015009"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0900393"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015009"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015009"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine snuffing behavior</obo:IAO_0000115>
-        <oboInOwl:hasExactSynonym>nicotine snuffing behavior exposure</oboInOwl:hasExactSynonym>
+        <obo:IAO_0000115>An active exposure to nicotine via inhalation route that comes about through snuffing behavior.</obo:IAO_0000115>
+        <oboInOwl:hasExactSynonym>nicotine snuffing behavior exposure via inhalation route</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to snuffing</rdfs:label>
     </owl:Class>
     
@@ -29648,42 +29507,29 @@
         <owl:equivalentClass>
             <owl:Class>
                 <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ECTO_0003018"/>
                     <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0045000"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0045000"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003018"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000250"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0045000"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0045000"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving nicotine tobacco consumption</obo:IAO_0000115>
+        <obo:IAO_0000115>An active exposure to nicotine that comes about through tobacco consumption.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine tobacco consumption exposure</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to tobacco</rdfs:label>
     </owl:Class>
@@ -29957,24 +29803,25 @@
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100000"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving nicotine consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000250"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to nicotine via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to nicotine via maternal</rdfs:label>
     </owl:Class>
@@ -29994,24 +29841,25 @@
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_16236"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_16236"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100001"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving ethanol consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000027"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to ethanol via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>ethanol consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to drinking alcohol via maternal</rdfs:label>
     </owl:Class>
@@ -30031,24 +29879,25 @@
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015005"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015005"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100002"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving nicotine smoking behavior via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000250"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015005"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to nicotine via maternal that comes about through smoking behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine smoking behavior exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to smoking nicotine via maternal</rdfs:label>
     </owl:Class>
@@ -30068,24 +29917,23 @@
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015007"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015007"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100003"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0300002"/>
-        <obo:IAO_0000115>An exposure event involving nicotine cigarette smoking behavior via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015007"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to nicotine via maternal that comes about through cigarette smoking behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine cigarette smoking behavior exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cigarette smoking via maternal</rdfs:label>
     </owl:Class>
@@ -30105,24 +29953,23 @@
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0015008"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_18723"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015008"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100004"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0300002"/>
-        <obo:IAO_0000115>An exposure event involving nicotine cigar smoking behavior via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0015008"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to nicotine via maternal that comes about through cigar smoking behavior.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>nicotine cigar smoking behavior exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cigar smoking via maternal</rdfs:label>
     </owl:Class>
@@ -30142,24 +29989,31 @@
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100006"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving morphinane alkaloid consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000200"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_25418"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to morphinane alkaloid via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>morphinane alkaloid consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to morphiane alkaloid via maternal</rdfs:label>
     </owl:Class>
@@ -30179,24 +30033,25 @@
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27958"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27958"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100007"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving cocaine consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000265"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to cocaine via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>cocaine consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cocaine via maternal</rdfs:label>
     </owl:Class>
@@ -30216,24 +30071,25 @@
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_6809"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_6809"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100008"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
-        <obo:IAO_0000115>An exposure event involving methamphetamine consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9000769"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to methamphetamine via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>methamphetamine consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to methamphetamine via maternal</rdfs:label>
     </owl:Class>
@@ -30253,25 +30109,19 @@
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27808"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_27808"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0100009"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0300006"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0300011"/>
-        <obo:IAO_0000115>An exposure event involving heroin consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_9001386"/>
+        <obo:IAO_0000115>An exposure to heroin via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>heroin consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to heroin via maternal</rdfs:label>
     </owl:Class>
@@ -30291,40 +30141,32 @@
                     </owl:Restriction>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_67194"/>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
-                        </owl:someValuesFrom>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_67194"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000135"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0000371"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0110005"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_67194"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_67194"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving cannabinoid consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to cannabinoid via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>cannabinoid consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to cannabinoid via maternal</rdfs:label>
     </owl:Class>
@@ -30345,21 +30187,15 @@
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
                         <owl:someValuesFrom>
-                            <owl:Class>
-                                <owl:intersectionOf rdf:parseType="Collection">
-                                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                        <owl:someValuesFrom>
-                                            <owl:Restriction>
-                                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
-                                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_60598"/>
-                                            </owl:Restriction>
-                                        </owl:someValuesFrom>
-                                    </owl:Restriction>
-                                </owl:intersectionOf>
-                            </owl:Class>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
+                                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_60598"/>
+                            </owl:Restriction>
                         </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
@@ -30370,24 +30206,20 @@
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
                 <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/NBO_0001884"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002233"/>
-                                <owl:someValuesFrom>
-                                    <owl:Restriction>
-                                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
-                                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_60598"/>
-                                    </owl:Restriction>
-                                </owl:someValuesFrom>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0000087"/>
+                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/CHEBI_60598"/>
+                    </owl:Restriction>
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure event involving opioid agent consumption of an addictive substance via maternal</obo:IAO_0000115>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002427"/>
+                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NBO_0001884"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115>An exposure to opioid agent via maternal that comes about through consumption of an addictive substance.</obo:IAO_0000115>
         <oboInOwl:hasExactSynonym>opioid agent consumption of an addictive substance exposure via maternal</oboInOwl:hasExactSynonym>
         <rdfs:label>exposure to opioid agent via maternal</rdfs:label>
     </owl:Class>
@@ -49563,27 +49395,10 @@
     <!-- http://purl.obolibrary.org/obo/ECTO_2000053 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/ECTO_2000053">
-        <owl:equivalentClass>
-            <owl:Class>
-                <owl:intersectionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/ExO_0000002"/>
-                    <owl:Restriction>
-                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                        <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCIT_C27851"/>
-                    </owl:Restriction>
-                </owl:intersectionOf>
-            </owl:Class>
-        </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ExO_0000002"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
-                <owl:someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/NCIT_C27851"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <obo:IAO_0000115>An exposure to Human Papillomavirus Infection.</obo:IAO_0000115>
-        <oboInOwl:hasExactSynonym>Human Papillomavirus Infection exposure</oboInOwl:hasExactSynonym>
-        <rdfs:label>exposure to Human Papillomavirus Infection</rdfs:label>
+        <obo:IAO_0100001 rdf:resource="http://purl.obolibrary.org/obo/ECTO_3000212"/>
+        <rdfs:comment>Defined with NCIT:C27851 Human Papillomavirus Infection, a disease, not a medical action. The exposure is to the virus.</rdfs:comment>
+        <rdfs:label>obsolete exposure to Human Papillomavirus Infection</rdfs:label>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
     </owl:Class>
     
 
@@ -63032,7 +62847,7 @@
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003022"/>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/ECTO_0003023"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002309"/>
@@ -155865,12 +155680,6 @@
     
 
 
-    <!-- http://purl.obolibrary.org/obo/NCIT_C27851 -->
-
-    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C27851"/>
-    
-
-
     <!-- http://purl.obolibrary.org/obo/NCIT_C38040 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C38040"/>
@@ -155970,6 +155779,12 @@
     <!-- http://purl.obolibrary.org/obo/NCIT_C96640 -->
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCIT_C96640"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/OMRSE_00000285 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/OMRSE_00000285"/>
     
 
 

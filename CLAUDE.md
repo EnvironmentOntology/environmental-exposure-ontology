@@ -125,7 +125,7 @@ ECTO includes specialized AI agents in `.claude/agents/` for ontology curation:
 - **Never guess identifiers** of any kind — verify CHEBI, ENVO, UBERON, ECTO IDs, and PMIDs
 - **Always check patterns first**: use `design-pattern-advisor` before creating any new term
 - **All definitions require citations**: format as `PMID:NNNNNNN` in `hasDbXref`
-- **AI-created terms** must include creator attribution: `dc:creator: https://ai4curation.github.io/aidocs/reference/clients/claude-code/`
+- **No AI attribution**: never add a creator or contributor annotation that points at an AI tool or agent; every ECTO PR is reviewed and merged by a person.
 - **Pattern-generated terms** go in TSV files (`src/patterns/data/default/`), not `ecto-edit.owl`
 - **Bespoke terms** that fit no pattern are occasionally added directly to `ecto-edit.owl`; that is legitimate. They never belong in `src/patterns/definitions.owl`, which is generated from the pattern TSVs only. A class in `definitions.owl` with no matching TSV row is a defect (usually a stale or untracked local TSV picked up by `make patterns`) and should be flagged in review
 - **Never edit generated files**: imports/, components/, and the main Makefile are auto-generated
