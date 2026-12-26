@@ -4,6 +4,7 @@ github_org: EnvironmentOntology
 repo: environmental-exposure-ontology
 git_main_branch: master
 use_dosdps: TRUE
+use_mappings: TRUE
 export_formats:
   - owl
   - obo
@@ -103,6 +104,14 @@ components:
     - filename: ecto-xrefs.owl
     - filename: bridge.owl
     - filename: obsoletes.owl
+    - filename: ecto-mappings.owl
+      use_mappings: TRUE
+      mappings:
+        - ecto_manual.sssom.tsv
+sssom_mappingset_group:
+  products:
+    - id: ecto_manual
+      maintenance: manual
 # 'all' tolerates an inferred equivalence between two imported classes
 # (FOODON:02010014 'animal blood' == UBERON:0000178 'blood') that base merging
 # surfaces; no ECTO term is involved. See the merged_import override in

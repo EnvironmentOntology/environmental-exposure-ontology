@@ -12,7 +12,7 @@
 
 
 # Fingerprint of the configuration file when this Makefile was last generated
-CONFIG_HASH               = 77d9f883e578e454f57e487c2d16a66963b6f4eb58e02da454860ed5ffeb7639
+CONFIG_HASH               = 23d023ee780096355484c9df6c60cdd29b80a9e81b089f77d12caf1e693ed1ae
 
 # ----------------------------------------
 # Common variables
@@ -44,6 +44,7 @@ SPARQLDIR                 = ../sparql
 COMPONENTSDIR             = components
 TEMPLATEDIR               = ../templates
 PATTERNDIR                = ../patterns
+MAPPINGDIR                = ../mappings
 PATCHESDIR                = $(TMPDIR)/patches
 ODK_RESOURCES_DIR        ?= /tools/resources
 
@@ -52,7 +53,8 @@ SRC                       = $(ONT)-edit.$(EDIT_FORMAT)
 OTHER_SRC                 = $(PATTERNDIR)/definitions.owl \
                             $(COMPONENTSDIR)/ecto-xrefs.owl \
                             $(COMPONENTSDIR)/bridge.owl \
-                            $(COMPONENTSDIR)/obsoletes.owl
+                            $(COMPONENTSDIR)/obsoletes.owl \
+                            $(COMPONENTSDIR)/ecto-mappings.owl
 CATALOG                   = catalog-v001.xml
 EXTENDED_PREFIX_MAP       = $(TMPDIR)/obo.epm.json
 EDIT_PREPROCESSED         = $(TMPDIR)/$(ONT)-preprocess.owl
@@ -137,7 +139,7 @@ config_check:
 	fi
 
 .PHONY: test
-test: odkversion validate_idranges dosdp_validation \
+test: odkversion validate_idranges dosdp_validation validate_mappings \
       reason_test sparql_test robot_reports \
       $(REPORTDIR)/validate_profile_owl2dl_$(ONT).owl.txt
 	@echo "INFO: Finished running all tests successfully."
@@ -785,6 +787,16 @@ $(TMPDIR)/stamp-component-%.owl: | $(TMPDIR)
 	touch $@
 .PRECIOUS: $(TMPDIR)/stamp-component-%.owl
 
+$(COMPONENTSDIR)/ecto-mappings.owl: $(TMPDIR)/stamp-component-ecto-mappings.owl \
+                $(MAPPINGDIR)/ecto_manual.sssom.tsv \
+                | all_robot_plugins
+	$(ROBOT) --add-prefix 'sssom: https://w3id.org/sssom/' \
+	         --add-prefix 'semapv: https://w3id.org/semapv/vocab/' \
+	         sssom:inject --sssom $(MAPPINGDIR)/ecto_manual.sssom.tsv \
+	                      --create --direct \
+	         $(ANNOTATE_CONVERT_FILE)
+.PRECIOUS: $(COMPONENTSDIR)/ecto-mappings.owl
+
 endif # COMP=true
 
 .PHONY: all_components
@@ -795,6 +807,7 @@ recreate-components:
 	$(MAKE) --assume-new=$(TMPDIR)/stamp-component-ecto-xrefs.owl \
 	        --assume-new=$(TMPDIR)/stamp-component-bridge.owl \
 	        --assume-new=$(TMPDIR)/stamp-component-obsoletes.owl \
+	        --assume-new=$(TMPDIR)/stamp-component-ecto-mappings.owl \
 	        COMP=true IMP=false MIR=true PAT=true all_components
 
 .PHONY: no-mirror-recreate-components
@@ -802,6 +815,7 @@ no-mirror-recreate-components:
 	$(MAKE) --assume-new=$(TMPDIR)/stamp-component-ecto-xrefs.owl \
 	        --assume-new=$(TMPDIR)/stamp-component-bridge.owl \
 	        --assume-new=$(TMPDIR)/stamp-component-obsoletes.owl \
+	        --assume-new=$(TMPDIR)/stamp-component-ecto-mappings.owl \
 	        COMP=true IMP=false MIR=false PAT=true all_components
 
 .PHONY: recreate-%
@@ -814,6 +828,46 @@ recreate-%:
 no-mirror-recreate-%:
 	$(MAKE) --assume-new=$(TMPDIR)/stamp-component-$*.owl \
 	        COMP=true IMP=false MIR=false PAT=true $(COMPONENTSDIR)/$*.owl
+
+
+# ----------------------------------------
+# Mappings and bridges
+# ----------------------------------------
+
+# SSSOM mappings sets
+# ----------------------------------------
+
+MAPPINGS               = ecto_manual
+RELEASED_MAPPINGS      =
+MAPPING_FILES          = $(foreach m, $(MAPPINGS), $(MAPPINGDIR)/$(m).sssom.tsv)
+RELEASED_MAPPING_FILES = $(foreach m, $(RELEASED_MAPPINGS), $(MAPPINGDIR)/$(m).sssom.tsv)
+MAPPING_TESTER         = sssom validate
+SSSOMPY                = sssom
+
+.PHONY: all_mappings
+all_mappings: $(MAPPING_FILES)
+
+check-sssom-%:
+	tsvalid $(MAPPINGDIR)/$*.sssom.tsv --comment "#"
+	$(MAPPING_TESTER) $(MAPPINGDIR)/$*.sssom.tsv
+
+validate-sssom-%:
+	sssom-cli --no-stdout $(MAPPINGDIR)/$*.sssom.tsv
+
+.PHONY: validate_mappings
+validate_mappings:
+	$(MAKE_FAST) $(foreach n, $(MAPPINGS), validate-sssom-$(n))
+
+normalize-sssom-%:
+	sssom-cli --output $(MAPPINGDIR)/$*.sssom.tsv $(MAPPINGDIR)/$*.sssom.tsv
+
+.PHONY: normalize_mappings
+normalize_mappings:
+	$(MAKE_FAST) $(foreach n, $(MAPPINGS), normalize-sssom-$(n))
+
+# This mappingset is manually curated, so we only check that the file actually exists.
+$(MAPPINGDIR)/ecto_manual.sssom.tsv:
+	test -f $@
 
 
 # ----------------------------------------
@@ -1053,6 +1107,7 @@ $(ONT)-base.json: $(ONT)-base.owl
 ASSETS          = $(MAIN_FILES) \
                   $(IMPORT_FILES) \
                   $(PATTERN_RELEASE_FILES) \
+                  $(MAPPING_FILES) \
                   $(REPORT_FILES)
 
 # All the files that are part of a release (excepted mappings).
@@ -1255,6 +1310,14 @@ DOSDP templates
 * dosdp-matches-%:		Run the DOSDP matches/query pipeline as configured in your project.
 * dosdp-docs-%:                 Generate the documentation for a given DOSDP pipeline.
 
+SSSOM mappings
+* validate_mappings:	Validate all mapping sets.
+* validate-sssom-%:	Validate a single mapping set.
+* check-sssom-%:	Check a single mapping set. Compared to validation, this may
+			provide more details about why a set is invalid.
+* normalize_mappings:	Ensure all mapping sets are in canonical SSSOM/TSV format.
+* normalize-sssom-%:	Normalize a single mapping set.
+
 Editor utilities:
 * validate_idranges:	Make sure your ID ranges file is formatted correctly.
 * normalize_src:	Load and save your ecto-edit file after you to make sure it is
@@ -1268,6 +1331,7 @@ Editor utilities:
 Additional build commands (advanced users):
 * all:			Run the entire pipeline (like prepare_release), but without copying the
 			release files to the release directory.
+* all_mappings:		Update all SSSOM mapping sets.
 * custom_reports:	Generate all custom sparql reports you have configured in your project.
 * all_assets:		Build all assets.
 * show_assets:		Print a list of all assets that would be build by the release pipeline.
