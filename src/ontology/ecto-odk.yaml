@@ -114,3 +114,12 @@ robot:
     use_labels : False
     report_on :
       - ecto-base.owl
+    # The first five are the ODK defaults. def-or-synonym-with-iri catches
+    # pattern fillers missing from the import (#300).
+    custom_sparql_checks :
+      - owldef-self-reference
+      - iri-range
+      - label-with-iri
+      - multiple-replaced_by
+      - dc-properties
+      - def-or-synonym-with-iri
