@@ -52,7 +52,9 @@ Declaration(Class(<http://purl.obolibrary.org/obo/GO_0007610>))
 Declaration(Class(<http://purl.obolibrary.org/obo/NBO_0001845>))
 Declaration(Class(<http://purl.obolibrary.org/obo/OMRSE_00000285>))
 Declaration(Class(<http://purl.obolibrary.org/obo/RO_0002310>))
+Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0002180>))
 Declaration(ObjectProperty(<http://purl.obolibrary.org/obo/RO_0002309>))
+Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000233>))
 Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/IAO_0000700>))
 Declaration(AnnotationProperty(<http://purl.obolibrary.org/obo/ecto#mrex>))
 Declaration(AnnotationProperty(<http://purl.org/dc/elements/1.1/description>))
@@ -71,6 +73,10 @@ Declaration(Datatype(xml:string))
 # Annotation Property: <http://purl.obolibrary.org/obo/IAO_0000115> (definition)
 
 AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000115> "definition")
+
+# Annotation Property: <http://purl.obolibrary.org/obo/IAO_0000233> (term tracker item)
+
+AnnotationAssertion(rdfs:label <http://purl.obolibrary.org/obo/IAO_0000233> "term tracker item")
 
 # Annotation Property: <http://purl.obolibrary.org/obo/ecto#mrex> (<http://purl.obolibrary.org/obo/ecto#mrex>)
 
@@ -417,4 +423,6 @@ AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynony
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_9001302> "exposure to vinyl chloride")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_9001538> "exposure to PBB")
 AnnotationAssertion(<http://www.geneontology.org/formats/oboInOwl#hasExactSynonym> <http://purl.obolibrary.org/obo/ECTO_9001538> "exposure to polybrominated biphenyl")
+
+SubObjectPropertyOf(Annotation(<http://purl.obolibrary.org/obo/IAO_0000233> "https://github.com/EnvironmentOntology/environmental-exposure-ontology/issues/269"^^xsd:anyURI) ObjectPropertyChain(<http://purl.obolibrary.org/obo/RO_0002309> <http://purl.obolibrary.org/obo/RO_0002180>) <http://purl.obolibrary.org/obo/RO_0002309>)
 )
