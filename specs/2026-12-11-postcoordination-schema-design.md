@@ -159,7 +159,7 @@ The two patient records: "lead via injection" falls under ECTO:9000945 "exposure
 - `medium` is defined as what contains the stressor when it reaches the exposed individual. Only that last medium is recorded; chains (lead in water used to cook a food) are out of scope. The OWL layer keeps RO:0016004 "has exposure medium".
 - The "increased salt in water" example was replaced by "lead in water vapour, inhaled", one of the review's own cases. The meaning of `change` is as vague as ECTO's `exposure_to_change` classes; filed separately.
 - README and field descriptions say to use the most specific stressor term known, to leave `change` out when there is no change or it is unknown, and that timing (acute or chronic, onset, duration) belongs on the record that uses the exposure, not in the microschema. ECTO classes have no duration, and dismech's `ExposureDescriptor` already has `onset` and `temporality`.
-- Validating against the ECTO release rejects real terms ECTO does not import (lead arsenate, CHEBI:81881; no cinnamon term; no dermal route, #288). Filed separately.
+- Validating against the ECTO release rejects real terms ECTO does not import (lead arsenate, CHEBI:81881; no cinnamon term; no dermal route, #288). Filed as #295, see Term validation.
 
 Also found: master added `occupational_exposure_to_material`, whose genus is ECTO:0003016 "occupational exposure" (a primitive subclass of 'exposure event'). The microschema could not express it at that point. Filed as #296; its rows are expressible with `context` (see below).
 
@@ -304,6 +304,21 @@ The three `consumption_of_addictive_substance` patterns have the substance as th
 Round trip against `ecto-edit.owl`: 4533 of 4534 rows equivalent, 1 role wrapping (ECTO:0300011), 0 unexpected. A cigarette smoker described in the microschema (nicotine, inhalation, active exposure, cigarette smoking) is equivalent to ECTO:0100003 "exposure to cigarette smoking".
 
 "Exposure to hunting" (ECTO:6000030) is no longer under ECTO:0003022, because hunting is its stimulus and not its context.
+
+## Term validation (#295, 2026-12-23)
+
+Decided: terms stay checked against the ECTO release. Users ask for a missing term on the ECTO tracker, and ECTO adds it to the import seed (`src/ontology/imports/<ontology>_terms.txt`), which the merged import reads at the next refresh. The README says how. No schema change; either of the other options below can be added later.
+
+The three examples from the review of #285, against v2026-12-18:
+
+- ExO:0000058 absorption is in the release since the December import refresh (#288).
+- FOODON:03301175 cinnamon is not. FoodOn is not a slim (ECTO mirrors the FOODON base of the full release), so it is added to `foodon_terms.txt` and comes in at the next refresh. It is under FOODON:00002403 food material, so under ENVO:00010483 and a valid `medium`.
+- CHEBI:81881 lead arsenate is not, and it is not in the uPheno CHEBI slim (v2026-12-14) that ECTO mirrors either. It needs a line in the slim's `seed.txt` (obophenotype/chebi_obo_slim) first. NCIT (NCIT OBO slim, #291) and NCBITaxon (taxslim) work the same way.
+
+Options considered:
+
+- Validate against the source ontologies. Every real term passes, but the kind check depends on ECTO's merged hierarchy (PATO:0000001 is a stressor root because in ECTO it is not under BFO:0000020), so every enum would need roots per source ontology, and users would need an adapter for each, full CHEBI and NCBITaxon included. Exposures that pass would not classify until ECTO imports their terms.
+- Both, with the ECTO check as a warning (a second binding with a lower `obligation_level`). The costs of the first, plus two checks. Not tested whether linkml-term-validator reports such a binding as a warning.
 
 ## Open
 
